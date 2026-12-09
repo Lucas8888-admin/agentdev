@@ -229,14 +229,18 @@ AGPL-3.0 是在 GPL-3.0 之上增加了**网络使用条款**（第 13 条）的
 
 ## 完整文档索引
 
+共 **100+ 篇**，约 **890 KB**。按用途分组。
+
 ### 入门
 
 | 文件 | 内容 | 适合谁 |
 |---|---|---|
 | [README.md](README.md) | 本文件：总览与 30 秒判断 | 所有人 |
 | [docs/onboarding.md](docs/onboarding.md) | 新人上手：5 / 15 / 30 分钟三条路径 | 第一次接触 |
-| [docs/decision-tree.md](docs/decision-tree.md) | 一页纸决策树，覆盖 90% 的判断 | 所有人 |
-| [docs/glossary.md](docs/glossary.md) | 术语表 | 所有人 |
+| [docs/decision-tree.md](docs/decision-tree.md) | 一页纸决策树 | 所有人 |
+| [docs/quick-reference.md](docs/quick-reference.md) | 18 张速查卡，可打印 | 所有人 |
+| [docs/checklist-index.md](docs/checklist-index.md) | 10 类清单汇总 | 所有人 |
+| [docs/glossary.md](docs/glossary.md) · [docs/glossary-extended.md](docs/glossary-extended.md) | 术语表（基础 + 扩展） | 所有人 |
 
 ### 授权与法律
 
@@ -244,39 +248,47 @@ AGPL-3.0 是在 GPL-3.0 之上增加了**网络使用条款**（第 13 条）的
 |---|---|---|
 | [LICENSE](LICENSE) | AGPL-3.0 官方英文全文，**唯一权威文本** | 所有人 |
 | [docs/LICENSE.zh-CN.md](docs/LICENSE.zh-CN.md) | 中文参考译文（**不具法律效力**） | 中文读者 |
-| [docs/agpl-guide.md](docs/agpl-guide.md) | 第 0–17 条逐条解读，含实务含义与常见坑 | 法务、架构师 |
-| [docs/agpl-vs-others.md](docs/agpl-vs-others.md) | 与 GPL / MIT / BSL / SSPL / Elastic / PolyForm 的深度对比 | 决策者 |
-| [docs/licensing-matrix.md](docs/licensing-matrix.md) | 20+ 种许可证兼容性矩阵与组合规则 | 法务、依赖管理 |
-| [docs/enforcement.md](docs/enforcement.md) | 违约后果、维权路径、发现机制 | 法务、被投诉方 |
-| [docs/china-law.md](docs/china-law.md) | 中国法框架、四个关键判例、举证要点 | 中国法务 |
+| [docs/agpl-guide.md](docs/agpl-guide.md) | 第 0–17 条逐条解读 | 法务、架构师 |
+| [docs/agpl-annotated.md](docs/agpl-annotated.md) | **逐段注解**：原文摘录 + 直译 + 解读 + 误读 | 法务、争议应对 |
+| [docs/agpl-vs-others.md](docs/agpl-vs-others.md) | 与 GPL / MIT / BSL / SSPL / Elastic / PolyForm 深度对比 | 决策者 |
+| [docs/licensing-matrix.md](docs/licensing-matrix.md) | 20+ 种许可证兼容性矩阵 | 法务、依赖管理 |
+| [docs/enforcement.md](docs/enforcement.md) | 违约后果、维权路径、发现机制 | 法务 |
+| [docs/china-law.md](docs/china-law.md) | 中国法框架、举证要点、七个误区 | 中国法务 |
+| [docs/case-law.md](docs/case-law.md) | **12 个判例汇编**（中国 6 + 境外 6），含检索方法 | 法务 |
+| [docs/history-of-copyleft.md](docs/history-of-copyleft.md) | 从打印机到云：著佐权的历史 | 所有人 |
+| [docs/fsf-faq-summary.md](docs/fsf-faq-summary.md) | FSF 官方 FAQ 中文整理 | 所有人 |
 | [docs/model-licenses.md](docs/model-licenses.md) | 模型许可证对比（Kimi K3 / Llama / Qwen…） | 用模型的人 |
-| [docs/faq.md](docs/faq.md) | 70 条常见问题 | 所有人 |
+| [docs/faq.md](docs/faq.md) · [docs/faq-extended.md](docs/faq-extended.md) | 150 条常见问题 | 所有人 |
 
 ### 技术判断
 
 | 文件 | 内容 | 适合谁 |
 |---|---|---|
 | [docs/architecture-patterns.md](docs/architecture-patterns.md) | 12 种架构模式的合规判定 | 架构师、工程师 |
-| [docs/industry-cases.md](docs/industry-cases.md) | 8 个行业 20+ 场景的判定 | 所有人 |
-| [docs/dependency-policy.md](docs/dependency-policy.md) | 依赖引入的准入标准与评审流程 | 研发、法务 |
+| [docs/industry-cases.md](docs/industry-cases.md) | 8 个行业 20+ 场景 | 所有人 |
+| [docs/scenarios.md](docs/scenarios.md) | **60 个情景演练**：处境 → 结论 → 依据 → 下一步 | 所有人 |
+| [docs/dependency-policy.md](docs/dependency-policy.md) | 依赖准入标准与评审流程 | 研发、法务 |
 
 ### 落地执行
 
 | 文件 | 内容 | 适合谁 |
 |---|---|---|
-| [docs/compliance-playbook.md](docs/compliance-playbook.md) | 企业合规操作手册：角色分工、判定流程、交付物 | 合规、架构 |
+| [docs/implementation-roadmap.md](docs/implementation-roadmap.md) | 90 天落地路线图，分四阶段 | 管理者、合规 |
+| [docs/compliance-playbook.md](docs/compliance-playbook.md) | 角色分工、判定流程、交付物模板 | 合规、架构 |
 | [docs/release-process.md](docs/release-process.md) | 发布流水线中的合规门禁 | 研发、运维 |
-| [docs/sbom-guide.md](docs/sbom-guide.md) | SBOM 生成、集成、归档 | 研发、安全 |
+| [docs/sbom-guide.md](docs/sbom-guide.md) · [docs/sbom-policy.md](docs/sbom-policy.md) | SBOM 生成实操 + 内部政策 | 研发、安全 |
 | [docs/audit-checklist.md](docs/audit-checklist.md) | 审计清单（尽调 / 年审 / 上线） | 审计、法务 |
+| [docs/metrics.md](docs/metrics.md) | 22 项合规度量指标与看板设计 | 合规负责人 |
 | [docs/security-compliance.md](docs/security-compliance.md) | 安全与合规的五个交叉点 | 安全、法务 |
-| [docs/templates/](docs/templates/) | 7 份可直接套用的模板 | 所有人 |
+| [docs/training-outline.md](docs/training-outline.md) | 6 类角色的培训大纲 + 考核题库 | HR、合规 |
+| [docs/templates/](docs/templates/) | **13 份可直接套用的模板** | 所有人 |
 
 ### 组织与外部
 
 | 文件 | 内容 | 适合谁 |
 |---|---|---|
-| [docs/vendor-management.md](docs/vendor-management.md) | 供应商与外包管理：合同条款、验收、台账 | 采购、法务 |
-| [docs/merger-due-diligence.md](docs/merger-due-diligence.md) | 并购尽调清单与估值影响 | 投资、法务 |
+| [docs/vendor-management.md](docs/vendor-management.md) | 供应商与外包：6 类合同条款、验收、台账 | 采购、法务 |
+| [docs/merger-due-diligence.md](docs/merger-due-diligence.md) | 并购尽调清单、20 问、估值影响 | 投资、法务 |
 
 ### 商业与品牌
 
@@ -290,9 +302,9 @@ AGPL-3.0 是在 GPL-3.0 之上增加了**网络使用条款**（第 13 条）的
 
 | 文件 | 内容 |
 |---|---|
-| [CONTRIBUTING.md](CONTRIBUTING.md) | 贡献流程、提交规范、依赖政策、评审标准 |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | 贡献流程、提交规范、评审标准 |
 | [docs/contributor-handbook.md](docs/contributor-handbook.md) | 贡献者手册：怎么写好 PR / Issue |
-| [docs/maintainer-guide.md](docs/maintainer-guide.md) | 维护者手册：贡献管理、争议处理、常见困境 |
+| [docs/maintainer-guide.md](docs/maintainer-guide.md) | 维护者手册：贡献管理、争议、困境 |
 | [CLA.md](CLA.md) | 贡献者许可协议（13 条，含企业流程） |
 | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | 行为准则 |
 | [SECURITY.md](SECURITY.md) | 漏洞披露流程与响应时限 |
@@ -307,17 +319,44 @@ AGPL-3.0 是在 GPL-3.0 之上增加了**网络使用条款**（第 13 条）的
 
 ### English
 
+完整英文文档集（含模板）：
+
 | 文件 | 内容 |
 |---|---|
-| [docs/en/README.en.md](docs/en/README.en.md) | English overview |
-| [docs/en/agpl-guide.en.md](docs/en/agpl-guide.en.md) | Section-by-section guide |
-| [docs/en/faq.en.md](docs/en/faq.en.md) | FAQ |
+| [docs/en/README.en.md](docs/en/README.en.md) | Overview |
+| [docs/en/onboarding.en.md](docs/en/onboarding.en.md) | Getting started |
 | [docs/en/decision-tree.en.md](docs/en/decision-tree.en.md) | Decision tree |
-| [docs/en/compliance-playbook.en.md](docs/en/compliance-playbook.en.md) | Compliance playbook |
-| [docs/en/licensing-matrix.en.md](docs/en/licensing-matrix.en.md) | License compatibility |
-| [docs/en/enforcement.en.md](docs/en/enforcement.en.md) | Breach and case law |
+| [docs/en/checklist-index.en.md](docs/en/checklist-index.en.md) | Checklist index |
+| [docs/en/agpl-guide.en.md](docs/en/agpl-guide.en.md) | Section-by-section guide |
+| [docs/en/agpl-vs-others.en.md](docs/en/agpl-vs-others.en.md) | License comparison |
+| [docs/en/licensing-matrix.en.md](docs/en/licensing-matrix.en.md) | Compatibility matrix |
+| [docs/en/enforcement.en.md](docs/en/enforcement.en.md) | Breach and enforcement |
+| [docs/en/china-law.en.md](docs/en/china-law.en.md) | Chinese legal framework |
+| [docs/en/case-law.en.md](docs/en/case-law.en.md) | Case law |
+| [docs/en/history-of-copyleft.en.md](docs/en/history-of-copyleft.en.md) | History |
 | [docs/en/model-licenses.en.md](docs/en/model-licenses.en.md) | Model licenses |
-| [docs/en/glossary.en.md](docs/en/glossary.en.md) | Glossary |
+| [docs/en/faq.en.md](docs/en/faq.en.md) · [docs/en/faq-extended.en.md](docs/en/faq-extended.en.md) | FAQ |
+| [docs/en/scenarios.en.md](docs/en/scenarios.en.md) | Scenarios |
+| [docs/en/architecture-patterns.en.md](docs/en/architecture-patterns.en.md) | Architecture patterns |
+| [docs/en/industry-cases.en.md](docs/en/industry-cases.en.md) | Industry scenarios |
+| [docs/en/dependency-policy.en.md](docs/en/dependency-policy.en.md) | Dependency policy |
+| [docs/en/implementation-roadmap.en.md](docs/en/implementation-roadmap.en.md) | Roadmap |
+| [docs/en/compliance-playbook.en.md](docs/en/compliance-playbook.en.md) | Compliance playbook |
+| [docs/en/release-process.en.md](docs/en/release-process.en.md) | Release process |
+| [docs/en/sbom-guide.en.md](docs/en/sbom-guide.en.md) · [docs/en/sbom-policy.en.md](docs/en/sbom-policy.en.md) | SBOM |
+| [docs/en/audit-checklist.en.md](docs/en/audit-checklist.en.md) | Audit checklist |
+| [docs/en/metrics.en.md](docs/en/metrics.en.md) | Metrics |
+| [docs/en/security-compliance.en.md](docs/en/security-compliance.en.md) | Security intersections |
+| [docs/en/training-outline.en.md](docs/en/training-outline.en.md) | Training outline |
+| [docs/en/vendor-management.en.md](docs/en/vendor-management.en.md) | Vendor management |
+| [docs/en/merger-due-diligence.en.md](docs/en/merger-due-diligence.en.md) | M&A diligence |
+| [docs/en/sales-playbook.en.md](docs/en/sales-playbook.en.md) | Sales playbook |
+| [docs/en/contributor-handbook.en.md](docs/en/contributor-handbook.en.md) | Contributor handbook |
+| [docs/en/maintainer-guide.en.md](docs/en/maintainer-guide.en.md) | Maintainer guide |
+| [docs/en/migration-guide.en.md](docs/en/migration-guide.en.md) | Migration guide |
+| [docs/en/reading-list.en.md](docs/en/reading-list.en.md) | Further reading |
+| [docs/en/glossary.en.md](docs/en/glossary.en.md) · [docs/en/glossary-extended.en.md](docs/en/glossary-extended.en.md) | Glossary |
+| [docs/en/templates/](docs/en/templates/) | Templates |
 
 ## 商业授权
 

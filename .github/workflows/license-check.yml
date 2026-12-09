@@ -27,13 +27,17 @@ jobs:
           set -e
           missing=0
           for f in README.md CLA.md CONTRIBUTING.md TRADEMARK.md COMMERCIAL.md SECURITY.md CODE_OF_CONDUCT.md CHANGELOG.md \
-                   docs/agpl-guide.md docs/compliance-playbook.md docs/licensing-matrix.md docs/enforcement.md docs/faq.md docs/glossary.md \
-                   docs/decision-tree.md docs/architecture-patterns.md docs/industry-cases.md docs/audit-checklist.md \
-                   docs/china-law.md docs/model-licenses.md docs/migration-guide.md docs/release-process.md \
-                   docs/sbom-guide.md docs/dependency-policy.md docs/maintainer-guide.md docs/contributor-handbook.md \
-                   docs/onboarding.md docs/sales-playbook.md docs/security-compliance.md docs/reading-list.md \
-                   docs/agpl-vs-others.md docs/vendor-management.md docs/merger-due-diligence.md docs/LICENSE.zh-CN.md \
-                   docs/en/README.en.md docs/en/agpl-guide.en.md docs/en/faq.en.md; do
+                   docs/LICENSE.zh-CN.md docs/agpl-guide.md docs/agpl-annotated.md docs/agpl-vs-others.md \
+                   docs/architecture-patterns.md docs/audit-checklist.md docs/case-law.md docs/china-law.md \
+                   docs/checklist-index.md docs/compliance-playbook.md docs/contributor-handbook.md \
+                   docs/decision-tree.md docs/dependency-policy.md docs/enforcement.md docs/faq.md \
+                   docs/faq-extended.md docs/fsf-faq-summary.md docs/glossary.md docs/glossary-extended.md \
+                   docs/history-of-copyleft.md docs/implementation-roadmap.md docs/industry-cases.md \
+                   docs/licensing-matrix.md docs/maintainer-guide.md docs/merger-due-diligence.md \
+                   docs/metrics.md docs/migration-guide.md docs/model-licenses.md docs/onboarding.md \
+                   docs/quick-reference.md docs/reading-list.md docs/release-process.md docs/sales-playbook.md \
+                   docs/sbom-guide.md docs/sbom-policy.md docs/scenarios.md docs/security-compliance.md \
+                   docs/training-outline.md docs/vendor-management.md; do
             if [ ! -f "$f" ]; then echo "::error::缺少 $f"; missing=1; fi
           done
           [ "$missing" -eq 0 ] || exit 1
