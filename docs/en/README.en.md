@@ -2,12 +2,12 @@
 
 > English summary. The authoritative Chinese documentation lives in the repository root.
 
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](../../LICENSE)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](../agpl-text.md)
 
 ## License
 
 This project is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**.
-The full text is in [LICENSE](../../LICENSE).
+The full text is in [LICENSE](../agpl-text.md).
 
 AGPL-3.0 is GPL-3.0 plus one addition: **Section 13 (Remote Network Interaction)**.
 It exists to prevent someone from taking this project, modifying it, and running it
@@ -150,7 +150,7 @@ Before using this project commercially:
 
 | File | Content |
 |---|---|
-| [../../LICENSE](../../LICENSE) | AGPL-3.0 official text — the only authoritative version |
+| [../../LICENSE](../agpl-text.md) | AGPL-3.0 official text — the only authoritative version |
 | [../agpl-guide.md](../agpl-guide.md) | Section-by-section guide (Chinese) |
 | [../LICENSE.zh-CN.md](../LICENSE.zh-CN.md) | Unofficial Chinese translation (**not legally binding**) |
 | [../licensing-matrix.md](../licensing-matrix.md) | License compatibility matrix |
@@ -209,4 +209,4 @@ later version.
 
 This program is distributed in the hope that it will be useful, but **WITHOUT
 ANY WARRANTY**; without even the implied warranty of MERCHANTABILITY or FITNESS
-FOR A PARTICULAR PURPOSE. See [LICENSE](../../LICENSE) for details.
+FOR A PARTICULAR PURPOSE. See [LICENSE](../agpl-text.md) for details.

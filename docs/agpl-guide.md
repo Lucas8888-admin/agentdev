@@ -1,8 +1,8 @@
 # AGPL-3.0 逐条解读
 
-> 本文是对 [LICENSE](../LICENSE) 的**解释**，不是译文，也不构成法律意见。
+> 本文是对 [LICENSE](agpl-text.md) 的**解释**，不是译文，也不构成法律意见。
 > **唯一权威文本是英文原文。** 若本文与原文冲突，以原文为准。
-> 引用原文时只摘关键短语，完整条款请直接读 [LICENSE](../LICENSE)。
+> 引用原文时只摘关键短语，完整条款请直接读 [LICENSE](agpl-text.md)。
 
 ## 为什么需要这份解读
 
@@ -440,4 +440,4 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 ---
 
-> 本文为工程实践用途的解读，不构成法律意见。涉及重大商业利益时，请咨询执业律师并直接依据 [LICENSE](../LICENSE) 英文原文。
+> 本文为工程实践用途的解读，不构成法律意见。涉及重大商业利益时，请咨询执业律师并直接依据 [LICENSE](agpl-text.md) 英文原文。

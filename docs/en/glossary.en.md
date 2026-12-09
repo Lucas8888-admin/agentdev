@@ -150,6 +150,6 @@ have **not** applied it to deny copyright in open source cases.
 
 ## Related
 
-- [../../LICENSE](../../LICENSE) — authoritative text
+- [../../LICENSE](../agpl-text.md) — authoritative text
 - [../agpl-guide.md](../agpl-guide.md) — section-by-section guide
 - [../glossary.md](../glossary.md) — Chinese glossary

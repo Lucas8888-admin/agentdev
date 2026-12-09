@@ -1,6 +1,6 @@
 # FAQ (English)
 
-> Not legal advice. The authoritative text is [LICENSE](../../LICENSE).
+> Not legal advice. The authoritative text is [LICENSE](../agpl-text.md).
 > Full 70-question Chinese FAQ: [../faq.md](../faq.md).
 
 ## Basics
@@ -293,4 +293,4 @@ code during training, AGPL still applies.
 
 **Is this FAQ legal advice?**
 No. It is engineering guidance. For material commercial stakes, consult a lawyer
-and rely on the English text in [LICENSE](../../LICENSE).
+and rely on the English text in [LICENSE](../agpl-text.md).

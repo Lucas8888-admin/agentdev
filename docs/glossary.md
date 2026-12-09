@@ -127,7 +127,7 @@ AGPL 第 8 条：违反协议则授权**自动终止**。首次违规且收到�
 
 ## 相关文件
 
-- [LICENSE](../LICENSE) —— AGPL-3.0 官方英文全文
+- [LICENSE](agpl-text.md) —— AGPL-3.0 官方英文全文
 - [agpl-guide.md](agpl-guide.md) —— 逐条解读
 - [licensing-matrix.md](licensing-matrix.md) —— 兼容性矩阵
 - [enforcement.md](enforcement.md) —— 违约与判例

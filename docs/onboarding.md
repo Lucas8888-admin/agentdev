@@ -39,7 +39,7 @@
 读这个：
 
 1. [LICENSE.zh-CN.md](LICENSE.zh-CN.md) —— 中文参考译文（**不具法律效力**）
-2. [../LICENSE](../LICENSE) —— 英文原文（**唯一权威**）
+2. [../LICENSE](agpl-text.md) —— 英文原文（**唯一权威**）
 3. [agpl-guide.md](agpl-guide.md) —— 逐条解读
 4. [china-law.md](china-law.md) —— 中国法下的定性
 5. [enforcement.md](enforcement.md) —— 违约后果与判例

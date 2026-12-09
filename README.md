@@ -2,7 +2,7 @@
 
 > 本仓库的授权、合规与商业使用说明。
 
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](docs/agpl-text.md)
 
 ## 先看这里
 
@@ -42,13 +42,13 @@
 
 ## 授权
 
-本项目以 **GNU Affero General Public License v3.0（AGPL-3.0）** 授权，全文见 [LICENSE](LICENSE)。
+本项目以 **GNU Affero General Public License v3.0（AGPL-3.0）** 授权，全文见 [LICENSE](docs/agpl-text.md)。
 
 AGPL-3.0 是在 GPL-3.0 之上增加了**网络使用条款**（第 13 条）的强著佐权协议。它只解决一个问题：**防止有人把本项目做成闭源的网络服务。**
 
 著作权由 Lucas8888-admin 单独持有。本仓库采用**双许可（dual licensing）**模式：开源路径走 AGPL-3.0，闭源商用另行购买商业授权，见 [COMMERCIAL.md](COMMERCIAL.md)。
 
-**唯一权威文本是英文版 [LICENSE](LICENSE)。** 本仓库所有中文说明仅为便于理解的解释，不构成对协议的修改。若中文解释与英文原文冲突，以英文原文为准。
+**唯一权威文本是英文版 [LICENSE](docs/agpl-text.md)。** 本仓库所有中文说明仅为便于理解的解释，不构成对协议的修改。若中文解释与英文原文冲突，以英文原文为准。
 
 ---
 
@@ -246,7 +246,7 @@ AGPL-3.0 是在 GPL-3.0 之上增加了**网络使用条款**（第 13 条）的
 
 | 文件 | 内容 | 适合谁 |
 |---|---|---|
-| [LICENSE](LICENSE) | AGPL-3.0 官方英文全文，**唯一权威文本** | 所有人 |
+| [LICENSE](docs/agpl-text.md) | AGPL-3.0 官方英文全文，**唯一权威文本** | 所有人 |
 | [docs/LICENSE.zh-CN.md](docs/LICENSE.zh-CN.md) | 中文参考译文（**不具法律效力**） | 中文读者 |
 | [docs/agpl-guide.md](docs/agpl-guide.md) | 第 0–17 条逐条解读 | 法务、架构师 |
 | [docs/agpl-annotated.md](docs/agpl-annotated.md) | **逐段注解**：原文摘录 + 直译 + 解读 + 误读 | 法务、争议应对 |
@@ -403,4 +403,4 @@ Copyright (C) 2026 Lucas8888-admin
 
 本程序是自由软件：你可以依据自由软件基金会发布的 GNU Affero 通用公共许可证（第 3 版或你选择的任何更新版本）条款重新分发和/或修改它。
 
-本程序基于「有用」的目的分发，但**不附带任何担保**，甚至不包含适销性或特定用途适用性的默示担保。详见 [LICENSE](LICENSE)。
+本程序基于「有用」的目的分发，但**不附带任何担保**，甚至不包含适销性或特定用途适用性的默示担保。详见 [LICENSE](docs/agpl-text.md)。

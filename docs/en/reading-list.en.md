@@ -97,7 +97,7 @@
 4. [faq.en.md](faq.en.md) (30 min)
 
 ### Lawyer (4 hours)
-1. Read [../../LICENSE](../../LICENSE) end to end (60 min)
+1. Read [../../LICENSE](../agpl-text.md) end to end (60 min)
 2. [agpl-guide.en.md](agpl-guide.en.md) (60 min)
 3. [china-law.en.md](china-law.en.md) (40 min)
 4. The four Chinese judgments (60 min)

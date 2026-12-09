@@ -148,12 +148,12 @@
 
 ### 配套材料
 
-- [LICENSE](../LICENSE)（英文原文）
+- [LICENSE](agpl-text.md)（英文原文）
 - [agpl-guide.md](agpl-guide.md)
 - [agpl-annotated.md](agpl-annotated.md)
 - [china-law.md](china-law.md)
 - [case-law.md](case-law.md)
-- [templates/](../templates/)
+- [templates/](templates/)
 
 ### 模拟演练
 

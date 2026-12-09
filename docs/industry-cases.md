@@ -348,7 +348,7 @@
 
 **判定**：✅ **如实声明即可**
 
-**建议**：附上 [../LICENSE](../LICENSE) 与合规判定记录（见 [compliance-playbook.md](compliance-playbook.md#模板-c合规判定记录内部留痕用)）。如果招标方禁止 AGPL，走商业授权。
+**建议**：附上 [../LICENSE](agpl-text.md) 与合规判定记录（见 [compliance-playbook.md](compliance-playbook.md#模板-c合规判定记录内部留痕用)）。如果招标方禁止 AGPL，走商业授权。
 
 ---
 

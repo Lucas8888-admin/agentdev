@@ -30,7 +30,7 @@ static linking means derivative; separate process with standard protocols is usu
 ### Lawyer, assessing risk
 
 1. [../LICENSE.zh-CN.md](../LICENSE.zh-CN.md) — unofficial Chinese translation (not binding)
-2. [../../LICENSE](../../LICENSE) — **the authoritative text**
+2. [../../LICENSE](../agpl-text.md) — **the authoritative text**
 3. [agpl-guide.en.md](agpl-guide.en.md) — section-by-section
 4. [china-law.en.md](china-law.en.md) — Chinese legal framework
 5. [enforcement.en.md](enforcement.en.md) — consequences and case law

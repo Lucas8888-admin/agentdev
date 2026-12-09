@@ -200,7 +200,7 @@
 | 我要… | 看 |
 |---|---|
 | 快速判断 | [decision-tree.md](decision-tree.md) |
-| 查条款原文 | [LICENSE](../LICENSE) |
+| 查条款原文 | [LICENSE](agpl-text.md) |
 | 看中文译文 | [LICENSE.zh-CN.md](LICENSE.zh-CN.md) |
 | 理解某一条 | [agpl-guide.md](agpl-guide.md) |
 | 逐句拆解 | [agpl-annotated.md](agpl-annotated.md) |

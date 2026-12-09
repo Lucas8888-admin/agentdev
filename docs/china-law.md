@@ -281,6 +281,6 @@
 - [enforcement.md](enforcement.md) —— 违约后果与维权路径
 - [compliance-playbook.md](compliance-playbook.md) —— 合规操作
 - [audit-checklist.md](audit-checklist.md) —— 审计清单
-- [../LICENSE](../LICENSE) —— 英文原文（唯一权威文本）
+- [../LICENSE](agpl-text.md) —— 英文原文（唯一权威文本）
 
 > 本文案例梳理基于公开判决与法律评论。具体条文与判决理由请以裁判文书原文为准。本文不构成法律意见。

@@ -107,7 +107,7 @@
 
 ### 如果你是法务（4 小时）
 
-1. [LICENSE](../LICENSE) 英文原文通读（60 分钟）
+1. [LICENSE](agpl-text.md) 英文原文通读（60 分钟）
 2. 本仓库 [agpl-guide.md](agpl-guide.md)（60 分钟）
 3. 本仓库 [china-law.md](china-law.md)（40 分钟）
 4. 四个中国判例的判决书（60 分钟）

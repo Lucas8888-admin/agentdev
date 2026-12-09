@@ -3,7 +3,7 @@
 > Ship with the distributed artifact. Suggested filename: `THIRD_PARTY_NOTICES.md`
 > or `NOTICE`.
 
-```markdown
+````markdown
 # Third-Party Notices
 
 This product includes the following third-party open source components. Copyright in
@@ -68,7 +68,7 @@ Section 13, the complete Corresponding Source is available at: <URL>
 - Full license texts appear above.
 - The complete component inventory (SBOM) is in `sbom.json`.
 - This product is distributed WITHOUT ANY WARRANTY; see each component's license.
-```
+````
 
 ## Generation
 

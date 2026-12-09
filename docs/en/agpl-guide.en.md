@@ -1,7 +1,7 @@
 # AGPL-3.0 Section-by-Section Guide
 
 > This is a **commentary**, not a translation and not legal advice.
-> The only authoritative text is the English original in [LICENSE](../../LICENSE).
+> The only authoritative text is the English original in [LICENSE](../agpl-text.md).
 > Chinese version: [../agpl-guide.md](../agpl-guide.md).
 
 ## Why this guide exists
@@ -442,4 +442,4 @@ civil liability in connection with the program.
 
 > Commentary for engineering purposes only. Not legal advice. For anything with
 > material commercial stakes, consult a qualified lawyer and rely on the English
-> text in [LICENSE](../../LICENSE).
+> text in [LICENSE](../agpl-text.md).
