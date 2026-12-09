@@ -4,7 +4,7 @@
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](docs/agpl-text.md)
 
-> 📖 **在线文档**：<https://lucas8888-admin.github.io/agentdev/> —— 全文搜索、侧边栏导航、深浅色主题。
+> 📖 **在线文档**：<https://qa.moespark.dev/> —— 全文搜索、侧边栏导航、深浅色主题。
 
 ## 先看这里
 

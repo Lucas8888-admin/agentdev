@@ -3,7 +3,7 @@ import sidebar from './sidebar.mjs'
 
 const REPO = process.env.DOCS_REPO || 'agentdev'
 const BASE = process.env.DOCS_BASE || '/'
-const ORIGIN = process.env.DOCS_ORIGIN || 'https://lucas8888-admin.github.io'
+const ORIGIN = process.env.DOCS_ORIGIN || 'https://qa.moespark.dev'
 
 const CJK = /[\u3400-\u9fff\uf900-\ufaff]/
 
