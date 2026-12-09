@@ -27,7 +27,13 @@ jobs:
           set -e
           missing=0
           for f in README.md CLA.md CONTRIBUTING.md TRADEMARK.md COMMERCIAL.md SECURITY.md CODE_OF_CONDUCT.md CHANGELOG.md \
-                   docs/agpl-guide.md docs/compliance-playbook.md docs/licensing-matrix.md docs/enforcement.md docs/faq.md docs/glossary.md; do
+                   docs/agpl-guide.md docs/compliance-playbook.md docs/licensing-matrix.md docs/enforcement.md docs/faq.md docs/glossary.md \
+                   docs/decision-tree.md docs/architecture-patterns.md docs/industry-cases.md docs/audit-checklist.md \
+                   docs/china-law.md docs/model-licenses.md docs/migration-guide.md docs/release-process.md \
+                   docs/sbom-guide.md docs/dependency-policy.md docs/maintainer-guide.md docs/contributor-handbook.md \
+                   docs/onboarding.md docs/sales-playbook.md docs/security-compliance.md docs/reading-list.md \
+                   docs/agpl-vs-others.md docs/vendor-management.md docs/merger-due-diligence.md docs/LICENSE.zh-CN.md \
+                   docs/en/README.en.md docs/en/agpl-guide.en.md docs/en/faq.en.md; do
             if [ ! -f "$f" ]; then echo "::error::缺少 $f"; missing=1; fi
           done
           [ "$missing" -eq 0 ] || exit 1

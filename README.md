@@ -271,6 +271,13 @@ AGPL-3.0 是在 GPL-3.0 之上增加了**网络使用条款**（第 13 条）的
 | [docs/security-compliance.md](docs/security-compliance.md) | 安全与合规的五个交叉点 | 安全、法务 |
 | [docs/templates/](docs/templates/) | 7 份可直接套用的模板 | 所有人 |
 
+### 组织与外部
+
+| 文件 | 内容 | 适合谁 |
+|---|---|---|
+| [docs/vendor-management.md](docs/vendor-management.md) | 供应商与外包管理：合同条款、验收、台账 | 采购、法务 |
+| [docs/merger-due-diligence.md](docs/merger-due-diligence.md) | 并购尽调清单与估值影响 | 投资、法务 |
+
 ### 商业与品牌
 
 | 文件 | 内容 |
