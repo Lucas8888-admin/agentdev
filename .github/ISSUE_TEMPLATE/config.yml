@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全漏洞
+    url: https://github.com/Lucas8888-admin/agentdev/security/policy
+    about: 请勿公开披露漏洞，按 SECURITY.md 私下报告
+  - name: 常见问题
+    url: https://github.com/Lucas8888-admin/agentdev/blob/main/docs/faq.md
+    about: 70 条 FAQ，先看这里
+  - name: 商业授权
+    url: https://github.com/Lucas8888-admin/agentdev/blob/main/COMMERCIAL.md
+    about: 判断是否需要商业授权、如何申请

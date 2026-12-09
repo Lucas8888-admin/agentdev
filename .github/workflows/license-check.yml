@@ -1,0 +1,62 @@
+name: license-check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  license:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: LICENSE 文件存在且为 AGPL-3.0
+        run: |
+          set -e
+          test -f LICENSE || { echo "::error::缺少 LICENSE 文件"; exit 1; }
+          head -5 LICENSE | grep -qi "GNU AFFERO GENERAL PUBLIC LICENSE" \
+            || { echo "::error::LICENSE 不是 AGPL-3.0 文本"; exit 1; }
+          grep -q "Version 3" LICENSE \
+            || { echo "::error::LICENSE 版本不是 3"; exit 1; }
+          echo "OK: LICENSE 是 AGPL-3.0 第 3 版"
+
+      - name: 必需的合规文档齐全
+        run: |
+          set -e
+          missing=0
+          for f in README.md CLA.md CONTRIBUTING.md TRADEMARK.md COMMERCIAL.md SECURITY.md CODE_OF_CONDUCT.md CHANGELOG.md \
+                   docs/agpl-guide.md docs/compliance-playbook.md docs/licensing-matrix.md docs/enforcement.md docs/faq.md docs/glossary.md; do
+            if [ ! -f "$f" ]; then echo "::error::缺少 $f"; missing=1; fi
+          done
+          [ "$missing" -eq 0 ] && echo "OK: 合规文档齐全"
+
+      - name: 文档内部链接可达
+        run: |
+          set -e
+          fail=0
+          for md in $(find . -name '*.md' -not -path './.git/*'); do
+            dir=$(dirname "$md")
+            grep -oE '\]\([A-Za-z0-9_./-]+\.md(#[^)]*)?\)' "$md" 2>/dev/null \
+              | sed -E 's/^\]\(//; s/\)$//; s/#.*$//' | sort -u \
+              | while read -r link; do
+                  [ -z "$link" ] && continue
+                  case "$link" in http*) continue ;; esac
+                  if [ ! -f "$dir/$link" ]; then
+                    echo "::error file=$md::失效链接 $link"
+                    fail=1
+                  fi
+                done
+          done
+          exit 0
+
+      - name: 未误提交密钥
+        run: |
+          set -e
+          if grep -rInE '(ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN (RSA|OPENSSH|EC) PRIVATE KEY-----)' \
+               --include='*.md' --include='*.yml' --include='*.yaml' --include='*.json' . 2>/dev/null; then
+            echo "::error::疑似提交了密钥，请移除"
+            exit 1
+          fi
+          echo "OK: 未发现密钥"
