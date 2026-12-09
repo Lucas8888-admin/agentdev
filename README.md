@@ -229,42 +229,88 @@ AGPL-3.0 是在 GPL-3.0 之上增加了**网络使用条款**（第 13 条）的
 
 ## 完整文档索引
 
+### 入门
+
+| 文件 | 内容 | 适合谁 |
+|---|---|---|
+| [README.md](README.md) | 本文件：总览与 30 秒判断 | 所有人 |
+| [docs/onboarding.md](docs/onboarding.md) | 新人上手：5 / 15 / 30 分钟三条路径 | 第一次接触 |
+| [docs/decision-tree.md](docs/decision-tree.md) | 一页纸决策树，覆盖 90% 的判断 | 所有人 |
+| [docs/glossary.md](docs/glossary.md) | 术语表 | 所有人 |
+
 ### 授权与法律
 
 | 文件 | 内容 | 适合谁 |
 |---|---|---|
-| [LICENSE](LICENSE) | AGPL-3.0 官方英文全文，唯一权威文本 | 所有人 |
-| [README.md](README.md) | 本文件：总览与快速判断 | 所有人 |
-| [docs/agpl-guide.md](docs/agpl-guide.md) | AGPL-3.0 **逐条解读**（第 0–17 条），含实务含义与常见坑 | 法务、架构师 |
+| [LICENSE](LICENSE) | AGPL-3.0 官方英文全文，**唯一权威文本** | 所有人 |
+| [docs/LICENSE.zh-CN.md](docs/LICENSE.zh-CN.md) | 中文参考译文（**不具法律效力**） | 中文读者 |
+| [docs/agpl-guide.md](docs/agpl-guide.md) | 第 0–17 条逐条解读，含实务含义与常见坑 | 法务、架构师 |
+| [docs/agpl-vs-others.md](docs/agpl-vs-others.md) | 与 GPL / MIT / BSL / SSPL / Elastic / PolyForm 的深度对比 | 决策者 |
 | [docs/licensing-matrix.md](docs/licensing-matrix.md) | 20+ 种许可证兼容性矩阵与组合规则 | 法务、依赖管理 |
-| [docs/enforcement.md](docs/enforcement.md) | 违约后果与中国司法判例梳理 | 法务、被投诉方 |
-| [docs/faq.md](docs/faq.md) | 60+ 条常见问题 | 所有人 |
-| [docs/glossary.md](docs/glossary.md) | 术语表：分发、传播、衍生作品、对应源码…… | 所有人 |
+| [docs/enforcement.md](docs/enforcement.md) | 违约后果、维权路径、发现机制 | 法务、被投诉方 |
+| [docs/china-law.md](docs/china-law.md) | 中国法框架、四个关键判例、举证要点 | 中国法务 |
+| [docs/model-licenses.md](docs/model-licenses.md) | 模型许可证对比（Kimi K3 / Llama / Qwen…） | 用模型的人 |
+| [docs/faq.md](docs/faq.md) | 70 条常见问题 | 所有人 |
+
+### 技术判断
+
+| 文件 | 内容 | 适合谁 |
+|---|---|---|
+| [docs/architecture-patterns.md](docs/architecture-patterns.md) | 12 种架构模式的合规判定 | 架构师、工程师 |
+| [docs/industry-cases.md](docs/industry-cases.md) | 8 个行业 20+ 场景的判定 | 所有人 |
+| [docs/dependency-policy.md](docs/dependency-policy.md) | 依赖引入的准入标准与评审流程 | 研发、法务 |
+
+### 落地执行
+
+| 文件 | 内容 | 适合谁 |
+|---|---|---|
+| [docs/compliance-playbook.md](docs/compliance-playbook.md) | 企业合规操作手册：角色分工、判定流程、交付物 | 合规、架构 |
+| [docs/release-process.md](docs/release-process.md) | 发布流水线中的合规门禁 | 研发、运维 |
+| [docs/sbom-guide.md](docs/sbom-guide.md) | SBOM 生成、集成、归档 | 研发、安全 |
+| [docs/audit-checklist.md](docs/audit-checklist.md) | 审计清单（尽调 / 年审 / 上线） | 审计、法务 |
+| [docs/security-compliance.md](docs/security-compliance.md) | 安全与合规的五个交叉点 | 安全、法务 |
+| [docs/templates/](docs/templates/) | 7 份可直接套用的模板 | 所有人 |
 
 ### 商业与品牌
 
 | 文件 | 内容 |
 |---|---|
 | [COMMERCIAL.md](COMMERCIAL.md) | 商业授权：何时需要、类型、申请流程 |
-| [TRADEMARK.md](TRADEMARK.md) | 商标与名称使用政策、fork 命名指引、违规处理 |
+| [docs/sales-playbook.md](docs/sales-playbook.md) | 销售话术、异议处理、报价思路 |
+| [TRADEMARK.md](TRADEMARK.md) | 商标与名称使用政策、fork 命名指引 |
 
 ### 参与项目
 
 | 文件 | 内容 |
 |---|---|
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 贡献流程、提交规范、依赖政策、评审标准 |
-| [CLA.md](CLA.md) | 贡献者许可协议（13 条，含企业贡献者流程） |
+| [docs/contributor-handbook.md](docs/contributor-handbook.md) | 贡献者手册：怎么写好 PR / Issue |
+| [docs/maintainer-guide.md](docs/maintainer-guide.md) | 维护者手册：贡献管理、争议处理、常见困境 |
+| [CLA.md](CLA.md) | 贡献者许可协议（13 条，含企业流程） |
 | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | 行为准则 |
 | [SECURITY.md](SECURITY.md) | 漏洞披露流程与响应时限 |
 | [CHANGELOG.md](CHANGELOG.md) | 变更记录 |
 
-### 合规操作
+### 迁移与参考
 
 | 文件 | 内容 |
 |---|---|
-| [docs/compliance-playbook.md](docs/compliance-playbook.md) | 企业合规操作手册：角色分工、判定流程、交付物、审计留痕 |
+| [docs/migration-guide.md](docs/migration-guide.md) | 许可证迁移的完整步骤与常见错误 |
+| [docs/reading-list.md](docs/reading-list.md) | 延伸阅读：官方文本、工具、项目案例 |
 
----
+### English
+
+| 文件 | 内容 |
+|---|---|
+| [docs/en/README.en.md](docs/en/README.en.md) | English overview |
+| [docs/en/agpl-guide.en.md](docs/en/agpl-guide.en.md) | Section-by-section guide |
+| [docs/en/faq.en.md](docs/en/faq.en.md) | FAQ |
+| [docs/en/decision-tree.en.md](docs/en/decision-tree.en.md) | Decision tree |
+| [docs/en/compliance-playbook.en.md](docs/en/compliance-playbook.en.md) | Compliance playbook |
+| [docs/en/licensing-matrix.en.md](docs/en/licensing-matrix.en.md) | License compatibility |
+| [docs/en/enforcement.en.md](docs/en/enforcement.en.md) | Breach and case law |
+| [docs/en/model-licenses.en.md](docs/en/model-licenses.en.md) | Model licenses |
+| [docs/en/glossary.en.md](docs/en/glossary.en.md) | Glossary |
 
 ## 商业授权
 
