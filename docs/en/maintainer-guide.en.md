@@ -26,7 +26,7 @@ than handling disputes later.
 ```markdown
 Thanks for the contribution. This PR cannot be merged because:
 
-- [ ] No CLA. Please read [CLA.md](../CLA.md) and paste the statement in the PR description.
+- [ ] No CLA. Please read [CLA.md](../../CLA.md) and paste the statement in the PR description.
 - [ ] Introduces license-incompatible code (`<package>`, `<license>`). This project is AGPL-3.0.
 - [ ] Scope too broad — one PR should solve one problem.
 - [ ] Out of scope for the project: <specific reason>.
@@ -88,7 +88,7 @@ Please confirm:
 4. Do you need OEM redistribution?
 5. Do you need a trademark license?
 
-See [COMMERCIAL.md](../COMMERCIAL.md) for the full decision flow.
+See [COMMERCIAL.md](../../COMMERCIAL.md) for the full decision flow.
 ```
 
 ### Pricing dimensions
