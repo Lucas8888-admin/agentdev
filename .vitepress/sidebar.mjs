@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-const REPO = path.resolve(import.meta.dirname, '../..')
+const REPO = path.resolve(import.meta.dirname, '..')
 const SKIP = new Set(['site', '.github', 'node_modules', '.git'])
 
 function title(file) {
@@ -15,7 +15,8 @@ function title(file) {
 }
 
 function link(rel) {
-  return '/' + rel.replace(/\.md$/, '').replace(/(^|\/)README$/, '$1index')
+  if (rel === 'README.md') return '/'          // rewrites 到 index.md
+  return '/' + rel.replace(/\.md$/, '')
 }
 
 // 分组定义：顺序即侧边栏顺序，未列出的文件进「其他」

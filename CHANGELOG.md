@@ -16,6 +16,25 @@
 
 ---
 
+## [1.1.0] - 2026-12-09
+
+### 新增
+
+- **可搜索文档站**（VitePress）：110 个页面，中文分词搜索，侧边栏按用途分组
+  - 中文搜索用「单字 + 二元组」分词，解决 CJK 无空格导致的召回问题（索引 27,299 个词元）
+  - 侧边栏由脚本从各文件 H1 自动生成，`docs:check` 保证无页面遗漏
+  - 构建启用严格死链检查（`ignoreDeadLinks: false`）
+- `docs/agpl-text.md`：构建时引入仓库根的 `LICENSE`，让权威英文全文可被搜索
+- `docs/templates/index.md` 与 `docs/en/templates/index.md`：模板索引页
+- 英文模板补齐 `commercial-license-agreement.en.md`、`dmca-response.en.md`
+- `.github/workflows/docs.yml`：构建并部署到 GitHub Pages
+
+### 修复
+
+- 40 处死链：指向原始 `LICENSE` 文件的链接改为站内全文页；目录链接改为索引页
+- `third-party-notices.md` 及其英文版：外层围栏改为四个反引号，避免内层代码块提前闭合（GitHub 上同样显示错误）
+- `docs/training-outline.md` 指向 `../templates/` 的目录链接少了一层
+
 ## [Unreleased]
 
 ### 计划中

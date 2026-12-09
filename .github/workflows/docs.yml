@@ -35,6 +35,9 @@ jobs:
       - name: Install
         run: npm ci --no-audit --no-fund
 
+      - name: Sidebar coverage check
+        run: npm run docs:check
+
       - name: Build site (strict dead-link check)
         env:
           DOCS_REPO: ${{ github.event.repository.name }}
