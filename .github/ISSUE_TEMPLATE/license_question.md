@@ -19,9 +19,9 @@ assignees: ''
 
 ## 已查阅的文档
 
-- [ ] [README](../README.md)
-- [ ] [docs/faq.md](../docs/faq.md)
-- [ ] [docs/agpl-guide.md](../docs/agpl-guide.md)
-- [ ] [COMMERCIAL.md](../COMMERCIAL.md)
+- [ ] [README](../../README.md)
+- [ ] [docs/faq.md](../../docs/faq.md)
+- [ ] [docs/agpl-guide.md](../../docs/agpl-guide.md)
+- [ ] [COMMERCIAL.md](../../COMMERCIAL.md)
 
 > **提示**：本仓库的回复是工程实践建议，不构成法律意见。涉及重大商业利益请咨询执业律师。

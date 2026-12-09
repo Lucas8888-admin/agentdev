@@ -39,5 +39,5 @@ assignees: ''
 ## 检查
 
 - [ ] 已搜索现有 Issue，确认不是重复
-- [ ] 已阅读 [FAQ](../docs/faq.md)
-- [ ] 这不是安全漏洞（安全漏洞请按 [SECURITY.md](../SECURITY.md) 私下报告）
+- [ ] 已阅读 [FAQ](../../docs/faq.md)
+- [ ] 这不是安全漏洞（安全漏洞请按 [SECURITY.md](../../SECURITY.md) 私下报告）

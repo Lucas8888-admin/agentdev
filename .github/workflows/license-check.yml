@@ -30,26 +30,27 @@ jobs:
                    docs/agpl-guide.md docs/compliance-playbook.md docs/licensing-matrix.md docs/enforcement.md docs/faq.md docs/glossary.md; do
             if [ ! -f "$f" ]; then echo "::error::缺少 $f"; missing=1; fi
           done
-          [ "$missing" -eq 0 ] && echo "OK: 合规文档齐全"
+          [ "$missing" -eq 0 ] || exit 1
+          echo "OK: 合规文档齐全"
 
       - name: 文档内部链接可达
         run: |
           set -e
           fail=0
-          for md in $(find . -name '*.md' -not -path './.git/*'); do
+          while IFS= read -r md; do
             dir=$(dirname "$md")
-            grep -oE '\]\([A-Za-z0-9_./-]+\.md(#[^)]*)?\)' "$md" 2>/dev/null \
-              | sed -E 's/^\]\(//; s/\)$//; s/#.*$//' | sort -u \
-              | while read -r link; do
-                  [ -z "$link" ] && continue
-                  case "$link" in http*) continue ;; esac
-                  if [ ! -f "$dir/$link" ]; then
-                    echo "::error file=$md::失效链接 $link"
-                    fail=1
-                  fi
-                done
-          done
-          exit 0
+            while IFS= read -r link; do
+              [ -z "$link" ] && continue
+              case "$link" in http*|mailto*) continue ;; esac
+              if [ ! -f "$dir/$link" ]; then
+                echo "::error file=$md::失效链接 $link"
+                fail=1
+              fi
+            done < <(grep -oE '\]\([A-Za-z0-9_./-]+\.md(#[^)]*)?\)' "$md" 2>/dev/null \
+                       | sed -E 's/^\]\(//; s/\)$//; s/#.*$//' | sort -u)
+          done < <(find . -name '*.md' -not -path './.git/*')
+          [ "$fail" -eq 0 ] || exit 1
+          echo "OK: 所有内部链接可达"
 
       - name: 未误提交密钥
         run: |
