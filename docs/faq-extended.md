@@ -256,7 +256,7 @@ API 的著作权地位有争议（参见 Oracle v. Google）。通常不构成�
 至少指定一个责任人（可以是兼职），并把检查写进发布清单。
 
 **G2. 我们的 CI 没有许可证检查。**
-加一个。最简版本见 [../.github/workflows/license-check.yml](../.github/workflows/license-check.yml)。
+加一个。最简版本见 [`.github/workflows/license-check.yml`](https://github.com/Lucas8888-admin/agentdev/blob/main/.github/workflows/license-check.yml)。
 
 **G3. 我们不知道该问供应商什么。**
 用 [vendor-management.md](vendor-management.md) 的六个问题。

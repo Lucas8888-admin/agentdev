@@ -30,6 +30,24 @@ function tokenizeCJK(text: string): string[] {
   return out
 }
 
+/**
+ * GitHub 兼容的标题 slug。
+ *
+ * VitePress 默认只把 ASCII 标点换成 `-`，中文标点（、（）「」）原样保留，
+ * 并且给数字开头的标题加 `_` 前缀；GitHub 的规则相反：标点整体删除、不加前缀。
+ * 仓库里的手写目录锚点全部按 GitHub 规则书写，两边不一致会导致站内点目录没反应。
+ * 这里统一到 GitHub 规则，使同一份 Markdown 在站内与 GitHub 上锚点都能命中。
+ */
+function ghSlugify(str: string): string {
+  return str
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036F]/g, '')
+    .toLowerCase()
+    .trim()
+    .replace(/[^\p{L}\p{N}\p{M}\-_ ]/gu, '')
+    .replace(/ /g, '-')
+}
+
 export default defineConfig({
   lang: 'zh-CN',
   title: 'agentdev',
@@ -47,7 +65,8 @@ export default defineConfig({
   sitemap: { hostname: `${ORIGIN}${BASE}` },
 
   markdown: {
-    anchor: { level: [1, 2, 3] },
+    anchor: { level: [1, 2, 3], slugify: ghSlugify },
+    headers: { slugify: ghSlugify },
     image: { lazyLoading: true },
   },
 

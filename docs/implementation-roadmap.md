@@ -188,7 +188,7 @@ P3：链接失效
 
 ### 参考实现
 
-见 [../.github/workflows/license-check.yml](../.github/workflows/license-check.yml) 与 [release-process.md](release-process.md#自动化脚本)。
+见 [`.github/workflows/license-check.yml`](https://github.com/Lucas8888-admin/agentdev/blob/main/.github/workflows/license-check.yml) 与 [release-process.md](release-process.md#自动化脚本)。
 
 ---
 

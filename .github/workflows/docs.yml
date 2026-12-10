@@ -46,6 +46,9 @@ jobs:
           DOCS_ORIGIN: https://qa.moespark.dev
         run: npm run docs:build
 
+      - name: Link and anchor check
+        run: npm run docs:check:links
+
       - name: Custom domain
         if: env.DOCS_CNAME != ''
         env:

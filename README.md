@@ -237,7 +237,7 @@ AGPL-3.0 是在 GPL-3.0 之上增加了**网络使用条款**（第 13 条）的
 
 | 文件 | 内容 | 适合谁 |
 |---|---|---|
-| [README.md](README.md) | 本文件：总览与 30 秒判断 | 所有人 |
+| [README.md](./) | 本文件：总览与 30 秒判断 | 所有人 |
 | [docs/onboarding.md](docs/onboarding.md) | 新人上手：5 / 15 / 30 分钟三条路径 | 第一次接触 |
 | [docs/decision-tree.md](docs/decision-tree.md) | 一页纸决策树 | 所有人 |
 | [docs/quick-reference.md](docs/quick-reference.md) | 18 张速查卡，可打印 | 所有人 |

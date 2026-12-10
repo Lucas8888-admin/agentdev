@@ -79,7 +79,7 @@ owner; violations. Template: [templates/corporate-policy.md](../templates/corpor
 
 **If these four fail, automation isn't done.**
 
-Reference: [../../.github/workflows/license-check.yml](../../.github/workflows/license-check.yml).
+Reference: [`.github/workflows/license-check.yml`](https://github.com/Lucas8888-admin/agentdev/blob/main/.github/workflows/license-check.yml).
 
 ## Phase 4 — Systematize (months 3–6)
 

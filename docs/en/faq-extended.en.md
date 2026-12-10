@@ -159,7 +159,7 @@
 
 **We have no dedicated compliance staff.** Appoint at least a part-time owner and put checks in the release checklist.
 
-**Our CI has no license check.** Add one. Minimal version: [../../.github/workflows/license-check.yml](../../.github/workflows/license-check.yml).
+**Our CI has no license check.** Add one. Minimal version: [`.github/workflows/license-check.yml`](https://github.com/Lucas8888-admin/agentdev/blob/main/.github/workflows/license-check.yml).
 
 **We don't know what to ask vendors.** Use the six questions in [vendor-management.en.md](vendor-management.en.md).
 

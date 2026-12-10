@@ -12,7 +12,7 @@
 | 通知别人违反了 AGPL | [notice-letter.md](notice-letter.md) |
 | 回应收到的合规通知（4 种情形） | [reply-to-complaint.md](reply-to-complaint.md) |
 | 随分发物附第三方组件声明 | [third-party-notices.md](third-party-notices.md) |
-| 配置 CI 的许可证白名单 | [license-policy.yml](license-policy.yml) |
+| 配置 CI 的许可证白名单 | [license-policy.md](license-policy.md) |
 | 制定公司内部开源合规制度 | [corporate-policy.md](corporate-policy.md) |
 | 和客户签商业授权协议 | [commercial-license-agreement.md](commercial-license-agreement.md) |
 | 授权别人用项目名 | [trademark-license.md](trademark-license.md) |
@@ -36,7 +36,7 @@
 | [notice-letter.md](notice-letter.md) | 我方主张权利时的通知函 | 维护者 + 法务 |
 | [reply-to-complaint.md](reply-to-complaint.md) | 收到通知后的四种回复情形 | 法务 |
 | [third-party-notices.md](third-party-notices.md) | 分发时随附的组件与许可证声明 | 研发 |
-| [license-policy.yml](license-policy.yml) | CI 用的许可证白名单/黑名单/豁免配置 | 研发 |
+| [license-policy.md](license-policy.md) | CI 用的许可证白名单/黑名单/豁免配置 | 研发 |
 | [corporate-policy.md](corporate-policy.md) | 企业开源合规制度（9 章 25 条） | 法务 + 管理层 |
 | [commercial-license-agreement.md](commercial-license-agreement.md) | 商业授权协议条款框架 | 法务 |
 | [trademark-license.md](trademark-license.md) | 商标使用许可协议 | 法务 + 商务 |

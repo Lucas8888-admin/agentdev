@@ -157,7 +157,7 @@ Apache-2.0 有明确的专利授权与终止条款。把它并入 AGPL 项目时
 - 在 CI 里设置允许/禁止许可证白名单
 - 每次新增依赖触发检查，不要等季度审计
 
-本项目在 [.github/workflows/license-check.yml](../.github/workflows/license-check.yml) 提供了一个最简示例。
+本项目在 [`.github/workflows/license-check.yml`](https://github.com/Lucas8888-admin/agentdev/blob/main/.github/workflows/license-check.yml) 提供了一个最简示例。
 
 ---
 

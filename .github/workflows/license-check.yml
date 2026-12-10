@@ -47,6 +47,7 @@ jobs:
                    docs/pipl-china-privacy.md docs/dpa-clause-guide.md \
                    docs/saas-threat-model.md docs/incident-notification.md \
                    docs/security-privacy-checklist.md \
+                   docs/templates/license-policy.md \
                    docs/templates/security-policy.md docs/templates/vulnerability-disclosure-policy.md \
                    docs/templates/dpa.md docs/templates/privacy-notice.md \
                    docs/templates/secret-leak-runbook.md \

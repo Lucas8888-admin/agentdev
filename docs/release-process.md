@@ -419,4 +419,4 @@ echo "✅ 全部通过"
 - [compliance-playbook.md](compliance-playbook.md) —— 完整合规操作
 - [audit-checklist.md](audit-checklist.md) —— 审计清单
 - [sbom-guide.md](sbom-guide.md) —— SBOM 实操
-- [../.github/workflows/license-check.yml](../.github/workflows/license-check.yml) —— 本项目的 CI 示例
+- [`.github/workflows/license-check.yml`](https://github.com/Lucas8888-admin/agentdev/blob/main/.github/workflows/license-check.yml) —— 本项目的 CI 示例
