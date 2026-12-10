@@ -13,7 +13,16 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
 const DIST = resolve(import.meta.dirname, 'dist')
-const BASE = (process.env.DOCS_BASE || '/').replace(/\/+$/, '')
+
+/** 站点 base：优先取 DOCS_BASE，否则从产物里的 assets 路径反推（镜像站是子路径部署）。 */
+function detectBase() {
+  if (process.env.DOCS_BASE) return process.env.DOCS_BASE.replace(/\/+$/, '')
+  const html = readFileSync(join(DIST, 'index.html'), 'utf8')
+  const m = html.match(/(?:href|src)="([^"]*?)assets\/[^"]*\.(?:js|css)"/)
+  return m ? m[1].replace(/\/+$/, '') : ''
+}
+
+const BASE = detectBase()
 
 function walk(dir, out = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
