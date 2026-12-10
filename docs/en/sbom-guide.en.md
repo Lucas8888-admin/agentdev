@@ -4,19 +4,20 @@
 
 ## Why
 
-Without an SBOM you cannot answer: what did we use, under what licenses, and are any
-of them prohibited. "Probably a few hundred, mostly MIT" scores zero in due
-diligence, audits, and litigation.
+In the absence of an SBOM, an organization cannot determine which components it used, under
+which licenses they were used, and whether any of them is prohibited. An answer such as
+"probably a few hundred, mostly MIT" carries no weight in due diligence, audits, or
+litigation.
 
-Uses: compliance audits, vulnerability response (Log4Shell-style), M&A due
-diligence, customer questionnaires, tender documents, supply chain security.
+Typical uses: compliance audits, vulnerability response of the Log4Shell type, M&A due
+diligence, customer questionnaires, tender documents, and supply chain security.
 
 ## Formats
 
 | Format | Standard | Notes | Recommended |
 |---|---|---|---|
 | **CycloneDX** | OWASP | Lightweight, JSON/XML, good ecosystem | **Default choice** |
-| **SPDX** | Linux Foundation | ISO/IEC 5962 | When ISO certification is needed |
+| **SPDX** | Linux Foundation | ISO/IEC 5962 | Where ISO certification is required |
 | **SWID** | ISO/IEC 19770-2 | Tag-based | Commercial software distribution |
 
 ### Minimal CycloneDX example
@@ -42,15 +43,16 @@ diligence, customer questionnaires, tender documents, supply chain security.
 }
 ```
 
-Key fields: `licenses[].license.id` (SPDX identifier), `purl`, exact `version`.
+The key fields are `licenses[].license.id` (the SPDX identifier), `purl`, and an exact
+`version`.
 
 ## Tools
 
 | Tool | Scope | Notes |
 |---|---|---|
-| **syft** | Multi-language, images, filesystems | **First choice** — single binary |
+| **syft** | Multi-language, images, filesystems | **First choice**; a single binary |
 | **cdxgen** | Multi-language, images | Official CycloneDX generator |
-| **trivy** | Images, filesystems, SBOM | Also does vulnerability scanning |
+| **trivy** | Images, filesystems, SBOM | Also performs vulnerability scanning |
 | **grype** | SBOM-based | Vulnerability scanning |
 
 ```bash
@@ -65,13 +67,13 @@ syft registry:ghcr.io/org/app:1.2.3 -o cyclonedx-json=sbom.json
 |---|---|---|
 | Node.js | `npx @cyclonedx/cyclonedx-npm` | `package-lock.json` must be committed |
 | Python | `cyclonedx-py environment` | Pin versions with `==` |
-| Go | `go version -m ./binary` | Dependency info is compiled in |
+| Go | `go version -m ./binary` | Dependency information is compiled in |
 | Java | `mvn cyclonedx:makeAggregateBom` | or the Gradle plugin |
 | Rust | `cargo cyclonedx` | — |
 | C/C++ | `syft dir:.` + `dpkg-query -W` | Hardest; no standard dependency management |
-| Containers | `syft registry:...` | **Generate from the final image**, not the source tree |
+| Containers | `syft registry:...` | **Generated from the final image**, not the source tree |
 
-## What an SBOM should contain
+## Required SBOM content
 
 Minimum:
 - [ ] Component name
@@ -90,8 +92,8 @@ Advanced:
 
 | Gap | Consequence |
 |---|---|
-| No license field | Cannot assess compliance |
-| Version as a range | Cannot determine the actual version |
+| No license field | Compliance cannot be assessed |
+| Version as a range | The actual version cannot be determined |
 | Direct dependencies only | Misses ~90% of transitive dependencies |
 | Generated from source, not image | Does not match what is distributed |
 | System libraries missing | Missing C/C++ dependencies |
@@ -137,29 +139,33 @@ artifacts/
     └── compliance-record.md
 ```
 
-**Do not rely on CI artifact storage** — it typically expires in 90 days.
+CI artifact storage is not to be relied upon as the sole repository, since it typically
+expires after 90 days.
 
 ## FAQ
 
-**How detailed?** Enough to answer "what version, what license". Not per-file.
+**How detailed should the SBOM be?** The level of detail must suffice to answer the
+questions of which version and which license are involved. Per-file granularity is not
+required.
 
-**Include dev dependencies?** Production dependencies for the artifact; all
-dependencies for the source package. Generate both.
+**Are development dependencies included?** Production dependencies are recorded for the
+artifact and all dependencies for the source package. Both are generated.
 
-**System libraries?** Container scanning includes them. Bare-metal deployments need
-manual `dpkg -l` / `rpm -qa` records.
+**Are system libraries included?** Container scanning includes them. Bare-metal deployments
+require manual `dpkg -l` / `rpm -qa` records.
 
-**Does an SBOM leak trade secrets?** It lists component names and versions only, not
-your code. It may reveal your stack — sensitive projects can share a trimmed version
-with customers only.
+**Does an SBOM leak trade secrets?** It lists component names and versions only, not the
+organization's own code. It may reveal the technology stack, so sensitive projects can
+share a trimmed version with customers only.
 
-**`NOASSERTION`?** Investigate each one. If unknown, treat as all rights reserved —
+**What is to be done with `NOASSERTION`?** Each occurrence is investigated. Where the
+license remains unknown, the component is treated as all rights reserved, and therefore
 unusable.
 
-**Multiple licenses?** List all. Multiple licenses usually mean OR or AND; express it
-in the `expression` field.
+**How are multiple licenses represented?** All of them are listed. Multiple licenses
+usually denote OR or AND, which is expressed in the `expression` field.
 
-**Commit the SBOM to git?** Not necessary and it bloats the repo. Use CI artifacts or
-release attachments.
+**Should the SBOM be committed to git?** This is not necessary, and it increases the size
+of the repository. CI artifacts or release attachments are used instead.
 
-**How often?** Every release; weekly for trend monitoring.
+**How often is the SBOM generated?** At every release, and weekly for trend monitoring.

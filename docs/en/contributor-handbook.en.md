@@ -1,6 +1,7 @@
 # Contributor Handbook (English)
 
-> [CONTRIBUTING.md](../../CONTRIBUTING.md) covers process; this covers **how to do it well**.
+> [CONTRIBUTING.md](../../CONTRIBUTING.md) addresses process; the present document addresses
+> **how the work is performed well**.
 > Chinese original: [../contributor-handbook.md](../contributor-handbook.md).
 
 ## First contribution
@@ -10,17 +11,17 @@
 | Fix a typo | Very low | First time |
 | Add an example | Low | First time |
 | Fix a labeled bug | Low–medium | Second time |
-| Add a small feature | Medium | After you're familiar |
+| Add a small feature | Medium | Once familiar |
 | Refactor | High | Discuss first |
 
-**Don't open with a large refactor.** Open an issue to discuss direction first,
-otherwise the work is likely wasted.
+**A contribution should not begin with a large refactor.** An issue is opened first in
+order to discuss the direction; otherwise the work is likely to be wasted.
 
-Before starting: read [CONTRIBUTING.md](../../CONTRIBUTING.md), sign
-[CLA.md](../../CLA.md) (**no exceptions**), search for existing issues/PRs, and open
-an issue for anything large.
+Before work begins: [CONTRIBUTING.md](../../CONTRIBUTING.md) is read, [CLA.md](../../CLA.md)
+is signed (**without exception**), existing issues and pull requests are searched, and an
+issue is opened for any substantial change.
 
-## Writing a good PR
+## Preparing a pull request
 
 ### One PR, one thing
 
@@ -28,7 +29,8 @@ an issue for anything large.
 
 ✅ `fix: license detection crashes on empty repositories`
 
-**A reviewer should be able to describe the PR in one sentence.** If they can't, split it.
+**A reviewer should be able to describe the pull request in one sentence.** Where this is
+not possible, the change is split.
 
 ### PR description structure
 
@@ -64,9 +66,9 @@ Conventional Commits, imperative mood:
 | `feat: support batch validation by directory` | `update` |
 | `docs: add commercial licensing decision flow` | `docs changes` |
 
-**Test**: in six months, will this message tell you what changed?
+**Test**: the message is adequate if, after six months, it still identifies what changed.
 
-## Writing a good issue
+## Preparing an issue
 
 ### Bug report
 
@@ -91,7 +93,7 @@ One sentence.
 Screenshots, logs, minimal reproduction repository
 ```
 
-**Bug reports without reproduction steps get the lowest priority.**
+**Bug reports that lack reproduction steps are given the lowest priority.**
 
 ### Feature request
 
@@ -107,17 +109,19 @@ Screenshots, logs, minimal reproduction repository
 ## Alternatives considered
 ```
 
-**"Add feature X" is a wish, not a proposal.** State the problem.
+**A request of the form "Add feature X" is a wish rather than a proposal.** The problem
+must be stated.
 
 ## Code style
 
-1. **Match the existing code** — don't introduce a second approach.
-2. **No unrelated changes** — don't reformat while fixing a bug.
-3. **Accurate names** — `licenseRecords`, not `data`.
+1. **Match the existing code**; a second approach is not introduced.
+2. **No unrelated changes**; no reformatting is performed while a bug is fixed.
+3. **Accurate names**: `licenseRecords` rather than `data`.
 4. **Fewer comments, better names.**
 
-Don't: reformat whole files; mix `var`→`const` with logic changes; leave a pile of
-`// TODO`; introduce a new style tool unilaterally; use cryptic abbreviations.
+The following are not acceptable: reformatting whole files; mixing `var`→`const` changes
+with logic changes; leaving accumulated `// TODO` comments; introducing a new style tool
+unilaterally; using cryptic abbreviations.
 
 ## Tests
 
@@ -133,47 +137,50 @@ test('returns an empty list instead of crashing for an empty repository', () => 
 test('test1', () => {});
 ```
 
-Don't: change tests to make them pass; `sleep` fixed durations; depend on execution
-order; commit commented-out tests.
+The following are not acceptable: changing tests in order to make them pass;
+fixed-duration `sleep` calls; dependence on execution order; committing commented-out
+tests.
 
 ## Documentation
 
-Update docs when: adding a feature (README/usage); changing behavior (docs +
-CHANGELOG); adding a config option; making a breaking change (CHANGELOG + migration
-notes).
+Documentation is updated when a feature is added (README and usage), when behavior is
+changed (documentation and CHANGELOG), when a configuration option is added, and when a
+breaking change is made (CHANGELOG and migration notes).
 
-Style: explain **why**, not just how; give runnable examples; state limits; never
-write "simple" or "obviously".
+Style: the **why** is explained, not only the how; examples are runnable; limits are
+stated; the words "simple" and "obviously" are never used.
 
 ## Responding in review
 
 | Situation | Response |
 |---|---|
-| You agree | Change it, then reply "done in abc123" |
-| You disagree | Explain your reasoning and cite evidence |
-| You're unsure | "I'm not certain — my understanding is X, is that right?" |
-| Out of scope | "That's a separate issue; suggest opening one" |
+| Agreement | The change is made, followed by the reply "done in abc123" |
+| Disagreement | The reasoning is explained and evidence is cited |
+| Uncertainty | "My understanding is X; is that correct?" |
+| Out of scope | "That is a separate issue; a separate issue should be opened" |
 
-Don't: stay silent; say "fixed" without saying what; argue about tone instead of
-substance; reply to everything while only changing some of it.
+The following are not acceptable: remaining silent; stating that a comment is "fixed"
+without stating what was changed; arguing about tone rather than substance; replying to
+every comment while changing only some of them.
 
-Reviews have two kinds of comments: **must fix** (blocks merge) and **suggestion**
-(doesn't block). **If unclear, ask.**
+Review comments fall into two categories: **must fix** (blocks the merge) and
+**suggestion** (does not block). **Where a comment is unclear, clarification is
+requested.**
 
 ## When rejected
 
 | Reason | Meaning |
 |---|---|
-| "Doesn't fit the project's direction" | Fine feature, wrong project |
+| "Does not fit the project's direction" | Fine feature, wrong project |
 | "Scope too large" | Split and resubmit |
 | "Duplicates existing work" | Already covered |
 | "Maintenance burden too high" | Not worth the long-term cost |
 | "No CLA" | Process fix |
 
-Ask for specifics, decide whether to change, then either change or accept. **Don't
-re-argue the same point repeatedly.**
+Specifics are requested, a decision is taken on whether to change, and the point is then
+either changed or accepted. **The same point is not re-argued repeatedly.**
 
-Your code isn't wasted: you can fork, publish it as a separate package, or use it
+The work is not wasted: the code can be forked, published as a separate package, or used
 elsewhere. **AGPL guarantees that freedom.**
 
 ## Long-term participation
@@ -181,11 +188,13 @@ elsewhere. **AGPL guarantees that freedom.**
 Path: file issues → small PRs → sustained contributions → join reviews → write
 access → co-maintenance.
 
-What maintainers value: **reliability** (you do what you say, or say you can't);
-**restraint** (no unrelated changes, no scope creep); **honesty** (say you're unsure,
-don't fabricate); **responsiveness** (acknowledge feedback, even just "looking").
+What maintainers value: **reliability** (commitments are met, or their absence is stated);
+**restraint** (no unrelated changes, no scope creep); **honesty** (uncertainty is stated,
+nothing is fabricated); **responsiveness** (feedback is acknowledged, if only with
+"looking").
 
-Technical skill is the entry bar, not the whole thing.
+Technical skill is the entry bar, not the whole of the assessment.
 
-Don't: nag for review (unless over 2 weeks with no response); open 5 PRs and wait;
-repeat the same request across issues; disappear after one rejection.
+The following are not acceptable: repeated requests for review (except where 2 weeks have
+passed without a response); opening 5 pull requests and waiting; repeating the same request
+across issues; withdrawing after a single rejection.

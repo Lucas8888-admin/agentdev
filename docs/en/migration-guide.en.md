@@ -1,43 +1,44 @@
 # License Migration Guide (English)
 
-> This project went MIT → GPL-3.0 → AGPL-3.0. Chinese original:
+> The licensing of this project has moved MIT → GPL-3.0 → AGPL-3.0. Chinese original:
 > [../migration-guide.md](../migration-guide.md). Not legal advice.
 
-## Three things to settle first
+## Three matters to settle first
 
-### 1. Can you change it unilaterally?
+### 1. Authority to change the license unilaterally
 
-Only the copyright owner (or someone with authorization from all owners) can.
+Only the copyright owner (or someone with authorization from all owners) holds that
+authority.
 
-| Situation | Can change alone? |
+| Situation | Unilateral change |
 |---|---|
-| You are the only contributor | ✅ |
+| Sole contributor | ✅ |
 | External contributors who signed a CLA with relicense rights | ✅ |
-| External contributors without a CLA | ❌ need each one's consent |
-| Work made for hire, company owns it | ⚠️ need company authorization |
+| External contributors without a CLA | ❌ each contributor's consent required |
+| Work made for hire, company owns it | ⚠️ company authorization required |
 
-**This is the most common failure point.** Many projects try to relicense after
-accumulating dozens of contributors and discover they cannot.
+**This is the most common failure point.** Many projects attempt relicensing after
+accumulating dozens of contributors and discover that they cannot.
 
-### 2. Tighten or loosen?
+### 2. Direction of change
 
 | Direction | Feasibility |
 |---|---|
-| Loosen (GPL → MIT) | ✅ You can waive your own rights |
-| Tighten (MIT → GPL) | ⚠️ Needs all owners' consent; **prior grants cannot be revoked** |
-| Same family (GPL → AGPL) | ⚠️ Same as above |
+| Loosen (GPL → MIT) | ✅ The owner may waive its own rights |
+| Tighten (MIT → GPL) | ⚠️ Requires all owners' consent; **prior grants cannot be revoked** |
+| Same family (GPL → AGPL) | ⚠️ As above |
 
-### 3. What problem are you solving?
+### 3. Problem to be solved
 
 | Problem | Solution |
 |---|---|
 | Companies take it and sell a rebrand | Tighten to GPL/AGPL |
 | Closed-source SaaS free-riding | **AGPL** |
 | Enterprise policy rejects AGPL | Stay permissive, monetize via commercial license |
-| Want revenue without open-sourcing | Dual license (AGPL + commercial) |
-| Want to prohibit commercial use | PolyForm Noncommercial (not open source) |
+| Revenue without open-sourcing | Dual license (AGPL + commercial) |
+| Prohibition of commercial use | PolyForm Noncommercial (not open source) |
 
-**Define the problem before choosing the license.**
+**The problem should be defined before the license is chosen.**
 
 ## Direction matrix
 
@@ -48,7 +49,7 @@ accumulating dozens of contributors and discover they cannot.
 | MIT → AGPL-3.0 | ✅ | Same |
 | GPL-3.0 → AGPL-3.0 | ✅ | Section 13 permits |
 | AGPL-3.0 → GPL-3.0 | ⚠️ | Needs all owners; downstream may already rely on AGPL |
-| GPL-3.0 → MIT | ⚠️ | Only for your own code; grants already made stand |
+| GPL-3.0 → MIT | ⚠️ | Only for own code; grants already made stand |
 | Anything → proprietary | ❌ | Released versions stay open forever |
 | Anything → non-commercial | ⚠️ | Released versions remain commercially usable |
 
@@ -61,11 +62,12 @@ git log --format='%an <%ae>' | sort -u
 git shortlog -sne
 ```
 
-Only you → proceed. Others → check for CLAs or obtain written consent and keep records.
+Sole authorship: proceed. Other contributors: check for CLAs, or obtain written
+consent and retain the records.
 
 ### 2. Obtain the official text
 
-**Never hand-copy, never use a secondary source, never use a translation.**
+**Hand-copying, secondary sources, and translations are all prohibited.**
 
 ```bash
 curl -sL https://api.github.com/licenses/agpl-3.0 \
@@ -90,10 +92,12 @@ git commit -m "chore: relicense from MIT to AGPL-3.0"
 
 ### 4. Update README
 
-State: current license name and version; main rights and obligations; a link to
-LICENSE; commercial licensing contact if dual-licensing.
+The README should state: the current license name and version; the principal rights
+and obligations; a link to LICENSE; and the commercial licensing contact where
+dual-licensing applies.
 
-Do not just write "this project uses AGPL-3.0" — that leaves the boundary undefined.
+A single sentence stating that "this project uses AGPL-3.0" leaves the boundary
+undefined.
 
 ### 5. Update source file headers
 
@@ -102,7 +106,8 @@ grep -rl "MIT License" --include='*.js' --include='*.ts' src/ \
   | xargs sed -i 's/MIT License/GNU Affero General Public License v3.0/g'
 ```
 
-Only touch your own files, not third-party code headers.
+Only files owned by the project are modified; third-party code headers are left
+untouched.
 
 ### 6. Update package metadata
 
@@ -110,8 +115,8 @@ Only touch your own files, not third-party code headers.
 { "license": "AGPL-3.0-only" }
 ```
 
-Use SPDX identifiers. `AGPL-3.0-only` and `AGPL-3.0-or-later` mean different things —
-keep them consistent with the LICENSE header.
+SPDX identifiers are to be used. `AGPL-3.0-only` and `AGPL-3.0-or-later` have
+different meanings, and the choice must be consistent with the LICENSE header.
 
 ### 7. Add supporting documents
 
@@ -125,8 +130,8 @@ keep them consistent with the LICENSE header.
 
 ### 8. Handle CLAs
 
-If there are existing contributors without CLAs, get signatures **before** accepting
-new contributions, or the commercial path is permanently blocked.
+Where existing contributors have no CLA, signatures must be obtained **before** new
+contributions are accepted; otherwise the commercial path is permanently blocked.
 
 ### 9. Verify
 
@@ -135,13 +140,13 @@ gh api repos/OWNER/REPO --jq '.license'
 # {"key":"agpl-3.0","name":"GNU Affero General Public License v3.0",...}
 ```
 
-If `license` is null: the text is incomplete or modified; the filename is not
-`LICENSE`/`LICENSE.md`/`COPYING`; or you used a custom license GitHub doesn't know.
+Where `license` is null, the text is incomplete or modified, the filename is not
+`LICENSE`/`LICENSE.md`/`COPYING`, or a custom license unknown to GitHub has been used.
 
 ### 10. Notify downstream
 
-Announce in Release Notes, README, and community channels: the reason, the impact,
-the commercial contact, and the status of historical versions (unchanged).
+Notification in Release Notes, README, and community channels should cover the reason,
+the impact, the commercial contact, and the status of historical versions (unchanged).
 
 ## Prior grants cannot be revoked
 
@@ -151,41 +156,42 @@ commit B (GPL-3.0) ── anyone may use that commit under GPL-3.0, forever
 commit C (AGPL)    ── current
 ```
 
-Anyone can `git checkout` commit A and use that code under MIT. You cannot revoke
-a grant already made.
+Any party may `git checkout` commit A and use that code under MIT. A grant already
+made cannot be revoked.
 
-### What this means
+### Implications
 
 - Tightening does **not** retroactively stop existing users;
 - It does stop **new** users from using **new** code under the old license;
-- If your target customers dig through history, tightening has limited effect.
+- Where prospective customers examine the history, tightening has limited effect.
 
-### To truly tighten
+### Genuine tightening
 
-Only rewriting history (`git filter-repo`) and force-pushing — which breaks every
-downstream fork and reference, while already-distributed copies remain valid.
-**Not practical.**
+The only route is rewriting history (`git filter-repo`) and force-pushing, which
+breaks every downstream fork and reference, while already-distributed copies remain
+valid. **This is not practical.**
 
 ## Contributor authorization
 
-**With a CLA** containing relicense rights, you can change the license unilaterally.
+**With a CLA** containing relicense rights, the license can be changed unilaterally.
 This is the core reason dual-licensed projects require a CLA.
 
 **Without a CLA**, three options:
 1. Obtain written consent from each contributor (safest, but contributors may be unreachable);
-2. Relicense only your own portions (result: a mixed-license project, legally messy);
+2. Relicense only the portions owned by the project (result: a mixed-license project, legally problematic);
 3. Abandon the change (the realistic choice for many projects).
 
-**If a contributor is unreachable**: try GitHub, email, and social media, keep
-records of the attempts. If the contribution is trivial (a typo fix), practical risk
-is low but legally imperfect. Consider rewriting that portion.
+**Where a contributor is unreachable**: contact through GitHub, email, and social
+media, retaining records of the attempts. Where the contribution is trivial (a typo
+fix), the practical risk is low but the legal position remains imperfect; rewriting
+that portion should be considered.
 
 ## Downstream impact
 
 - **Already distributed versions**: unaffected.
-- **Active forks**: keep the old license.
-- **Dependents**: tightening may force them to switch dependencies, open-source, or
-  buy a license. Announce in advance and allow a transition period.
+- **Active forks**: retain the old license.
+- **Dependents**: tightening may force them to switch dependencies, to open-source, or
+  to purchase a license. Advance notice and a transition period are required.
 - **Enterprise users**: may trigger a re-review of weeks, forced removal, or a
   commercial purchase.
 
@@ -209,12 +215,12 @@ is low but legally imperfect. Consider rewriting that portion.
 
 | Mistake | Consequence | Correct approach |
 |---|---|---|
-| Hand-copying the text, dropping paragraphs | GitHub can't detect it; validity in doubt | Use the official API or system text |
+| Hand-copying the text, dropping paragraphs | GitHub cannot detect it; validity in doubt | Use the official API or system text |
 | Replacing the project name inside the license text | **Tampering — invalid** | Never modify license text |
 | Only writing one line in README | Undefined boundary | Attach the full LICENSE plus substantive text |
-| Believing you can revoke prior grants | Factually wrong | Prior grants are irrevocable |
+| Belief that prior grants can be revoked | Factually wrong | Prior grants are irrevocable |
 | Relicensing with external contributors present | No authority; may be void | Resolve CLA or obtain consent first |
 | Wrong SPDX identifier | Inconsistent declaration | Use `-only` or `-or-later` consistently |
-| Using a model license for code | GitHub can't detect it | Use an OSI-approved license |
+| Using a model license for code | GitHub cannot detect it | Use an OSI-approved license |
 | Forgetting package metadata | Tools read the wrong license | Update it |
 | Not notifying downstream | Community backlash, broken dependents | Announce in advance |

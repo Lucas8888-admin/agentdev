@@ -1,69 +1,73 @@
 # Template: Replying to a Compliance Notice
 
-> **Don't delay, don't pretend you didn't see it.** Miss the 30-day window and the
-> permanent reinstatement is gone.
+> **No delay and no pretence of non-receipt.** If the 30-day window is missed, permanent
+> reinstatement is lost.
 
-## Case A — Confirmed, can open-source
+## Case A: Confirmed, open-sourcing possible
 
 ```
 Subject: Re: [Compliance Notice] AGPL-3.0 compliance of <product>
 
-Hello,
+Dear Sir or Madam,
 
-Thank you for the notice. We have verified the issue and taken the following steps:
+We acknowledge receipt of the notice. We have verified the issue and taken the following
+steps:
 
-1. **Stopped <the violating activity> on <date>**;
-2. **Published the complete Corresponding Source on <date>**:
+1. <the violating activity> was stopped on <date>;
+2. The complete Corresponding Source was published on <date>:
    - Download: <URL>
    - Build instructions: <URL>
    - Version: <version>, commit: <hash>
-3. **Added a source endpoint to the product UI** (location: <page>, screenshot attached).
+3. A source endpoint was added to the product interface (location: <page>, screenshot
+   attached).
 
 We had misunderstood the obligation and have since revised our internal process to
 prevent recurrence.
 
-Please let us know if you need any additional material to verify.
+Any further material required for verification will be provided on request.
 
-Thank you again for flagging this.
+We are grateful for the notification.
 
 <signature>
 <date>
 ```
 
-## Case B — Confirmed, cannot open-source
+## Case B: Confirmed, open-sourcing not possible
 
 ```
 Subject: Re: [Compliance Notice] AGPL-3.0 compliance of <product>
 
-Hello,
+Dear Sir or Madam,
 
-Thank you for the notice. We have verified and confirmed the issue.
+We acknowledge receipt of the notice. We have verified and confirmed the issue.
 
 Because <customer contract requirements / trade secrets / regulatory constraints>, we
 are unable to publish the source under AGPL-3.0.
 
 We would like to continue using the software lawfully and therefore wish to discuss a
-**commercial license**. Please let us know your licensing options and process.
+**commercial license**. We request details of the available licensing options and
+process.
 
 In the meantime, to limit impact, we have:
 1. Suspended <the relevant distribution/service> on <date>;
 2. Frozen further distribution of the affected versions.
 
-We look forward to your reply.
+We look forward to a reply.
 
 <signature>
 <date>
 ```
 
-## Case C — No violation
+## Case C: No violation
 
 ```
 Subject: Re: [Compliance Notice] AGPL-3.0 compliance of <product>
 
-Hello,
+Dear Sir or Madam,
 
-Thank you for the notice. We have carefully reviewed the situation and believe our
-product is not a derivative work under AGPL-3.0, for the following reasons:
+We acknowledge receipt of the notice. We have carefully reviewed the situation and
+consider that our product is not a derivative work under AGPL-3.0, for the following
+reasons:
 
 ## Architecture
 
@@ -80,7 +84,7 @@ with our own code only over standard <HTTP/gRPC/queue>. Specifically:
 Under AGPL-3.0 Section 0's definitions of "propagate" and "convey", and Section 5's
 definition of derivative works, we consider these independent programs.
 
-## Obligations we do fulfil
+## Obligations fulfilled
 
 1. The project is used verbatim, unmodified;
 2. All copyright notices and the license are preserved;
@@ -88,34 +92,37 @@ definition of derivative works, we consider these independent programs.
 
 ## Request
 
-If you still have concerns, we would welcome a technical discussion. We can share the
-architecture documentation and would appreciate your specific reasoning.
+Should concerns remain, we would welcome a technical discussion. We can share the
+architecture documentation and would welcome the specific reasoning behind the
+assessment.
 
-We respect your rights and hope to resolve this on the facts.
+We respect the rights of the notifying party and hope to resolve this matter on the
+facts.
 
 <signature>
 <date>
 ```
 
-## Case D — Past the deadline
+## Case D: Past the deadline
 
 ```
 Subject: Re: [Compliance Notice] AGPL-3.0 compliance of <product>
 
-Hello,
+Dear Sir or Madam,
 
-We received your notice on <date> and failed to reply promptly due to an internal
-process gap. We apologize.
+The notice was received on <date>, and a prompt reply was not provided owing to an
+internal process gap. We apologize.
 
 We confirm the issue and completed remediation on <date>:
 - Source: <URL>
 - What was changed: <description>
 
-We understand we are past the 30-day window. We ask that you consider that this is our
-first violation and that we have substantively cured it, and give us the opportunity to
-remedy the situation. We are willing to discuss the impact during the intervening period.
+We understand that the 30-day window has passed. We ask that consideration be given to
+the fact that this is our first violation and that it has been substantively cured, and
+that an opportunity be given to remedy the situation. We are willing to discuss the
+impact during the intervening period.
 
-Please let us know if you need additional material.
+Further material will be provided on request.
 
 <signature>
 <date>
@@ -125,12 +132,12 @@ Please let us know if you need additional material.
 
 | Rule | Why |
 |---|---|
-| **Reply immediately** | Even "received, verifying" buys time |
+| **Reply immediately** | Even "received, verifying" gains time |
 | **Preserve evidence** | Remediation timestamps, deployment logs, screenshots |
-| **Never destroy evidence** | Deleting repos or history may be an aggravating factor |
-| **Don't deflect** | "It was a contractor" or "an employee did it" doesn't transfer liability |
-| **Written only** | Keep the trail; don't rely on phone calls |
-| **Consult a lawyer** | For material amounts, get advice before replying |
+| **Never destroy evidence** | Deletion of repositories or history may be an aggravating factor |
+| **No deflection** | "It was a contractor" or "an employee did it" does not transfer liability |
+| **Written only** | Keep the trail; do not rely on phone calls |
+| **Consult a lawyer** | For material amounts, obtain advice before replying |
 
 ## Timeline
 

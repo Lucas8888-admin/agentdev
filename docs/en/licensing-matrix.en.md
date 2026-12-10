@@ -3,7 +3,7 @@
 > This project is **AGPL-3.0**. Chinese original: [../licensing-matrix.md](../licensing-matrix.md).
 > Not legal advice. Based on FSF compatibility guidance and SPDX definitions.
 
-## Compatibility is directional
+## Directionality of compatibility
 
 ```
 Direction 1: their code → into this project
@@ -13,36 +13,36 @@ Direction 2: this project's code → into their project
              Does AGPL-3.0 permit its code to be covered by that license?
 ```
 
-The answers can differ. MIT code can go into an AGPL project; AGPL code cannot
-go into an MIT project.
+The two answers can differ: MIT code can be incorporated into an AGPL project, whereas
+AGPL code cannot be incorporated into an MIT project.
 
-## Upstream: can you bring AGPL-3.0 code into your project?
+## Upstream: incorporation of AGPL-3.0 code into the project
 
-| Your license | Allowed | Note |
+| Project license | Allowed | Note |
 |---|---|---|
 | AGPL-3.0 | ✅ | Same license |
-| GPL-3.0 | ✅ | Section 13 permits; your project inherits the network clause |
+| GPL-3.0 | ✅ | Section 13 permits; the project inherits the network clause |
 | GPL-2.0-or-later | ⚠️ | Confirm it may be used as GPL-3.0 |
 | GPL-2.0-only | ❌ | Incompatible |
 | LGPL-3.0 | ⚠️ | If the whole is a derivative work, treat as AGPL |
 | MPL-2.0 | ❌ usually | File-level copyleft cannot cover whole-work obligations |
 | Apache-2.0 | ❌ | Permissive licenses cannot carry copyleft obligations |
 | MIT / BSD | ❌ | Same |
-| Proprietary | ❌ | Unless you buy a commercial license |
+| Proprietary | ❌ | Unless a commercial license is obtained |
 | No license | ❌ | No grant = no use |
 
-**"❌ not allowed" means**: not that copying is technically impossible, but that
-after copying your project must become AGPL-3.0 overall. If you won't do that,
-you cannot bring the code in.
+The notation **"❌ not allowed"** does not signify that copying is technically impossible;
+it signifies that, after the copy, the project must as a whole become AGPL-3.0. Where that
+outcome is not accepted, the code cannot be incorporated.
 
-## Downstream: can this project include their code?
+## Downstream: inclusion of upstream code in this project
 
 | Upstream license | Allowed | Condition |
 |---|---|---|
 | **MIT / BSD-2 / BSD-3 / ISC** | ✅ | Keep copyright and license text |
-| **Apache-2.0** | ✅ | Keep NOTICE; mind patent terms |
+| **Apache-2.0** | ✅ | Keep NOTICE; patent terms apply |
 | **MPL-2.0** | ✅ | Modified MPL files keep MPL notices |
-| **LGPL-2.1 / LGPL-3.0** | ⚠️ | Dynamic linking usually fine; static linking or modifying the library needs care |
+| **LGPL-2.1 / LGPL-3.0** | ⚠️ | Dynamic linking is usually acceptable; static linking or modification of the library requires care |
 | **GPL-3.0** | ✅ | May be upgraded to AGPL-3.0 |
 | **GPL-2.0-or-later** | ⚠️ | Confirm upgrade path to v3 |
 | **AGPL-3.0** | ✅ | Same |
@@ -59,7 +59,7 @@ you cannot bring the code in.
 
 ## Pairwise matrix
 
-Rows are "code being brought in", columns are "your project".
+Rows denote the code being incorporated; columns denote the receiving project.
 
 |  | MIT | Apache-2.0 | MPL-2.0 | LGPL-3.0 | GPL-3.0 | **AGPL-3.0** |
 |---|---|---|---|---|---|---|
@@ -72,14 +72,15 @@ Rows are "code being brought in", columns are "your project".
 
 ## Five rules
 
-1. **Copyleft flows up, not down.** Permissive code can always enter a copyleft
-   project; copyleft code can never enter a permissive one.
+1. **Copyleft obligations flow upwards, not downwards.** Permissive code can always be
+   incorporated into a copyleft project; copyleft code can never be incorporated into a
+   permissive one.
 2. **Mixed code in one file takes the strictest license.**
-3. **Separate processes / separate distribution units may use different licenses** —
-   but "separate" is a technical question, not a declaration.
-4. **AGPL's extra obligation propagates to the whole derivative work.**
-5. **Patent terms can stack.** Apache-2.0's patent grant coexists with AGPL's;
-   keep Apache notices.
+3. **Separate processes or separate distribution units may carry different licenses**,
+   although separateness is a technical question and not a matter of declaration.
+4. **The additional obligation of AGPL propagates to the whole derivative work.**
+5. **Patent terms can accumulate.** The patent grant of Apache-2.0 coexists with that of
+   AGPL; Apache notices must be retained.
 
 ## Decision flow
 
@@ -99,28 +100,28 @@ Rows are "code being brought in", columns are "your project".
 5. Still unsure? → raise it in the PR, don't decide alone
 ```
 
-## Seven traps
+## Seven common misconceptions
 
-**"MIT is safest."** Safest for *users*, worst for *authors*. Converting an AGPL
-project to MIT permanently gives up all leverage.
+**"MIT is safest."** It is the safest choice for *users* and the least favorable for
+*authors*. Converting an AGPL project to MIT permanently relinquishes all leverage.
 
-**"We only import it, that's not including it."** If it's compiled into the
-artifact, it's included.
+**"Importing is not inclusion."** If the code is compiled into the artifact, it is
+included.
 
-**"There's no LICENSE file, so it must be usable."** No license = all rights
-reserved. Unusable by default.
+**"The absence of a LICENSE file implies usability."** The absence of a license means that
+all rights are reserved; the component is unusable by default.
 
-**"Creative Commons works for code."** CC is designed for content, not software;
-it lacks patent and source-form provisions.
+**"Creative Commons works for code."** Creative Commons is designed for content rather
+than software; it lacks patent and source-form provisions.
 
-**"The README says MIT, so it's MIT."** The `LICENSE` file governs. README
+**"A README statement of MIT makes the license MIT."** The `LICENSE` file governs. README
 statements generally do not constitute a grant.
 
-**"`-or-later` is the same as GPL-3.0."** Not the same. Confirm the code may
-actually be upgraded.
+**"`-or-later` is the same as GPL-3.0."** The two are not the same. Confirmation is
+required that the code may in fact be upgraded.
 
-**"All open source licenses are compatible."** Incompatibility is common.
-GPL-2.0-only vs GPL-3.0, Apache-2.0 vs GPL-2.0.
+**"All open source licenses are compatible."** Incompatibility is common: GPL-2.0-only
+against GPL-3.0, and Apache-2.0 against GPL-2.0.
 
 ## References
 

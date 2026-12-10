@@ -2,54 +2,54 @@
 
 > Chinese original: [../agpl-source-and-secrecy.md](../agpl-source-and-secrecy.md).
 
-A user invokes §13 and asks for the source. What goes into the archive? Too little is a breach; too much is an incident — and incidents arrive faster and cost more.
+A user invokes §13 and requests the source. The question is what enters the archive. Too little constitutes a breach; too much constitutes an incident, and incidents arrive sooner and cost more.
 
-The most accident-prone page here, and not because the clause is hard: fulfilling the obligation and causing the leak are the same act of bundling files. Teams skip stripping under pressure, then find a test admin account in the tarball later.
+This is the page most prone to accident, and not because the clause is difficult: fulfilling the obligation and causing the leak are the same act of bundling files. Under pressure, teams omit the stripping step and later discover a test administrator account in the tarball.
 
-Readers: SaaS operators, release engineers, and the lawyer signing off on the handover.
+Intended readers: SaaS operators, release engineers, and the lawyer approving the handover.
 
-## What §13 actually requires
+## The requirements of §13
 
 The operative sentence (AGPL-3.0 §13, first paragraph):
 
 > Notwithstanding any other provision of this License, if you modify the Program, your modified version must prominently offer all users interacting with it remotely through a computer network (if your version supports such interaction) an opportunity to receive the Corresponding Source of your version by providing access to the Corresponding Source from a network server at no charge, through some standard or customary means of facilitating copying of software.
 
-Five elements, none optional:
+Five elements, none of them optional:
 
 | Element | Text | In practice |
 |---|---|---|
 | Trigger one | `if you modify the Program` | Unmodified versions owe nothing new |
-| Trigger two | `supports such interaction` | Remote interaction — SaaS almost always does |
-| Who is owed | `all users interacting with it remotely` | Users, not the world, not payers only |
-| What is owed | `opportunity to receive the Corresponding Source` | An opportunity; no need to push it |
-| How | `prominently`, `at no charge`, `standard or customary means` | Prominent, free, ordinary |
+| Trigger two | `supports such interaction` | Remote interaction; SaaS almost always provides it |
+| Who is owed | `all users interacting with it remotely` | Users, not the public at large, and not payers alone |
+| What is owed | `opportunity to receive the Corresponding Source` | An opportunity; delivery is not required |
+| How | `prominently`, `at no charge`, `standard or customary means` | Prominent, free of charge, ordinary |
 
-Three things people read past:
+Three points that readers commonly overlook:
 
-- **Every remote user is owed.** Not "all customers", not "anyone who passes review": anyone who can interact with your instance.
-- **"Opportunity" is not "publication".** No homepage link is required — but once a user holds the source, §10 grants redistribution rights, so nothing stops it spreading.
-- **The modification notice is separate.** §5a requires prominent dated notices on modified works, alongside §13; SaaS does not waive it.
+- **Every remote user is owed.** Not "all customers", not "anyone who passes review": any party able to interact with the instance.
+- **"Opportunity" is not "publication".** A homepage link is not required; however, once a user holds the source, §10 grants redistribution rights, and its spread cannot be prevented.
+- **The modification notice is a separate obligation.** §5a requires prominent dated notices on modified works, alongside §13; SaaS does not waive that requirement.
 
-§13's second paragraph: combined GPLv3 works need their source included too.
+The second paragraph of §13: combined GPLv3 works require their source to be included as well.
 
-## What you must provide, what you must never provide
+## Required and prohibited content
 
-The left column cannot be omitted; the right must not be included — not "need not be mentioned", but must not be handed over.
+The left column cannot be omitted; the right column must not be included: not merely "need not be mentioned", but must not be handed over.
 
 | Item | Verdict | Note |
 |---|---|---|
-| Complete modified source, including your own code | Required | "Your version" |
+| Complete modified source, including the distributor's own code | Required | "Your version" |
 | Build scripts, compile and install instructions | Required | "scripts to control those activities" |
 | Interface definition files (IDL, `.proto`, types) | Required | Named explicitly |
 | Source of shared libraries designed to be required | Required | Intimate data or control flow qualifies |
 | Full license text, copyright notices, change notices | Required | §5a, §5b, §4 |
 | User data (tables, uploads, message content) | Never | Unrelated to source; data law applies |
 | Keys, tokens, private certificates, signing keys | Never | Handing them over is an incident |
-| Production config (real DB hosts, internal domains, accounts) | Never | Use placeholders and documented variables |
-| Code or documents under third-party NDA | Never | Get permission, or remove from the deliverable |
+| Production config (real DB hosts, internal domains, accounts) | Never | Placeholders and documented variables are used instead |
+| Code or documents under third-party NDA | Never | Obtain permission, or remove from the deliverable |
 | Personal data (log samples, real datasets) | Never | Synthetic or redacted samples |
 
-The hard call: **the conflict lands on build scripts.** They must be delivered, and they habitually hardcode internal registries and deploy credentials. Do not delete the script; parameterize it — keep structure, extract values.
+The difficult case: **the conflict falls on build scripts.** They must be delivered, and they habitually hardcode internal registries and deployment credentials. The script must not be deleted; it must be parameterised, with structure retained and values extracted.
 
 ```bash
 # Wrong: internal address and credential baked into the script
@@ -59,9 +59,9 @@ docker login registry.internal.corp -u deploy -p 'ghp_xxxxxxxx'
 docker login "$REGISTRY_HOST" -u "$REGISTRY_USER" -p "$REGISTRY_TOKEN"
 ```
 
-## Where Corresponding Source ends
+## The boundary of Corresponding Source
 
-The §1 definition draws the line:
+The definition in §1 draws the boundary:
 
 > ... all the source code needed to generate, install, and (for an executable work) run the object code and to modify the work, including scripts to control those activities. However, it does not include the work's System Libraries, or general-purpose tools or generally available free programs ... not part of the work.
 
@@ -73,19 +73,19 @@ The §1 definition draws the line:
 | Source and interface definitions to modify | Anything regenerable from that source |
 | Source of libraries designed to be required | Independent programs with no tight coupling |
 
-Boundary calls:
+Boundary determinations:
 
-- **Frontend bundle?** Not source; the generator code and build script are.
-- **Vendored npm packages?** Usually not — generally available. Supply lockfiles (`package-lock.json`, `go.sum`) and retrieval method, or the build cannot be reproduced.
-- **Schema and migrations?** Needed to install: yes. Seed data: no.
-- **Internal admin console?** A single work with the main service (shared sessions, direct writes on the same tables, internal RPC): yes. Public API only: usually no — and the line needs architectural evidence.
-- **Model weights?** Not the preferred form for modification: outside. The loading and fine-tuning code: inside.
+- **Frontend bundle:** not source; the generator code and build script are.
+- **Vendored npm packages:** usually not, being generally available. Lockfiles (`package-lock.json`, `go.sum`) and the retrieval method must be supplied, or the build cannot be reproduced.
+- **Schema and migrations:** required for installation, therefore included. Seed data: excluded.
+- **Internal admin console:** a single work with the main service (shared sessions, direct writes on the same tables, internal RPC), therefore included. Public API only: usually excluded, and the determination requires architectural evidence.
+- **Model weights:** not the preferred form for modification, therefore outside. The loading and fine-tuning code: inside.
 
-## What is left of trade secrets
+## The remaining scope of trade secrets
 
-The costly misunderstanding: **an AGPL project has no trade secret in its code.** Serving users plus §10's redistribution right kills "we hide the code for advantage"; NDAs and approval gates fight the legal structure.
+The costly misunderstanding: **an AGPL project holds no trade secret in its code.** Serving users, together with the redistribution right in §10, defeats the strategy of hiding the code for competitive advantage; NDAs and approval gates contend against the legal structure.
 
-Your company still has trade secrets:
+The company nevertheless retains trade secrets:
 
 | Still protected | Why |
 |---|---|
@@ -95,7 +95,7 @@ Your company still has trade secrets:
 | Operations knowledge (runbooks, capacity models) | Not Corresponding Source |
 | Trademarks and brand | Trademark law governs; AGPL §7(e) grants no trademark rights |
 
-Draw the line by **deliverable boundary, not company boundary**: a list, each item marked in or out, signed by the architect, updated per release.
+The boundary is drawn by **deliverable boundary, not company boundary**: a list, each item marked in or out, signed by the architect and updated with each release.
 
 ```yaml
 # delivery-boundary.yaml — updated with every release
@@ -114,37 +114,37 @@ out_of_scope:                  # outside it: never archive
 judgement_owner: architecture  # decides boundary disputes
 ```
 
-Last trap: **splitting a module into an "internal microservice" to dodge the obligation.** Shared session state, direct writes on the same tables, tight internal RPC — the split changes nothing.
+A final pitfall: **splitting a module into an "internal microservice" in order to avoid the obligation.** Shared session state, direct writes on the same tables, tight internal RPC: the split changes nothing.
 
-## Why obfuscation, minification, and binaries fail
+## Failure of obfuscation, minification, and binaries
 
-Three independent reasons, any one fatal.
+Three independent grounds, any one of them fatal.
 
-**The definition.** §13 requires Corresponding Source; §1 defines Source Code as the preferred form for making modifications. Obfuscated code, minified one-liners, and compiled output are not that form.
+**The definition.** §13 requires Corresponding Source; §1 defines Source Code as the preferred form for making modifications. Obfuscated code, minified single-line output and compiled output are not that form.
 
-**The format.** §6 requires a form that `must require no special password or key for unpacking, reading or copying`. Encrypted archives and proprietary formats violate this.
+**The format.** §6 requires a form that `must require no special password or key for unpacking, reading or copying`. Encrypted archives and proprietary formats violate this requirement.
 
-**Further restrictions.** §10 forbids further restrictions on granted rights. "Sign an NDA to receive it" adds a contractual condition — mainstream reading calls that a further restriction. Debate continues; the safe course: **attach no condition**, at most a working contact address.
+**Further restrictions.** §10 forbids further restrictions on the rights granted. "Sign an NDA to receive it" adds a contractual condition, which the mainstream reading treats as a further restriction. The debate continues; the safe course is to **attach no condition**, at most a working contact address.
 
 "Binaries only" fails at the definitional level: a binary is not source.
 
 ## Four recurring situations
 
-### Who gets the source in multi-tenant SaaS
+### Recipients of the source in multi-tenant SaaS
 
-Every user who interacts over the network — end users and tenant administrators alike. Paying customers only, trials excluded, fails `all users`. Cheapest: a Source link visible to every logged-in user, pointing at one archive. Do not build "submit a request, legal reviews, reply in seven days" — approval deviates from `at no charge` and `standard or customary means`.
+Every user who interacts over the network, end users and tenant administrators alike. Restriction to paying customers, with trials excluded, fails the requirement of `all users`. The least costly arrangement is a Source link visible to every logged-in user, pointing at a single archive. A process of "submit a request, legal reviews, reply in seven days" should not be built: approval deviates from `at no charge` and `standard or customary means`.
 
-### Does the source expose the customer list
+### Exposure of the customer list
 
-No — provided the list was never in the deliverable. The risk is packaging production config, seed data, tenant fixtures, and log samples. Scan for data patterns first (table names, email shapes, internal domains, personal names). See [Hardening a source release](source-release-hardening.en.md).
+No, provided the list was never part of the deliverable. The risk lies in packaging production config, seed data, tenant fixtures and log samples. Scanning for data patterns should precede release (table names, email shapes, internal domains, personal names). See [Hardening a source release](source-release-hardening.en.md).
 
-### Can I ship only a diff
+### Distribution of a diff alone
 
-No. §13 wants the complete Corresponding Source of "your version". A diff works in one case: baseline version plus full patch series, baseline publicly obtainable. Even then, build scripts, dependency locks, and interface changes get missed. Ship the full archive and log changes in `CHANGELOG`, which also satisfies §5a.
+No. §13 requires the complete Corresponding Source of the version distributed. A diff suffices in one case: the baseline version plus the full patch series, with the baseline publicly obtainable. Even then, build scripts, dependency locks and interface changes are commonly omitted. The full archive should be shipped, with changes recorded in `CHANGELOG`, which also satisfies §5a.
 
-### Passing duties downstream on redistribution
+### Downstream duty transmission on redistribution
 
-§10: on each conveyance the recipient automatically receives a license from the original licensor. If your customer resells — white label, private deployment — they become the provider and §13 lands on them, but you remain the origin: they must be able to hand over yours. The contract should require downstream to keep a source offer live and add no further restrictions. OEM and channel deals miss it; see [vendor management](vendor-management.en.md).
+§10: on each conveyance the recipient automatically receives a license from the original licensor. Where a customer resells (white label, private deployment), that customer becomes the provider and §13 applies to it, but the original party remains the origin: the customer must be able to hand over the original source. The contract should require downstream parties to keep a source offer live and to add no further restrictions. OEM and channel agreements commonly omit this; see [vendor management](vendor-management.en.md).
 
 ## Checklist
 
@@ -160,11 +160,11 @@ No. §13 wants the complete Corresponding Source of "your version". A diff works
 - [ ] Archive holds no user data, personal data, or real test samples
 - [ ] No NDA or other contractual condition attached to obtaining the source
 
-**Recommended (lower the odds of an incident)**
+**Recommended (reduces the likelihood of an incident)**
 
 - [ ] `delivery-boundary.yaml` updated each release, signed by the architect
 - [ ] Credential and data scans in the release pipeline, blocking on any hit
-- [ ] Archive generated with `git archive`, not hand-packed, so untracked files stay out
+- [ ] Archive generated with `git archive`, not hand-packed, so that untracked files stay out
 - [ ] "What changed" recorded in `CHANGELOG`, serving §5a and customers
 - [ ] One named owner for source requests, on the rota
 - [ ] Boundary reviewed annually, especially after splitting microservices
@@ -186,6 +186,6 @@ docker run --rm -v /tmp/rel/myapp-1.2.3:/src -w /src \
   -e REGISTRY_HOST=example.invalid golang:1.22 make build
 ```
 
-The last command proves more than "it builds": it proves the build **needs no production secret**. If it fails, the scripts still depend on internal credentials — and whatever the archive holds, the recipient never gets real Corresponding Source.
+The last command proves more than the fact that the build succeeds: it proves that the build **needs no production secret**. If it fails, the scripts still depend on internal credentials, and whatever the archive holds, the recipient does not receive genuine Corresponding Source.
 
-For the audit side see [Audit rights vs. data protection](audit-vs-privacy.en.md); for a leak that already happened see [Credential leak response](secret-leak-response.en.md).
+For the audit dimension see [Audit rights vs. data protection](audit-vs-privacy.en.md); for a leak that has already occurred see [Credential leak response](secret-leak-response.en.md).

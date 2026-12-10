@@ -2,60 +2,60 @@
 
 > Chinese original: [../pipl-china-privacy.md](../pipl-china-privacy.md).
 
-Licensing and personal information compliance sit with different teams but share a repository, release process, and commit history: collision is inevitable — real data as a fixture, or a refusal to redact because the source must be published.
+Licensing and personal information compliance sit with different teams but share a repository, a release process and a commit history: collision is inevitable, whether through real data used as a fixture or through a refusal to redact on the ground that the source must be published.
 
-This page is for organisations delivering software inside mainland China — self-hosting an AGPL project, implementing it for a customer, or running SaaS on it — covering status, duties, triggers, and how to rank source obligations against data obligations.
+This page addresses organisations delivering software inside mainland China, whether self-hosting an AGPL project, implementing it for a customer or running SaaS on it, and covers status, duties, triggers, and the ranking of source obligations against data obligations.
 
-## The three-law frame
+## The Three-Law Framework
 
-Three statutes stack; one system can trigger all three.
+Three statutes apply cumulatively; a single system can trigger all three.
 
 | Statute | Position | Main duties for a software deliverer |
 |---|---|---|
-| Cybersecurity Law | Network operation security | Multi-level protection (Art.21), logs kept six months, stricter rules for critical infrastructure (Art.31+), collection rules (Art.41–43) |
-| Data Security Law | Classification and grading | Security management system (Art.27), risk monitoring, incident notification (Art.29), important-data risk assessment (Art.30), approval before giving domestic data to foreign judicial or law-enforcement bodies (Art.36) |
+| Cybersecurity Law | Network operation security | Multi-level protection (Art.21), logs retained for six months, stricter rules for critical infrastructure (Art.31+), collection rules (Art.41–43) |
+| Data Security Law | Classification and grading | Security management system (Art.27), risk monitoring, incident notification (Art.29), important-data risk assessment (Art.30), approval before domestic data is provided to foreign judicial or law-enforcement bodies (Art.36) |
 | Personal Information Protection Law | Processing rules | Lawful basis (Art.13), notice and consent (Art.17, 14), separate consent (Art.23, 25, 29, 39), outbound transfer (Art.38+), rights (Art.44–50), security (Art.51), impact assessment (Art.55), breach notification (Art.57) |
 
-- **Log retention does not contradict minimisation.** Keep the minimum fields auditing needs, not whole request bodies.
+- **Log retention does not contradict minimisation.** The minimum fields that auditing requires are retained, not whole request bodies.
 - **Classification decides the impact assessment and the outbound route.** The data map comes first.
-- **PIPL alone governs processing itself**; the others govern systems, where conflicts land.
+- **PIPL alone governs processing itself**; the others govern systems, which is where conflicts arise.
 
-Article-by-article: [China law](china-law.en.md).
+Article-by-article commentary: [China law](china-law.en.md).
 
-## Open source does not change your status
+## Open Source Does Not Change Status
 
-PIPL has no controller/processor pair: one subject, the **personal information processor**, tested by "decides the purpose and method independently"; who wrote the code is irrelevant.
+PIPL has no controller/processor pair: there is one subject, the **personal information processor**, tested by whether it "decides the purpose and method independently"; who wrote the code is irrelevant.
 
-**Deploying for yourself.** You are the processor: notice, lawful basis, security, rights response, breach notification all land on you. Open source lets you audit behaviour, not shed duty.
+**Deployment on own account.** The deploying organisation is the processor: notice, lawful basis, security, rights response and breach notification all fall on it. Open source permits the auditing of behaviour; it does not permit the shedding of duty.
 
-**Deploying for a customer.** The customer is processor; you are entrusted under Art.21 — process as agreed, no sub-entrusting, return or delete at the end. **Retained remote administration** keeps you entrusted.
+**Deployment for a customer.** The customer is the processor; the implementing party is entrusted under Art.21: processing as agreed, no sub-entrusting, and return or deletion at the end. **Retained remote administration** preserves the entrusted status.
 
-**SaaS.** You are entrusted; your own analytics, profiling, or recommendations make you an independent processor for that part, needing its own basis. One dataset can carry two identities.
+**SaaS.** The operator is entrusted; its own analytics, profiling or recommendations make it an independent processor for that part, requiring its own basis. One dataset can carry two identities.
 
-The test is whether the software **offers products or services inside China**: users in China put their data in scope; server location changes storage and outbound analysis only.
+The test is whether the software **offers products or services inside China**: users in China bring their data within scope; server location affects storage and outbound analysis only.
 
-## Notice and consent
+## Notice and Consent
 
-Art.17 fixes the notice items: processor name and contact; purpose, method, categories, retention period; how rights are exercised. Any change of purpose, method, or category means fresh notice, and fresh consent where consent is the basis.
+Art.17 fixes the notice items: processor name and contact details; purpose, method, categories and retention period; and the manner in which rights are exercised. Any change of purpose, method or category requires fresh notice, and fresh consent where consent is the basis.
 
-Retention is most often missed. "Retained long-term" is not a period; it must map to code — "deleted 30 days after closure, backups kept 90 days".
+Retention is most often omitted. "Retained long-term" is not a period; it must map to code, as in "deleted 30 days after closure, backups kept 90 days".
 
-**Separate consent** cannot be one checkbox in the general terms:
+**Separate consent** cannot be a single checkbox in the general terms:
 
 | Case | Basis | Implementation |
 |---|---|---|
 | Sensitive personal information (biometrics, financial accounts, location, children under 14) | Art.29 | Dedicated dialog stating necessity and impact, recorded separately |
 | Providing data to another processor | Art.23 | Recipient name, contact, purpose, method, categories disclosed; consent separate |
-| Public disclosure | Art.25 | Obtained separately; such cases are rare, so usually avoid |
+| Public disclosure | Art.25 | Obtained separately; such cases are rare and are usually avoided |
 | Providing data abroad | Art.39 | Overseas recipient disclosed and consent obtained separately, alongside the outbound route |
 
-**Bundling does not work.** Art.16 forbids refusing service because someone declines or withdraws consent, unless the processing is necessary to provide it. One "I have read and agree" box over recommendations, marketing, and data sharing is textbook bundling.
+**Bundling does not work.** Art.16 prohibits refusing service because a person declines or withdraws consent, unless the processing is necessary to provide it. A single "I have read and agree" box covering recommendations, marketing and data sharing is a textbook case of bundling.
 
 Wording: [privacy notice template](templates/privacy-notice.en.md); consistency with code: [privacy by design](privacy-by-design-agpl.en.md).
 
-## Three routes for outbound data
+## Three Routes for Outbound Data
 
-Art.38 offers three routes, chosen by entity type, volume, and data nature. Thresholds are set by the Cyberspace Administration and change: check current rules, not old documents.
+Art.38 offers three routes, selected by entity type, volume and the nature of the data. Thresholds are set by the Cyberspace Administration and change over time: the current rules apply, not older documents.
 
 | Route | When it applies | Typical duration | Main output |
 |---|---|---|---|
@@ -63,17 +63,17 @@ Art.38 offers three routes, chosen by entity type, volume, and data nature. Thre
 | Standard contract | Not subject to assessment: sign the CAC's standard contract with the recipient and file it with the provincial CAC | Weeks | Filed contract, impact assessment |
 | Certification | Certification by a professional body | Weeks to months | Certificate, assessment materials |
 
-None waives Art.39 notice and separate consent, or the Art.55 assessment. "We signed the standard contract" is one route, not compliance.
+None of these routes waives the Art.39 notice and separate consent, or the Art.55 assessment. "We signed the standard contract" establishes one route, not compliance.
 
-Three implicit channels get missed: remote support into an overseas instance, production data synced to an overseas analytics platform, and **a repository with real data pushed abroad**.
+Three implicit channels are commonly missed: remote support into an overseas instance, production data synchronised to an overseas analytics platform, and **a repository containing real data pushed abroad**.
 
-## Source hosting and localisation
+## Source Hosting and Localisation
 
-"Is GitHub a data export?" depends on what you push.
+Whether GitHub constitutes a data export depends on what is pushed.
 
 **Code is normally not personal information.** Source is expression; hosting it abroad is not "providing personal information abroad", and publishing AGPL source publishes code.
 
-**Data inside the code does trigger it.** Any of these reaching a repository pushed abroad is an outbound transfer and likely a breach:
+**Data inside the code does trigger it.** Any of the following reaching a repository that is pushed abroad constitutes an outbound transfer and likely a breach:
 
 - real phone numbers, ID numbers, addresses in test fixtures;
 - seed data, demo database exports, poorly redacted samples;
@@ -89,9 +89,9 @@ gitleaks protect --staged --redact
 git log --all --diff-filter=A --name-only -- '*.csv' '*.sql' '*.xlsx' '*.json'
 ```
 
-**Localisation is separate.** Art.40 requires critical information infrastructure operators, and processors above the prescribed volume, to keep in China the personal information collected and generated there; it governs **where data is stored**, not where code lives.
+**Localisation is separate.** Art.40 requires critical information infrastructure operators, and processors above the prescribed volume, to keep within China the personal information collected and generated there; it governs **where data is stored**, not where code resides.
 
-The data map is the precondition:
+The data map is a precondition:
 
 ```yaml
 # data-map.yaml — the starting point of classification, not the whole of it
@@ -112,24 +112,24 @@ datasets:
     legal_basis: consent
 ```
 
-## Living with two duties at once
+## Reconciling Two Concurrent Duties
 
-SaaS on an AGPL project carries both: §13 offers Corresponding Source to network users, PIPL demands every processor duty. Mostly they do not conflict — code versus data.
+SaaS on an AGPL project carries both: §13 offers Corresponding Source to network users, and PIPL imposes every processor duty. For the most part they do not conflict, being duties concerning code and duties concerning data.
 
-Conflict appears in one place: **when "deliver the complete source" and "do not disclose personal information" hit the same file** — a config sample with customer data, a migration script with real accounts, a test case with real numbers.
+Conflict arises in one place: **when "deliver the complete source" and "do not disclose personal information" apply to the same file**, such as a configuration sample containing customer data, a migration script containing real accounts, or a test case containing real numbers.
 
-**Data protection wins; the source obligation is met through redaction.** Corresponding Source is what is needed to generate, install, run, and modify the program, not runtime data. Redaction satisfies §13; source with real data manufactures a breach.
+**Data protection prevails; the source obligation is met through redaction.** Corresponding Source is what is needed to generate, install, run and modify the program, not runtime data. Redaction satisfies §13; source containing real data creates a breach.
 
-1. Separate the source bundle from production data physically; the packaging script excludes data directories.
-2. Config samples keep structure and types only; values are placeholders or synthetic data.
-3. Where a real structure is needed, ship the schema and a generator, not the data.
-4. Scan once before delivery; keep the record as evidence.
+1. The source bundle is physically separated from production data; the packaging script excludes data directories.
+2. Configuration samples retain structure and types only; values are placeholders or synthetic data.
+3. Where a real structure is required, the schema and a generator are shipped, not the data.
+4. A scan is performed once before delivery and the record is retained as evidence.
 
-If a bundle with data already shipped, treat it as an incident, not a licensing defect: assess, decide Art.57 notification, clean later versions, record. See [incident notification](incident-notification.en.md).
+If a bundle containing data has already shipped, it is treated as an incident, not a licensing defect: assess, decide on Art.57 notification, clean later versions, record. See [incident notification](incident-notification.en.md).
 
-## Entrustment versus joint processing
+## Entrustment versus Joint Processing
 
-Art.21 entrustment and Art.20 joint processing carry different liability; the wrong contract changes your exposure.
+Art.21 entrustment and Art.20 joint processing carry different liability; an incorrect contract changes the exposure.
 
 | Dimension | Entrusted processing (Art.21) | Joint processing (Art.20) |
 |---|---|---|
@@ -139,16 +139,16 @@ Art.21 entrustment and Art.20 joint processing carry different liability; the wr
 | On termination | Return or delete personal information | As agreed |
 | Typical case | SaaS, outsourced operations, outsourced support | Joint marketing or joint profiling with a partner |
 
-"Named entrustment, actually joint determination" is the usual problem: the contract says entrusted, but you decide data uses — training on customer data, cross-tenant analytics. Wording cannot change that; move to joint processing or stop.
+"Named entrustment, actually joint determination" is the usual problem: the contract states entrusted processing, but the implementing party determines data uses, such as training on customer data or cross-tenant analytics. Wording cannot alter that; the arrangement must move to joint processing or cease.
 
 Clauses: [DPA clause guide](dpa-clause-guide.en.md); text: [DPA template](templates/dpa.en.md). Diligence: [vendor management](vendor-management.en.md); flow: [compliance playbook](compliance-playbook.en.md).
 
-## Duties, triggers, actions
+## Duties, Triggers, Actions
 
 | Duty | Trigger | Concrete action |
 |---|---|---|
 | Notice (Art.17) | Before collecting any data | Policy plus a prompt at each collection point; re-notify on any change |
-| Consent (Art.13, Art.14) | Consent is the lawful basis | Record time, text version, withdrawal route; stop on withdrawal |
+| Consent (Art.13, Art.14) | Consent is the lawful basis | Record time, text version and withdrawal route; stop on withdrawal |
 | Separate consent (Art.23, 25, 29, 39) | Sensitive data, external provision, disclosure, outbound transfer | Dedicated dialog, not bundled; separate record |
 | Entrusted processing agreement (Art.21) | Entrusting a third party | Sign a DPA, fix purpose and term, supervise |
 | Outbound transfer (Art.38) | Providing data abroad | Choose a route (assessment, standard contract, certification); file or certify |
@@ -162,13 +162,13 @@ Self-check before delivery:
 - [ ] Status per deployment model confirmed
 - [ ] Data map covers fields, storage, retention, outbound status
 - [ ] Policy states every Art.17 item, retention mapped to code
-- [ ] Separate-consent cases implemented one by one
+- [ ] Separate-consent cases implemented individually
 - [ ] Consent records hold time, version, withdrawal path
 - [ ] No real personal data in the repository or history
 - [ ] Code hosting and data storage assessed separately
 - [ ] Outbound route filed or certified, remote support included
 - [ ] Entrusted processing agreement signed; sub-processor list available
 - [ ] Breach process has the Art.57 decision point
-- [ ] Source bundles redacted, scan record kept
+- [ ] Source bundles redacted; scan record retained
 
-Further: [China law and open source](china-law.en.md), [security and compliance](security-compliance.en.md), [GDPR and AGPL](gdpr-agpl-intersection.en.md), [security and privacy checklist](security-privacy-checklist.en.md).
+Further reading: [China law and open source](china-law.en.md), [security and compliance](security-compliance.en.md), [GDPR and AGPL](gdpr-agpl-intersection.en.md), [security and privacy checklist](security-privacy-checklist.en.md).

@@ -6,14 +6,14 @@
 
 ### GitHub DMCA process
 
-1. Go to <https://github.com/contact/dmca>
-2. Complete the form or email copyright@github.com
-3. Include all statutory elements
+1. The submission form is at <https://github.com/contact/dmca>
+2. The form is completed, or email is sent to copyright@github.com
+3. All statutory elements are included
 
 ### Notice template
 
 ```
-Subject: DMCA Takedown Notice — <repository URL>
+Subject: DMCA Takedown Notice: <repository URL>
 
 1. Copyrighted work
    The infringed work: <project>, at <repository URL>, licensed AGPL-3.0.
@@ -48,20 +48,20 @@ Date: <date>
 
 ### Before filing
 
-- [ ] Confirm they actually use your code (with evidence)
-- [ ] Confirm you attempted direct contact first (platforms often require it)
-- [ ] Confirm your ownership position is clear
-- [ ] Include all statutory elements
-- [ ] Keep the submission record and receipt
+- [ ] Confirmation that the code is used, with evidence
+- [ ] Confirmation that direct contact was attempted first (platforms often require it)
+- [ ] Confirmation that the ownership position is clear
+- [ ] All statutory elements included
+- [ ] Submission record and receipt retained
 
 ### Cautions
 
 - **False complaints may create liability.**
 - DMCA is a **takedown** mechanism, not a damages mechanism.
-- The other side can file a counter-notice, in which case you may need to litigate
-  to keep the content down.
+- A counter-notice may be filed by the other party, in which case litigation may be
+  required to keep the content down.
 
-## 2. As the accused: responding
+## 2. As the accused party: response
 
 ```
 Notice received
@@ -72,10 +72,10 @@ Usually 1–3 business days to respond (platform rules vary)
 └─ Dispute → file a counter-notice
 ```
 
-### Case A — Confirmed infringement
+### Case A: Confirmed infringement
 
 ```
-Subject: Re: DMCA Notice — <repository URL>
+Subject: Re: DMCA Notice: <repository URL>
 
 We have received the notice and taken the following action:
 
@@ -88,10 +88,10 @@ We had misunderstood the obligation and have revised our internal process.
 <signature>
 ```
 
-### Case B — No infringement
+### Case B: No infringement
 
 ```
-Subject: Counter-Notice — <repository URL>
+Subject: Counter-Notice: <repository URL>
 
 1. Removed material
    <file paths>, removed on <date>.
@@ -125,9 +125,10 @@ Date: <date>
 
 - The platform forwards it to the complainant.
 - The complainant must file suit within **10–14 business days** or the content is restored.
-- **Your contact details are shared with the complainant.**
+- **Contact details of the signatory are shared with the complainant.**
 
-**A counter-notice is not anonymous.** Consider carefully if you are unwilling to be contacted.
+**A counter-notice is not anonymous.** Careful consideration is required where contact is
+not acceptable.
 
 ## 3. Other platforms
 
@@ -146,9 +147,10 @@ Date: <date>
 Direct contact → platform complaint → demand letter → litigation → injunction
 ```
 
-**Limits of a platform complaint**: it only removes hosted content; it yields no
-damages; it is useless against closed-source distribution (you cannot see it); and it
-is useless against SaaS (the code is not on the platform).
+**Limits of a platform complaint**: it removes hosted content only; it yields no
+damages; it is ineffective against closed-source distribution, which cannot be
+observed; and it is ineffective against SaaS, where the code is not hosted on the
+platform.
 
 **A platform complaint is usually the first step, not the solution.**
 
@@ -156,8 +158,8 @@ is useless against SaaS (the code is not on the platform).
 
 | Practice | Effect |
 |---|---|
-| Fulfil the AGPL obligations | Root-cause fix |
-| Preserve copyright notices | Avoids notice-removal claims |
-| Avoid name conflicts with open source projects | Avoids trademark claims |
-| Keep independent-development records | Handles mistaken claims |
-| Record the provenance of all third-party code | Demonstrates compliance |
+| Fulfilment of AGPL obligations | Root-cause fix |
+| Copyright notice preservation | Avoids notice-removal claims |
+| Avoidance of name conflicts with open source projects | Avoids trademark claims |
+| Independent-development records retained | Handles mistaken claims |
+| Third-party code provenance recorded | Demonstrates compliance |

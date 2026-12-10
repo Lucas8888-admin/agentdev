@@ -1,7 +1,7 @@
 # Template: Written Offer for Source
 
 > Satisfies AGPL-3.0 Section 6(b). Applies to **physical media** distribution only.
-> Valid at least three years, and as long as you offer spare parts or customer support.
+> Valid for at least three years, and for as long as spare parts or customer support are offered.
 
 ```
                     SOURCE CODE OFFER
@@ -11,9 +11,9 @@ licensed under the GNU Affero General Public License, version 3 (AGPL-3.0).
 
 For three (3) years from the date of delivery of this product, and for as long as we
 offer spare parts or customer support for this product model (whichever is longer),
-anyone in possession of this product may obtain the complete Corresponding Source for
-all such software contained in this product, free of charge, by any of the following
-means:
+any person in possession of this product may obtain the complete Corresponding Source
+for all such software contained in this product, free of charge, by any of the
+following means:
 
   Written request:
     <Company>
@@ -48,10 +48,10 @@ file or <URL> for the full terms.
 | Point | Detail |
 |---|---|
 | Three years is a minimum | It must also cover the spare-parts/support period, which may be longer |
-| The address must work | A dead address is non-compliance |
-| Response window | 30 days is reasonable; don't take longer |
-| Charging | Media and postage cost only — no license fee for the source |
-| Records | Keep the record of when and where you issued the offer |
+| The address must work | A defunct address is non-compliance |
+| Response window | 30 days is reasonable; longer is not advisable |
+| Charging | Media and postage cost only; no license fee for the source |
+| Records | A record should be kept of when and where the offer was issued |
 
 **Network distribution must use Section 6(d)** (equivalent access from the same place);
-a written offer cannot substitute.
+a written offer cannot substitute for it.

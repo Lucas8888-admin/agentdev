@@ -2,15 +2,15 @@
 
 > Chinese original: [../security-privacy-checklist.md](../security-privacy-checklist.md).
 
-This checklist covers two things: whether the product is secure, and whether personal data is handled lawfully. It is organised by delivery phase, from kickoff to decommissioning, and every line is marked `[MUST]` or `[SHOULD]` so it can be pasted straight into a ticket or a release gate.
+This checklist addresses two questions: whether the product is secure, and whether personal data is handled lawfully. It is organised by delivery phase, from kickoff to decommissioning, and every line is marked `[MUST]` or `[SHOULD]` so that it can be transferred directly into a ticket or a release gate.
 
-It is not the same job as the [open-source audit checklist](audit-checklist.en.md), which covers license obligations — source offers, SBOMs, third-party notices, distribution model. This page covers security and data. Both must pass, and neither substitutes for the other: a project can be license-clean and still write customer data into logs, or be hardened and still breach the AGPL. The frame is in [security and privacy overview](security-privacy-overview.en.md).
+It is a distinct exercise from the [open-source audit checklist](audit-checklist.en.md), which covers license obligations: source offers, SBOMs, third-party notices, and distribution model. This page covers security and data. Both must pass, and neither substitutes for the other: a project may be license-clean and still write customer data into logs, or be hardened and still breach the AGPL. The framing is set out in [security and privacy overview](security-privacy-overview.en.md).
 
-Readers are maintainers, delivery engineers, operations, and counsel. A release should not ship with an open `[MUST]`. A `[SHOULD]` may ship with a recorded risk acceptance that names the person accepting it.
+The intended readers are maintainers, delivery engineers, operations staff, and counsel. A release should not ship with an open `[MUST]`. A `[SHOULD]` may ship with a recorded risk acceptance that names the person accepting the risk.
 
 ## Design and kickoff
 
-The usual gap at this stage is that nobody has drawn a map of where data comes from and where it goes, which leaves minimisation, retention, and deletion with nothing to attach to.
+The characteristic gap at this stage is the absence of a map showing where data originates and where it goes, which leaves minimisation, retention, and deletion without an object to attach to.
 
 - [ ] Data flow diagram drawn, with personal data and its viewers marked at every boundary ([MUST])
 - [ ] Personal data categories listed with a purpose for each; fields without a purpose deleted ([MUST])
@@ -27,7 +27,7 @@ The usual gap at this stage is that nobody has drawn a map of where data comes f
 
 ## Development
 
-The two most common misses here are personal data written into debug logs, and "temporary" broad permissions that stay in the code forever.
+The two most frequent omissions at this stage are personal data written into debug logs, and broad permissions introduced as "temporary" that remain in the code indefinitely.
 
 - [ ] Deny-by-default authorisation: new endpoints carry no permission until one is granted explicitly ([MUST])
 - [ ] Every query in a multi-tenant system carries tenant context; a structural control (RLS or a separate schema) is enabled ([MUST])
@@ -36,7 +36,7 @@ The two most common misses here are personal data written into debug logs, and "
 - [ ] Secrets and credentials come from a secret manager or environment injection, never the repository ([MUST])
 - [ ] Dependencies pinned and scanned for vulnerabilities in CI, with a decision recorded for each high finding ([MUST])
 - [ ] Public endpoints have rate limits and input validation ([MUST])
-- [ ] Data subject requests (access, rectification, erasure, export) have an implementation path, not just a documentation promise ([MUST])
+- [ ] Data subject requests (access, rectification, erasure, export) have an implementation path, not merely a documentation promise ([MUST])
 - [ ] Encryption: TLS in transit, sensitive fields encrypted at rest, keys rotatable ([MUST])
 - [ ] Audit logging covers administrative actions and data exports ([MUST])
 - [ ] Authorisation-bypass test cases run in CI ([SHOULD])
@@ -50,7 +50,7 @@ grep -rnE '(log|logger)\.(info|debug|warn|error)\(.*(email|phone|token|password|
 
 ## Before release
 
-The gaps here are verifying that a feature works but not that its data is gone once the feature is switched off, and a source offer page that has drifted from the released version.
+The gaps at this stage are verification that a feature works without verification that its data is removed once the feature is disabled, and a source offer page that has drifted from the released version.
 
 - [ ] Privacy notice matches actual processing line by line (categories, purposes, retention, recipients) ([MUST])
 - [ ] Deletion and export flows rehearsed end to end once, including backups and analytics replicas ([MUST])
@@ -79,7 +79,7 @@ verify:
 
 ## Launch and operations
 
-What goes wrong after launch is permission creep, and direct production database queries becoming the normal way to debug.
+The failures that arise after launch are permission creep and direct production database queries becoming the normal means of debugging.
 
 - [ ] Production access uses short-lived credentials that expire automatically and are fully audited ([MUST])
 - [ ] Support staff reach production data through a ticket, a masked view, and a recorded session ([MUST])
@@ -96,7 +96,7 @@ What goes wrong after launch is permission creep, and direct production database
 
 ## Decommissioning and data disposal
 
-Two things get missed at the end: the service is down but the backups are not, and deletion was implemented as a status flag.
+Two items are commonly overlooked at the end: the service is shut down while the backups are not, and deletion was implemented as a status flag.
 
 - [ ] The shutdown decision triggers a data disposal plan with a timeline and named owners ([MUST])
 - [ ] Customer data exported and delivered per contract, in a usable format ([MUST])
@@ -112,7 +112,7 @@ Two things get missed at the end: the service is down but the backups are not, a
 
 ## One-page summary
 
-The mandatory items, compressed by role, for line-by-line confirmation in a release review.
+The mandatory items, grouped by role, for line-by-line confirmation in a release review.
 
 | Role | What must be confirmed |
 |---|---|
@@ -123,17 +123,17 @@ The mandatory items, compressed by role, for line-by-line confirmation in a rele
 
 ## Verification and framework mapping
 
-### The three items most easily faked
+### The three items most readily falsified
 
-Items that cost nothing to tick and a lot to verify are usually the ones that are not true.
+Items that cost nothing to tick and much to verify are usually the ones that are not true.
 
-**1. Data minimisation.** Do not tick "minimised". Instead: export the table schema and write a purpose beside every field; list a deletion plan for fields with no purpose; then sample 20 log lines and telemetry events and check field by field for collection beyond scope. The field-purpose table is the evidence.
+**1. Data minimisation.** Ticking "minimised" is not sufficient. The evidence is produced instead by exporting the table schema and writing a purpose beside every field; by listing a deletion plan for fields with no purpose; then by sampling 20 log lines and telemetry events and checking field by field for collection beyond scope. The field-purpose table constitutes the evidence.
 
-**2. Least privilege.** Do not tick "least privilege implemented". Instead: pull the production permission list, sort by "used in the last 90 days", and revoke unused grants on the spot; then use an account that should have no access and try once, confirming the refusal. A denial log persuades better than a permission matrix.
+**2. Least privilege.** Ticking "least privilege implemented" is not sufficient. The production permission list is extracted instead, sorted by "used in the last 90 days", and unused grants are revoked on the spot; an account that should have no access is then used for a single attempt, and the refusal confirmed. A denial log is more persuasive than a permission matrix.
 
-**3. Recoverable backups.** Do not tick "backups exist". Instead: perform a real restore, record the elapsed time and the data timestamp, and compare against the promised RTO and RPO; confirm the backup is encrypted and the key stored apart from the data. The restore record, including failures, is the only valid evidence.
+**3. Recoverable backups.** Ticking "backups exist" is not sufficient. A real restore is performed instead, with the elapsed time and the data timestamp recorded and compared against the promised RTO and RPO; the backup is confirmed encrypted, with the key stored apart from the data. The restore record, including failures, is the only valid evidence.
 
-The same reasoning applies to "logs are redacted", "deletion works", and "the source page is live": each needs a command that can be run on the spot, or a record that can be reviewed.
+The same reasoning applies to "logs are redacted", "deletion works", and "the source page is live": each requires a command that can be run on the spot, or a record that can be reviewed.
 
 ### How this maps to external frameworks
 
@@ -144,6 +144,6 @@ The same reasoning applies to "logs are redacted", "deletion works", and "the so
 | ISO 27001 Annex A | Organisation-level information security controls | Access, audit, and supplier management in operations |
 | CIS Benchmarks | Configuration baselines for hosts, containers, cloud | Hardening before release, inspection during operations |
 
-Frameworks are external reference points, not substitutes. Every `[MUST]` here should map to at least one framework control; anything that does not is either a house rule (say why) or a missing item.
+Frameworks are external reference points, not substitutes. Every `[MUST]` here should map to at least one framework control; anything that does not is either a house rule, for which a reason should be stated, or a missing item.
 
 Related: [open-source audit checklist](audit-checklist.en.md), [compliance playbook](compliance-playbook.en.md), [security and compliance](security-compliance.en.md), [privacy by design](privacy-by-design-agpl.en.md), [SaaS threat model](saas-threat-model.en.md), [incident notification](incident-notification.en.md).

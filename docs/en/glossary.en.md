@@ -1,13 +1,13 @@
 # Glossary (English)
 
 > Chinese version: [../glossary.md](../glossary.md).
-> Terms marked ★ are the most commonly misunderstood in AGPL.
+> Terms marked ★ are those most frequently misunderstood in the context of AGPL.
 
 ## A–C
 
 **AGPL (Affero General Public License)**
-FSF's strong copyleft license. Version 3 is GPL-3.0 plus Section 13, the remote
-network interaction clause.
+FSF's strong copyleft license. Version 3 consists of GPL-3.0 together with Section 13, the
+remote network interaction clause.
 
 **Aggregate**
 A compilation of a covered work with separate, independent works that are not
@@ -25,8 +25,8 @@ incorporated. Contributors grant patent licenses under Section 11.
 
 **Convey ★**
 Section 0: any propagation that enables other parties to make or receive copies.
-**This is what triggers the main obligations.** Distributing binaries, distributing
-source, and offering downloads all count.
+**This is the event that triggers the main obligations.** Distribution of binaries,
+distribution of source, and the offering of downloads all constitute conveyance.
 
 **Copyleft**
 A licensing strategy that permits free use and modification but requires
@@ -39,8 +39,8 @@ run the object code and to modify the work, including scripts controlling those
 activities. **Broader than "source code."**
 
 **CLA (Contributor License Agreement)**
-An agreement granting the project rights over contributions. This project's CLA
-does not assign copyright; it grants the right to relicense under any terms,
+An agreement by which rights over contributions are granted to the project. The CLA of
+this project does not assign copyright; it grants the right to relicense under any terms,
 which is what makes dual licensing possible.
 
 ## D–L
@@ -51,8 +51,8 @@ declaration.** Static linking, same process, same compilation unit → usually y
 separate processes over standard protocols → usually no.
 
 **Dual Licensing**
-Offering the same code under two licenses, typically an open source license plus
-a commercial one. Users pick either.
+The same code is offered under two licenses, typically an open source license together
+with a commercial one. Users select either.
 
 **Effective License**
 The license a project is actually under. With mixed-license code, the effective
@@ -93,9 +93,9 @@ A license that does not require derivatives to use the same license: MIT, BSD,
 Apache-2.0.
 
 **Propagate ★**
-Section 0: doing anything with the work that would make you liable for
-infringement without permission, **except executing it or modifying a private
-copy**. A **wider** tier than convey.
+Section 0: any act in relation to the work that would give rise to liability for
+infringement if performed without permission, **except executing the work or modifying a
+private copy**. A **wider** tier than conveyance.
 
 ## S–Z
 
@@ -106,8 +106,9 @@ Software as a Service. Section 13 exists precisely for this scenario.
 Software Bill of Materials: an inventory of all components, versions, and licenses.
 
 **Sublicense**
-Granting your rights onward. AGPL does not permit sublicensing; Section 10 instead
-grants downstream recipients a license directly from the original licensors.
+The onward grant of the rights held by the licensee. AGPL does not permit sublicensing;
+Section 10 instead grants downstream recipients a license directly from the original
+licensors.
 
 **Source Code**
 The preferred form for making modifications. Not limited to text files.
@@ -119,15 +120,15 @@ A standard short license identifier such as `AGPL-3.0-only`, `MIT`, `Apache-2.0`
 A license requiring the whole derivative work to use the same license: GPL, AGPL.
 
 **Termination ★**
-Section 8: violation automatically terminates your license. First-time violations
-can be permanently reinstated by curing within 30 days of notice, or by the holder
-failing to notify within 60 days of cessation. Continued use after termination is
+Section 8: a violation automatically terminates the license. A first-time violation can be
+permanently reinstated by curing it within 30 days of notice, or by the failure of the
+holder to notify within 60 days of cessation. Continued use after termination is
 **infringement**, not mere breach.
 
 **Tivoization**
-Shipping open source software in a device whose bootloader is locked, so users
-cannot install modified versions. Section 6's Installation Information requirement
-exists to prohibit this.
+The shipment of open source software in a device whose bootloader is locked, with the
+result that users cannot install modified versions. The Installation Information
+requirement of Section 6 exists to prohibit this practice.
 
 **User Product**
 A consumer product, or anything designed or sold for incorporation into a dwelling.

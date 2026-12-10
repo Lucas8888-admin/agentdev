@@ -2,28 +2,28 @@
 
 > Chinese original: [../../templates/privacy-notice.md](../../templates/privacy-notice.md).
 
-A privacy notice is the public answer to five questions: what do you collect, why, for how long,
-who else sees it, and how does a person exercise their rights. Two versions are needed, because the
-two delivery models are not the same thing — a hosted SaaS collects data, and a self-hosted product
-usually does not.
+A privacy notice is the public answer to five questions: what data is collected, for what purpose,
+for how long, to whom it is disclosed, and how a data subject exercises the corresponding rights.
+Two versions are required, because the two delivery models are not the same: a hosted SaaS collects
+data, whereas a self-hosted product usually does not.
 
-Write the SaaS version for end users of your service, not for their lawyers. Write the self-hosted
-version for the administrator who installed your software and needs to know that the data never
-leaves their infrastructure.
+The SaaS version is written for end users of the service, not for their legal advisers. The
+self-hosted version is written for the administrator who installed the software and requires
+confirmation that the data never leaves the operator's infrastructure.
 
-Both versions are forms: replace every blank with a fact you can point at in the product. Anything
-you list but do not actually collect becomes an obligation you volunteered for.
+Both versions are forms: every blank is replaced with a fact that can be identified in the product.
+Any item that is listed but not actually collected becomes an obligation voluntarily assumed.
 
-## 0. Which version do you publish?
+## 0. Version selection
 
 | How the software reaches users | Version to publish |
 |---|---|
-| You host it and customers log in to your service | A only |
-| Customers deploy it themselves and you never see their data | B only |
-| You offer both a hosted service and a downloadable product | A and B, as two separate documents with separate effective dates |
+| Hosted by the supplier; customers log in | A only |
+| Deployed by the customer; the supplier never receives the data | B only |
+| Both a hosted service and a downloadable product | A and B, as two separate documents with separate effective dates |
 
-Publishing A for a self-hosted product is the most common mistake: it tells users you are the
-controller of data you never receive.
+Publishing version A for a self-hosted product is the most common error: it identifies the supplier
+as the controller of data that it never receives.
 
 ## A. Hosted SaaS version
 
@@ -34,7 +34,7 @@ controller of data you never receive.
 >
 > Data controller: ________________. Contact: ________________.
 
-### A2. What we collect
+### A2. Data collected
 
 | Category | Fields | Source | Required | Purpose |
 |---|---|---|---|---|
@@ -45,18 +45,18 @@ controller of data you never receive.
 | Support conversations | ________________ | Submitted by the user | Optional | Customer support |
 | Telemetry | ________________ | Reported by the client | **Optional, off by default** | Product improvement |
 
-> List only what you truly collect. A category you describe but do not collect is a promise you
-> just made.
+> Only data actually collected shall be listed. A category that is described but not collected
+> constitutes a binding undertaking.
 
-### A3. What we do not collect
+### A3. Data not collected
 
-An explicit negative list is more persuasive than the positive one:
+An explicit negative list is more persuasive than the corresponding positive list:
 
 - No address book, SMS, or call log access
 - No device identifiers unrelated to product function
-- No clipboard reads without the user acting
+- No clipboard access without a user-initiated action
 - No use of customer data to train models
-- No sale of personal data to anyone
+- No sale of personal data to any third party
 
 ### A4. Legal bases
 
@@ -87,17 +87,17 @@ An explicit negative list is more persuasive than the positive one:
 | Payment provider | ________________ | Payment data | Collecting payment | ________________ |
 | Monitoring / logging | ________________ | Redacted logs | Availability and debugging | ________________ |
 
-No other third party receives personal data, except where the law compels it — and then we tell you
-in advance wherever we are permitted to.
+No other third party receives personal data, except where compelled by law; in such cases advance
+notice is given to data subjects wherever legally permitted.
 
 ### A7. International transfers
 
 - Transfer outside the origin country: yes / no
 - Recipients and regions: ________________
 - Legal mechanism: ________________
-- How to learn more: ________________
+- Further information: ________________
 
-### A8. Your rights
+### A8. Rights of data subjects
 
 | Right | How to exercise it | Our response time |
 |---|---|---|
@@ -109,49 +109,50 @@ in advance wherever we are permitted to.
 | Explanation of automated decisions | ________________ | ________________ |
 | Account closure | ________________ | ________________ |
 
-Exercising these rights is free. We may verify your identity, but we will not ask for more than is
-necessary to do so.
+Exercise of these rights is free of charge. Identity verification may be required, limited to what
+is necessary for that purpose.
 
 ### A9. Security
 
 - Encryption in transit: ________________
 - Encryption at rest: ________________
 - Access control: ________________
-- Incident notification: if a security incident affects your rights, we notify you as the law
-  requires, describing what happened, what it may mean for you, what we have done, and what you can
-  do.
+- Incident notification: where a security incident affects the rights of a data subject,
+  notification is given as required by law, describing the event, its possible implications, the
+  measures taken, and the steps the data subject may take.
 
 ### A10. Minors
 
-The service is not intended for anyone under ________________. If we learn we have collected such
-data, contact ________________ and we will delete it.
+The service is not intended for persons under ________________. Where it is established that such
+data has been collected, the contact address is ________________ and the data will be deleted.
 
 ### A11. Changes
 
-We post updates at ________________ and announce material changes through ________________. Data
-collected before a change continues to be governed by the notice in force when it was collected,
-unless you agree otherwise.
+Updates are published at ________________ and material changes are announced through
+________________. Data collected before a change remains governed by the notice in force when it was
+collected, unless otherwise agreed by the data subject.
 
 ```text
 Change notice — <product> privacy notice, <version>
 
 What changes:      <one or two sentences>
 Effective date:    <date>
-What it means for you: <optional action, or "no action required">
+Effect on recipients: <optional action, or "no action required">
 Full text:         <link>
 ```
 
 ## B. Self-hosted version (short form)
 
-> This product is software you deploy yourself. **The organization running the instance is the data
-> controller, not the software author.**
+> This product is software deployed by the customer. **The organization operating the instance is
+> the data controller, not the software author.**
 >
-> - The author does not receive, store, or access any data in your deployment.
-> - No telemetry is enabled by default. If enabled, it reports ________________, and can be turned
->   off at ________________.
-> - All data in your instance is controlled by the deploying organization. Questions about its
->   handling go to them: ________________.
-> - If author-provided support requires access to your data, we obtain written authorization first.
+> - The author does not receive, store, or access any data in the deployment.
+> - No telemetry is enabled by default. Where enabled, it reports ________________ and can be
+>   disabled at ________________.
+> - All data in the instance is controlled by the deploying organization. Enquiries regarding its
+>   handling are directed to that organization: ________________.
+> - Where author-provided support requires access to customer data, written authorization is
+>   obtained first.
 
 ```ini
 ; default configuration, shipped with the software
@@ -164,10 +165,10 @@ opt_out  = ________________
 ## Pre-publication checklist
 
 - [ ] Every collection item can be traced to a place in the product (form, event, log line)
-- [ ] No "we may collect" hedges anywhere
-- [ ] Telemetry is off by default and the switch is documented in plain sight
+- [ ] No "we may collect" hedging language appears anywhere
+- [ ] Telemetry is off by default and the switch is documented in a prominent location
 - [ ] Retention periods match the implementation (database TTL, log rotation, backup cycle)
 - [ ] The third-party list includes the monitoring and email services actually in use
-- [ ] Someone really answers the rights channel — tested once end to end
-- [ ] The self-hosted version states plainly that the author is not the controller, so users do not
-      file complaints against the wrong party
+- [ ] The rights channel is actively answered and has been tested once end to end
+- [ ] The self-hosted version states explicitly that the author is not the controller, so that
+      users do not direct complaints to the wrong party

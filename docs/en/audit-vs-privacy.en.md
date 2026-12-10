@@ -2,31 +2,31 @@
 
 > Chinese original: [../audit-vs-privacy.md](../audit-vs-privacy.md).
 
-A commercial license requires logs, staff interviews, or the auditor inside production. GDPR and PIPL say you cannot. Which duty wins?
+A commercial license may require logs, staff interviews, or the auditor's presence inside production. GDPR and PIPL prohibit such disclosure. The question is which duty prevails.
 
-Neither. **Both must be satisfied, so the audit scope has to be redesigned.** Most such conflicts are not legal but the residue of lazy drafting: someone wrote "audit" for "access to everything", and every item crosses a line.
+Neither duty prevails. **Both must be satisfied, and the audit scope must therefore be redesigned.** Most such conflicts are not legal in origin; they are the residue of imprecise drafting, in which audit was written where access to everything was intended, with the result that every item crosses a line.
 
-Audiences: negotiators of commercial licences and OEM deals; teams blocked by DPA audit clauses; anyone answering "can we see the logs" in due diligence.
+Audiences: negotiators of commercial licences and OEM agreements; teams blocked by DPA audit clauses; and those responsible for answering questions about access to logs in due diligence.
 
-## AGPL itself grants no audit right
+## The AGPL itself grants no audit right
 
-**AGPL-3.0 contains no audit clause.** The licensor has no right to enter your systems, inspect logs, or count installations. Enforcement is indirect: breach, termination under §8, a copyright claim — negotiation or litigation, never inspection.
+**AGPL-3.0 contains no audit clause.** The licensor has no right to enter the licensee's systems, inspect logs, or count installations. Enforcement is indirect: breach, termination under §8, or a copyright claim, pursued through negotiation or litigation, never through inspection.
 
-AGPL requires you to **provide** source, not to **prove to someone** that you did. A customer saying "you are AGPL, so we audit whether you open-sourced" wants a contract right, not a license right.
+The AGPL requires the licensee to **provide** source, not to **prove to another party** that it has done so. A customer assertion that the AGPL permits an audit of whether source was published seeks a contract right, not a license right.
 
-Audit rights have five sources, of very different strength:
+Audit rights derive from five sources of very different strength:
 
 | Source | Typical wording | Strength | Room to negotiate |
 |---|---|---|---|
-| Commercial license (dual licensing, per-install fees) | Notice + on-site audit + back-payment | Strong | Small; scope and frequency negotiable |
-| OEM / embedded distribution | Document reconciliation + sampling | Medium | Medium |
-| Enterprise procurement, questionnaires | Questionnaire + evidence + limited on-site | Weak to medium | Large |
-| Investment due diligence / M&A | Data room + management interviews | Medium, short window | Large |
+| Commercial license (dual licensing, per-install fees) | Notice, on-site audit, and back-payment | Strong | Small; scope and frequency negotiable |
+| OEM / embedded distribution | Document reconciliation and sampling | Medium | Medium |
+| Enterprise procurement, questionnaires | Questionnaire, evidence, limited on-site | Weak to medium | Large |
+| Investment due diligence / M&A | Data room and management interviews | Medium, short window | Large |
 | Processor audit duty in a DPA | GDPR Art. 28(3)(h) | Statutory, but scope is contractual | Medium |
 
-GDPR Art. 28(3)(h) requires a processor to allow and contribute to audits, including inspections, by the controller or its mandated auditor — a **statutory duty**, not a bargaining chip. Yet it says only "allow and contribute": no scope, frequency, notice, or data form. Those live in the contract, so **the conflict is resolved at drafting, not execution**.
+GDPR Art. 28(3)(h) requires a processor to allow and contribute to audits, including inspections, by the controller or its mandated auditor; this is a **statutory duty**, not a bargaining position. The provision states only that audits are to be allowed and supported, and specifies no scope, frequency, notice, or data form. Those matters reside in the contract, so **the conflict is resolved at drafting, not at execution**.
 
-## What an audit request typically covers
+## Typical scope of an audit request
 
 | Request | Usual wording | Data involved | Risk |
 |---|---|---|---|
@@ -37,46 +37,46 @@ GDPR Art. 28(3)(h) requires a processor to allow and contribute to audits, inclu
 | Staff interviews | "Interview the ops and engineering leads" | Employee data, performance context | Medium to high |
 | On-site entry | "Auditor enters the data centre or cloud console" | Everything | High |
 
-**Requests closer to a conclusion carry less risk; requests closer to raw data carry more.** Audit-clause design pushes the counterparty's ask from right to left.
+**Requests that approach a conclusion carry less risk; requests that approach raw data carry more.** The design of the audit clause moves the counterparty's request from the right of the table to the left.
 
-## Where the conflicts are
+## Sources of conflict
 
-### Personal data leaving the country
+### Cross-border transfer of personal data
 
-Auditors are often abroad, so logs cross a border. PIPL Art. 38 requires a security assessment, standard contract, or certification; Art. 39 notice and separate consent; Art. 55 a prior impact assessment. GDPR Chapter V requires adequacy or Art. 46 safeguards.
+Auditors are frequently located abroad, so logs cross a border. PIPL Art. 38 requires a security assessment, a standard contract, or certification; Art. 39 requires notice and separate consent; Art. 55 requires a prior impact assessment. GDPR Chapter V requires an adequacy decision or the safeguards provided for in Art. 46.
 
 Two errors recur:
 
-- **Treating "audit" as an exemption.** A lawful basis answers "may we process", not "may we export".
-- **Treating "shared drive, let them download" as not a transfer.** It is one — possibly unauthorised access — and you lose control of the data.
+- **Treating audit as an exemption.** A lawful basis answers whether processing is permitted, not whether export is permitted.
+- **Treating access through a shared drive as something other than a transfer.** It is a transfer, possibly constituting unauthorised access, and control of the data is lost.
 
 ### Employee data
 
-Interview notes, rotas, and performance-linked schedules are employee personal data, needing their own basis and notice. Worse, an opinion of a colleague is that colleague's personal data, never consented to.
+Interview notes, duty rotas, and performance-linked schedules are employee personal data and require their own basis and notice. Moreover, an opinion concerning a colleague is that colleague's personal data, to which no consent has been given.
 
 ### Customer logs
 
-You are the processor, the customer the controller. Passing customer data to an auditor adds a sub-processor or exceeds the agreed purpose — GDPR Art. 28(2).
+The supplier is the processor and the customer is the controller. Disclosing customer data to an auditor either adds a sub-processor or exceeds the agreed purpose, contrary to GDPR Art. 28(2).
 
-One missed detail: **multi-tenant logs are mixed.** An auditor commissioned by customer A receives customer B's tenant data — out-of-scope disclosure, no consent, no notice.
+One detail is commonly overlooked: **multi-tenant logs are mixed.** An auditor commissioned by customer A receives the tenant data of customer B, which is an out-of-scope disclosure made without consent and without notice.
 
 ### Trade secrets and auditor confidentiality
 
-An NDA binds the auditor, not the report forwarded across the customer's affiliates, papers retained inside the firm, or the same firm serving your competitor behind "Chinese walls".
+A non-disclosure agreement binds the auditor, but not the report forwarded among the customer's affiliates, the working papers retained inside the firm, or the same firm serving a competitor behind so-called Chinese walls.
 
-So the clause is three terms: conclusions or raw evidence, retention, destruction.
+The clause therefore comprises three terms: conclusions or raw evidence, retention, and destruction.
 
-## Three ways out
+## Three available solutions
 
 ### Technical isolation
 
-Give the other side a bounded observation window, not system access.
+The counterparty should be given a bounded observation window rather than system access.
 
-- **Audit proxy**: fixed read-only query endpoints, every access logged. They get "active instances last 12 months", not the database.
-- **Read-only replica**: production copied to an isolated environment; the auditor sees only the replica, which has a lifetime.
-- **Least-privilege account**: if unavoidable, one database, one table, read-only, expiring.
+- **Audit proxy**: fixed read-only query endpoints with every access logged. The counterparty receives the number of active instances in the last 12 months, not the database.
+- **Read-only replica**: production is copied to an isolated environment; the auditor sees only the replica, which has a defined lifetime.
+- **Least-privilege account**: where unavoidable, a single database and a single table, read-only and expiring.
 
-Precondition: the ask is "verify a fact", not "gather evidence". In enforcement you negotiate execution, never scope.
+Precondition: the request must be to verify a fact, not to gather evidence. In an enforcement context, execution is negotiable and scope is not.
 
 ### Aggregation and pseudonymisation
 
@@ -87,9 +87,9 @@ Precondition: the ask is "verify a fact", not "gather evidence". In enforcement 
 | Pseudonymisation (salted hashes) | Correlation without identity | Still personal data if the salt or mapping is obtainable |
 | Differential privacy | Published statistics | Audit evidence; noise breaks verifiability |
 
-**Pseudonymisation is not anonymisation.** A hashed identifier stays personal data while a salt or mapping links it back.
+**Pseudonymisation is not anonymisation.** A hashed identifier remains personal data for as long as a salt or mapping permits it to be linked back.
 
-Field-whitelist export is cheapest: decide which fields may leave, then let the script produce only those.
+Field-whitelist export is the least costly approach: the fields that may leave are determined, and the script then produces only those fields.
 
 ```bash
 # The auditor wants "log sampling": whitelisted, redacted fields, not database access
@@ -102,50 +102,50 @@ grep -cE '([0-9]{1,3}\.){3}[0-9]{1,3}|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+' \
   audit-sample-2026-03.jsonl
 ```
 
-This verifies absence of identifiers, not non-re-identifiability; if a sample isolates a person, go back to k-anonymity.
+This verifies the absence of identifiers, not the impossibility of re-identification; where a sample isolates an individual, k-anonymity must be applied instead.
 
-### Third-party structures
+### Third-party arrangements
 
-- **Escrow**: source or data held by a neutral party, released on a trigger. Solves "the supplier disappears", not "we suspect a breach". Constantly misapplied.
-- **Independent auditor**: jointly appointed in writing, conclusion-only report (SOC-style), never raw logs. Best fit for "independent verification" plus "no raw data leak".
+- **Escrow**: source or data held by a neutral party and released on a defined trigger. It addresses the disappearance of the supplier, not a suspected breach. It is frequently misapplied.
+- **Independent auditor**: appointed jointly in writing, reporting conclusions only in the SOC style, never raw logs. This is the best fit where independent verification is required together with the absence of a raw-data leak.
 
 | Design | Solves | Does not solve | Precondition |
 |---|---|---|---|
-| Technical isolation | Downgrades "access" to "query" | A counterparty insisting on raw evidence | You can build audit endpoints |
-| Aggregation, pseudonymisation | Removes most personal data exposure | Row-level verification | The model supports aggregation |
+| Technical isolation | Downgrades access to query | A counterparty insisting on raw evidence | The supplier can build audit endpoints |
+| Aggregation, pseudonymisation | Removes most personal data exposure | Row-level verification | The data model supports aggregation |
 | Third-party audited | Distrust in both directions | Cost, lead time | Both sides accept one auditor |
 
-## Demand, refuse, negotiate
+## Demand, refusal, and negotiation
 
 | Request | Verdict | Basis |
 |---|---|---|
-| Component list / SBOM export | Can demand | No personal data; ordinary evidence |
-| Aggregate installation counts | Can demand | Billing basis of a commercial license |
-| Redacted architecture and data-flow diagrams | Can demand | No personal data disclosure |
-| Change records and source comparison | Can demand | Owed under §13 anyway, see [Source obligations](agpl-source-and-secrecy.en.md) |
-| Read-only production DB account | Can refuse | Exceeds necessity; violates minimisation |
-| Full raw log export | Can refuse | Third-party personal data; no lawful basis |
-| Staff interviews (performance context) | Can refuse | Employee personal data, not needed for the audit |
-| Original customer contracts | Negotiate | Third-party secrets; offer a summary |
-| Log transfer to an overseas auditor | Negotiate; refuse by default | PIPL Art. 38, 39; GDPR Ch. V; assess first |
-| On-site entry to the data centre or console | Negotiate | Read-only replica, accompanied access |
+| Component list / SBOM export | May be demanded | No personal data; ordinary evidence |
+| Aggregate installation counts | May be demanded | Billing basis of a commercial license |
+| Redacted architecture and data-flow diagrams | May be demanded | No personal data disclosure |
+| Change records and source comparison | May be demanded | Owed under §13 in any event; see [Source obligations](agpl-source-and-secrecy.en.md) |
+| Read-only production DB account | May be refused | Exceeds necessity; violates minimisation |
+| Full raw log export | May be refused | Third-party personal data; no lawful basis |
+| Staff interviews (performance context) | May be refused | Employee personal data, not needed for the audit |
+| Original customer contracts | Negotiable | Third-party secrets; offer a summary |
+| Log transfer to an overseas auditor | Negotiable; refused by default | PIPL Art. 38, 39; GDPR Ch. V; assess first |
+| On-site entry to the data centre or console | Negotiable | Read-only replica, accompanied access |
 
-**"Can refuse" does not mean "always refuse".** It means you have legal grounds — leverage. The dangerous move is agreeing now and objecting later, when the clause is an annex.
+**The capacity to refuse does not entail a policy of always refusing.** It signifies that legal grounds exist, which constitute leverage. The dangerous course is to agree at signature and object later, once the clause has become an annex.
 
-## What the clause should say
+## Required content of the clause
 
-Eight requirements; check the contract and fill the gaps.
+Eight requirements; the contract should be checked against them and any gaps closed.
 
-- [ ] State the **purpose** (license scope, security controls), not a blanket "audit of compliance"
-- [ ] State **frequency and notice** (once per 12 months, 30 days' written notice); delete "at any reasonable time"
-- [ ] Use an **enumeration** of material types, not "access to systems and records"
+- [ ] State the **purpose** (license scope, security controls) rather than a blanket audit of compliance
+- [ ] State **frequency and notice** (once per 12 months, 30 days' written notice), and delete the phrase at any reasonable time
+- [ ] Use an **enumeration** of material types rather than access to systems and records
 - [ ] State **exclusions**: production database access, full log export, employee interviews by default
 - [ ] Agree the **data form**: aggregate results or redacted samples only; raw data stays in-country
 - [ ] Agree the **cross-border term**: in-country in principle; on unavoidable export, the recipient completes the procedure and bears the consequences
 - [ ] Agree **auditor qualification and confidentiality**: mutually approved in writing, NDA, no direct competitors, report limited to what is necessary
 - [ ] Agree **cost, retention, destruction**: who pays, how long papers are kept, destruction and certification
 
-A skeleton to adapt:
+A skeleton for adaptation:
 
 ```yaml
 audit:
@@ -181,20 +181,20 @@ audit:
 
 ## A cautionary case
 
-Invented; the structure is real.
+The case is invented; the structure is real.
 
-A European customer slipped a standard clause into a procurement contract: "the supplier shall permit the customer and its designated auditors to access systems and records related to the agreement at any reasonable time." The supplier signed to keep the deal.
+A European customer inserted a standard clause into a procurement contract: the supplier shall permit the customer and its designated auditors to access systems and records related to the agreement at any reasonable time. The supplier signed in order to retain the transaction.
 
-Two years on, the group delegated the audit to an overseas affiliate and demanded six months of full access logs on its global audit platform. The supplier complied — "the contract says cooperate".
+Two years later, the group delegated the audit to an overseas affiliate and demanded six months of full access logs on its global audit platform. The supplier complied, on the basis that the contract required cooperation.
 
 Three consequences:
 
-1. **Unlawful cross-border transfer.** The logs held EU and third-country personal data; no procedure completed, no transfer impact assessment.
-2. **Out-of-scope disclosure to other tenants.** The logs carried other customers' data, never consented to or notified.
-3. **Employee data without a basis.** Interview notes entered the working papers; the employees were never told.
+1. **Unlawful cross-border transfer.** The logs held EU and third-country personal data; no procedure was completed and no transfer impact assessment was performed.
+2. **Out-of-scope disclosure to other tenants.** The logs carried other customers' data, to which no consent had been given and of which no notice had been provided.
+3. **Employee data without a basis.** Interview notes entered the working papers; the employees were never informed.
 
-The lesson is not "never sign an audit clause" but that **the cost lands on execution day, not signing day**. Broad wording hands scope control to a counterparty with no incentive to protect your compliance.
+The lesson is not that an audit clause should never be signed, but that **the cost falls on the day of execution, not the day of signature**. Broad wording transfers control of scope to a counterparty with no incentive to protect the supplier's compliance.
 
-Rewrite it as four: "aggregate reports and redacted samples within the agreed scope"; "once per 12 months on 30 days' written notice"; "an independent third party approved in writing under NDA"; "in-country in principle, the recipient completing the legal procedure if export is unavoidable"
+The clause may be rewritten in four terms: aggregate reports and redacted samples within the agreed scope; once per 12 months on 30 days' written notice; an independent third party approved in writing under a non-disclosure agreement; and in-country processing in principle, with the recipient completing the legal procedure if export is unavoidable.
 
-Related: [DPA clause guide](dpa-clause-guide.en.md), [Incident notification](incident-notification.en.md).
+Related pages: [DPA clause guide](dpa-clause-guide.en.md), [Incident notification](incident-notification.en.md).

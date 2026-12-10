@@ -1,24 +1,24 @@
 # Checklist Index (English)
 
-> All checklists collected in one place. Chinese original:
+> Consolidated index of all checklists. Chinese original:
 > [../checklist-index.md](../checklist-index.md).
 
 ## 1. Pre-launch (5 minutes)
 
-- [ ] Did this release add or upgrade AGPL/GPL components? (SBOM diff)
-- [ ] If so: is the assessment record updated?
-- [ ] If source must be provided: is the package generated and archived?
-- [ ] Is the source endpoint reachable? (click it now)
-- [ ] Are the UI license notices still accurate?
-- [ ] Does the artifact contain `LICENSE`?
-- [ ] Is the product name free of trademark conflict?
-- [ ] Were any secrets committed? (CI should catch this)
+- [ ] Whether this release adds or upgrades AGPL/GPL components (SBOM diff)
+- [ ] If so, whether the assessment record has been updated
+- [ ] If source must be provided, whether the package has been generated and archived
+- [ ] Whether the source endpoint is reachable (verified at the time of release)
+- [ ] Whether the UI license notices remain accurate
+- [ ] Whether the artifact contains `LICENSE`
+- [ ] Whether the product name is free of trademark conflict
+- [ ] Whether any secret has been committed (detection by CI is expected)
 
 ## 2. Pre-distribution
 
 ### Source package contents
-- [ ] Complete source of the version you distribute
-- [ ] All your modifications
+- [ ] Complete source of the distributed version
+- [ ] All modifications made
 - [ ] Build scripts (Makefile / package.json / CMakeLists / build.gradle)
 - [ ] Code generator inputs
 - [ ] Installation instructions
@@ -37,10 +37,10 @@
 ### Verification
 - [ ] Unpacking and following `BUILD.md` produces an equivalent artifact
 - [ ] The source matches the distributed binary
-- [ ] The package was manually inspected once
+- [ ] The package has been manually inspected once
 
 ### Delivery method
-- [ ] Network: equivalent access from the same place, free
+- [ ] Network: equivalent access from the same place, free of charge
 - [ ] Physical media: source accompanying, or a written offer (≥ 3 years)
 - [ ] The source link requires no login
 - [ ] The source link is monitored
@@ -48,17 +48,17 @@
 ## 3. SaaS launch
 
 ### Assessment
-- [ ] Was the project modified?
-- [ ] Is it offered externally (including customer, contractor, or public beta accounts)?
-- [ ] Are frontend and backend one work (shared code / built together)?
+- [ ] Whether the project has been modified
+- [ ] Whether it is offered externally (including customer, contractor, or public beta accounts)
+- [ ] Whether frontend and backend constitute one work (shared code / built together)
 
 ### Fulfilment
 - [ ] A source endpoint is prominently visible in the UI
-- [ ] It points to **this version's** source
-- [ ] It is free, requires no login, and is permanently live
-- [ ] The UI shows a copyright notice
-- [ ] The UI shows a no-warranty notice
-- [ ] API services also link it in the documentation
+- [ ] It points to the source of **this version**
+- [ ] It is free of charge, requires no login, and is permanently live
+- [ ] The UI displays a copyright notice
+- [ ] The UI displays a no-warranty notice
+- [ ] API services link to it in the documentation as well
 - [ ] The link is monitored with alerting
 
 ### Ongoing
@@ -69,10 +69,10 @@
 ## 4. Embedded shipping
 
 ### Assessment
-- [ ] Is the product a User Product (consumer product / for incorporation into a dwelling)?
-- [ ] Were doubtful cases resolved in favor of coverage?
-- [ ] Is it conveyed in, with, or specifically for use in a User Product?
-- [ ] Is possession and use transferred perpetually or for a fixed term?
+- [ ] Whether the product is a User Product (consumer product / for incorporation into a dwelling)
+- [ ] Whether doubtful cases have been resolved in favor of coverage
+- [ ] Whether it is conveyed in, with, or specifically for use in a User Product
+- [ ] Whether possession and use are transferred perpetually or for a fixed term
 
 ### Fulfilment
 - [ ] Complete Corresponding Source provided
@@ -84,7 +84,7 @@
 - [ ] Bootloader unlocked, or an official unlock path provided
 
 ### Exception
-- [ ] If installed in ROM and nobody can modify it, Installation Information may be
+- [ ] If installed in ROM and no party is able to modify it, Installation Information may be
       exempt (source is still required)
 
 ## 5. Procurement acceptance
@@ -95,7 +95,7 @@
 - [ ] AGPL/GPL components documented with usage and architectural boundaries
 - [ ] No `NOASSERTION` or empty license entries
 - [ ] Deliverable includes `LICENSE` and third-party notices
-- [ ] If AGPL is present, source provided or availability documented
+- [ ] Where AGPL is present, source provided or availability documented
 - [ ] Source package builds (where applicable)
 - [ ] Contract contains the open source clauses
 
@@ -112,7 +112,7 @@
 ### Assets
 - [ ] SBOM across all product lines
 - [ ] Covers container images, firmware, third-party deliverables
-- [ ] No unknown-license entries, or each investigated
+- [ ] No unknown-license entries, or each such entry investigated
 - [ ] Hand-maintained inventory matches the SBOM
 
 ### Compliance
@@ -125,7 +125,7 @@
 - [ ] Artifacts ship with `LICENSE`
 - [ ] Corresponding Source provided (distribution scenarios)
 - [ ] SaaS provides a source endpoint
-- [ ] Source links are live (click them)
+- [ ] Source links are live (verified by clicking them)
 - [ ] Source packages archived
 
 ### Ownership
@@ -186,21 +186,21 @@
 
 ### Within 30 days
 - [ ] Complete remediation (provide source / stop use)
-- [ ] Keep remediation timestamps and screenshots
+- [ ] Retain remediation timestamps and screenshots
 - [ ] Reply in writing
 - [ ] Record the handling
 
 ### Do not
-- [ ] ❌ Pretend you didn't receive it
-- [ ] ❌ Delete repos or history
-- [ ] ❌ Blame a contractor or employee
+- [ ] ❌ Claim non-receipt of the notice
+- [ ] ❌ Delete repositories or history
+- [ ] ❌ Attribute fault to a contractor or employee
 - [ ] ❌ Expand usage
 
 ## 9. Before opening a PR
 
 - [ ] CLA signed and the statement pasted
 - [ ] Branch based on the latest `main`
-- [ ] One PR solves one problem
+- [ ] One PR addresses one problem
 - [ ] Local build passes
 - [ ] Tests pass; new logic has tests
 - [ ] No secrets, tokens, personal data, or local paths
@@ -212,7 +212,7 @@
 ## 10. Before changing the license
 
 - [ ] Ownership confirmed (sole author / all consent / CLA)
-- [ ] Problem clearly defined (not "AGPL sounds stricter")
+- [ ] Problem clearly defined (not on the ground that "AGPL sounds stricter")
 - [ ] Downstream impact assessed
 - [ ] Official license text obtained (byte count verified)
 - [ ] LICENSE replaced

@@ -2,15 +2,15 @@
 
 > Chinese original: [../incident-notification.md](../incident-notification.md).
 
-Technical incident response and external notification are parallel workstreams, and both have hard clocks. Teams often treat notification as "PR writes something" and lose on the regulatory clock: engineering contains the incident in four hours, the notification goes out three days later. This page turns the notification decision into a decision tree, a deadline table, a content skeleton, and a wording discipline that the incident commander, legal, and communications can share.
+Technical incident response and external notification are parallel workstreams, and both are subject to hard deadlines. Teams frequently treat notification as a task for the communications function and then fail against the regulatory clock: engineering contains the incident within four hours, while the notification is issued three days later. This page reduces the notification decision to a decision tree, a deadline table, a content skeleton, and a wording discipline that the incident commander, legal, and communications functions can share.
 
-Read it **before** an incident. Learning it mid-incident is usually too late.
+The page should be read **before** an incident occurs; acquiring this material during an incident is usually too late.
 
-Scope: whether to speak, to whom, by when, and what to say. Containment and forensics are in the [security incident response plan template](templates/security-incident-response-plan.en.md); leaked credentials are in [secret leak response](secret-leak-response.en.md).
+Scope: whether to notify, to whom, by when, and what to state. Containment and forensics are addressed in the [security incident response plan template](templates/security-incident-response-plan.en.md); leaked credentials are addressed in [secret leak response](secret-leak-response.en.md).
 
 ## The decision tree
 
-Three questions set the classification: does it involve personal data, is it high risk, is there a statutory duty to report.
+Three questions determine the classification: whether personal data are involved, whether the risk is high, and whether a statutory duty to report exists.
 
 ```text
 Incident detected
@@ -37,11 +37,11 @@ Incident detected
                        PIPL Art.57)
 ```
 
-The common error is not a branch but the rule that **"cannot rule out exposure" counts as exposure**. Incomplete forensics does not suspend notification; notify in stages, with known facts and the next update time.
+The common error lies not in any branch but in the rule that **an inability to rule out exposure counts as exposure**. Incomplete forensics does not suspend notification; notification proceeds in stages, with the facts known at the time and the time of the next update.
 
-## Three dimensions
+## The three dimensions
 
-The duty is set by three dimensions; change any one and recompute.
+The duty is determined by three dimensions; a change to any one requires recomputation.
 
 | Dimension | Value | Effect on notification |
 |---|---|---|
@@ -51,10 +51,10 @@ The duty is set by three dimensions; change any one and recompute.
 | Incident type | Data breach | Triggers data-subject and regulator notice, usually contractual notice too |
 | Incident type | Availability outage | Usually customer notice and a status page only |
 | Incident type | Internal only | No external notice; keep records and remediation evidence |
-| Affected party | Data subjects | Say what they must do, not how the attack worked |
+| Affected party | Data subjects | State what they must do, not how the attack worked |
 | Affected party | Regulator | Structured filing per statutory elements; can be supplemented |
-| Affected party | Customer (controller) | As processor, you notify the customer; they decide on their data subjects |
-| Affected party | Open source community | If a vulnerability affects upstream, use the disclosure process, not incident notification |
+| Affected party | Customer (controller) | As processor, the supplier notifies the customer; the customer decides on its data subjects |
+| Affected party | Open source community | Where a vulnerability affects upstream, the disclosure process applies, not incident notification |
 
 ### Deadlines
 
@@ -67,13 +67,13 @@ The duty is set by three dimensions; change any one and recompute.
 | Notice in China | Individuals | Remediate immediately; inform as required | Same |
 | US states | Regulator, individuals, credit agencies | Varies; apply the strictest | State law differs too much to generalise |
 
-Chinese law uses statutory phrasing — "immediately", "in a timely manner" — not hour counts. Do not translate "timely" into "72 hours": it has no basis and will be challenged. The operable move is a shorter internal trigger, for example starting the notification assessment within an hour, so "timely" has an evidenced process.
+Chinese law uses statutory phrasing such as immediately and in a timely manner, not hour counts. Timely must not be translated into 72 hours: that reading has no basis and will be challenged. The operable measure is a shorter internal trigger, for example commencing the notification assessment within one hour, so that timely corresponds to an evidenced process.
 
-Do not try to enumerate US state law here. One engineering rule: **follow the strictest of every plausibly applicable state**, which usually means the shortest deadline, the widest recipient list, the most detailed content.
+US state law is not enumerated here. One operational rule applies: **the strictest requirement of every plausibly applicable state governs**, which usually means the shortest deadline, the widest recipient list, and the most detailed content.
 
-## Minimum content
+## Minimum content of a notification
 
-Six elements, for any recipient: what happened, when it was found, the scope, what has been done, what the user must do, how to reach you.
+Six elements apply to every recipient: what occurred, when it was discovered, the scope, the measures taken, the action required of the recipient, and the contact channel.
 
 ```text
 Subject: [Security notice] <incident type> — <product/service> — <date>
@@ -104,11 +104,11 @@ Subject: [Security notice] <incident type> — <product/service> — <date>
    <A specific time: within 24 hours, or "before 10:00 UTC tomorrow">
 ```
 
-The "next update" line lowers anxiety more than a polished retrospective and keeps your own cadence.
+The next-update line reduces concern more effectively than a polished retrospective and preserves the organisation's own cadence.
 
 ## Wording discipline
 
-Three hard rules: do not state what you do not know, do not speculate about the attacker, do not promise a fix that has not shipped.
+Three strict rules apply: nothing unknown may be stated, no speculation about the attacker may be offered, and no fix may be promised that has not shipped.
 
 | Situation | Do not write | Write instead |
 |---|---|---|
@@ -118,20 +118,20 @@ Three hard rules: do not state what you do not know, do not speculate about the 
 | Fix not deployed | "The issue is fully fixed" | "Mitigations are in place; the root-cause fix ships on `date`" |
 | Fault undetermined | "Caused by employee error" | "We have traced a configuration change and are reviewing the process" |
 
-Internal communication is the opposite: give the IC a timeline to the minute, mark confidence on engineering hypotheses, and keep support scripts word-for-word identical to the external text. Inconsistent support answers are the most common source of second harm.
+Internal communication follows the opposite rule: the incident commander receives a timeline accurate to the minute, confidence is marked on engineering hypotheses, and support scripts are kept word-for-word identical to the external text. Inconsistent answers from support staff are the most common source of secondary harm.
 
-One more rule: **never publish different numbers in two documents**. Three different affected-user counts across a regulatory filing, a customer email, and a blog post read as concealment.
+One further rule applies: **different figures must never be published in two documents**. Three different affected-user counts across a regulatory filing, a customer email, and a blog post are read as concealment.
 
-## How this interacts with the license
+## Interaction with the license
 
-An incident does not trigger a source obligation. AGPL §13 triggers on "interacting with users over a network", not on "a security incident happened", so being breached creates no extra duty to publish source.
+An incident does not trigger a source obligation. AGPL §13 is triggered by interaction with users over a network, not by the occurrence of a security incident, so a breach creates no additional duty to publish source.
 
-Two actions during response do touch the license:
+Two actions taken during the response do affect the license:
 
-1. **Distributing the patch.** Once a fixed version is distributed externally, the AGPL distribution terms apply; if the fix is deployed only on a hosted instance, §13 requires the corresponding source — this fix included — for all its network users. Giving the patch only to paying customers does not stand under the AGPL without a separate commercial arrangement.
-2. **The source channel during degraded service.** When you take the main application down, do not take the source-offer page with it. Host it separately; the reasoning is in [threat modelling for hosted AGPL services](saas-threat-model.en.md).
+1. **Distributing the patch.** Once a fixed version is distributed externally, the AGPL distribution terms apply; where the fix is deployed only on a hosted instance, §13 requires the corresponding source, including this fix, for all its network users. Supplying the patch only to paying customers does not stand under the AGPL without a separate commercial arrangement.
+2. **The source channel during degraded service.** When the main application is taken down, the source-offer page must not be taken down with it. It should be hosted separately; the reasoning is set out in [threat modelling for hosted AGPL services](saas-threat-model.en.md).
 
-Vulnerability details disclosed in an incident notice also have to line up with the disclosure process: public detail cannot precede an available fix, and cannot contradict the regulatory filing. See [vulnerability disclosure](vulnerability-disclosure.en.md).
+Vulnerability details disclosed in an incident notice must also be consistent with the disclosure process: public detail cannot precede an available fix and cannot contradict the regulatory filing. See [vulnerability disclosure](vulnerability-disclosure.en.md).
 
 ## A worked timeline
 
@@ -146,11 +146,11 @@ Vulnerability details disclosed in an incident notice also have to line up with 
 | T+7d | Patch released, source page updated | Engineering | Release record, source page check |
 | T+30 | Retrospective complete, public report if applicable | IC + comms | Retrospective, public statement |
 
-The timeline is a template, not a promise. In a real incident the T+1 decision is often redone three times; keep every version, or you cannot explain later why the first call was "no notice needed".
+The timeline is a template, not a commitment. In a real incident the T+1 decision is often revised three times; every version should be retained, otherwise the basis for the initial conclusion of no notification required cannot later be explained.
 
 ## Retrospective vs public report
 
-Different audiences, different purposes; do not file one document for both.
+The audiences and purposes differ; a single document should not be filed for both.
 
 | Dimension | Internal retrospective | Public report |
 |---|---|---|
@@ -159,22 +159,22 @@ Different audiences, different purposes; do not file one document for both.
 | Tone | Blunt; may name individual and process failures | Restrained; no individuals, no motive speculation |
 | Detail | Internal system names, log excerpts | No exploitable detail; avoid a second risk |
 | Distribution | Internal wiki, restricted | Public blog or status page, durable |
-| Follow-up | Track remediation to closure | Promise only what you will deliver |
+| Follow-up | Track remediation to closure | Commit only to what will be delivered |
 
-Hard requirement: every failed control gets a remediation item, an owner, and a date. A retrospective without remediation items is a press release.
+A strict requirement applies: every failed control receives a remediation item, an owner, and a date. A retrospective without remediation items is a press release.
 
 ## Checklist
 
-- [ ] Incident severity levels are fixed, including "personal data involved" as a trigger
-- [ ] The decision tree is a form, with a "no notification" reason field and approver
+- [ ] Incident severity levels are fixed, with the involvement of personal data as a trigger
+- [ ] The decision tree exists as a form, with a reason field for no notification and an approver
 - [ ] Internal triggers are shorter than statutory ones (assessment within an hour, draft within 24)
-- [ ] As a processor, the customer-notification clock is agreed in the DPA and deliverable
+- [ ] Where acting as processor, the customer-notification deadline is agreed in the DPA and achievable
 - [ ] The template has all six elements, including a concrete next-update time
 - [ ] Support, legal, and engineering use one external text and one set of numbers
 - [ ] The regulator filing checklist is ready, submittable within 72 hours
-- [ ] China incidents have a separate notice and report path, worded "immediately" or "timely", not invented hour counts
-- [ ] US state law applied by the strictest rule, with a legal-confirmed list of states
+- [ ] China incidents follow a separate notice and report path, worded immediately or in a timely manner, not invented hour counts
+- [ ] US state law applied under the strictest rule, with a list of states confirmed by legal
 - [ ] Patch release and source-page update sit in the same release process
 - [ ] The retrospective produces remediation items, owners, and dates, tracked to closure
 
-Related: [security incident response plan template](templates/security-incident-response-plan.en.md), [secret leak response](secret-leak-response.en.md), [security and privacy checklist](security-privacy-checklist.en.md), [China PIPL in practice](pipl-china-privacy.en.md).
+Related pages: [security incident response plan template](templates/security-incident-response-plan.en.md), [secret leak response](secret-leak-response.en.md), [security and privacy checklist](security-privacy-checklist.en.md), [China PIPL in practice](pipl-china-privacy.en.md).

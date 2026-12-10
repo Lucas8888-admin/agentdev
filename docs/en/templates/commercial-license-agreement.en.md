@@ -1,9 +1,9 @@
 # Template: Commercial License Agreement Framework
 
-> **This is a framework, not a signable contract.** Have a qualified lawyer draft or
-> review the final agreement.
+> **This is a framework, not a signable contract.** The final agreement should be
+> drafted or reviewed by a qualified lawyer.
 
-## Decide before drafting
+## Decisions required before drafting
 
 | Item | Options |
 |---|---|
@@ -142,8 +142,8 @@ Date: ________________    Date: ________________
 |---|---|---|
 | 2.1 non-exclusive, non-transferable | Protects other customers | Customers ask for exclusivity |
 | 2.2 only the Licensed Product | Prevents company-wide use on one license | Customers argue for "whole company" |
-| 3.1 deployment scale | The pricing basis | Metric must be unambiguous |
-| 7.3 ownership of modifications | Prevents the customer claiming rights | Customers usually want their changes |
+| 3.1 deployment scale | The pricing basis | The metric must be unambiguous |
+| 7.3 ownership of modifications | Prevents claims of rights by the customer | Customers usually want their changes |
 | 8 open source components | Defines the boundary | Customers may demand "no open source" |
 | 9.2 disclaimer | Consistent with AGPL Sections 15–16 | Customers ask for a full warranty |
 | 10 indemnity | A bounded IP warranty | Customers ask for unlimited |
@@ -157,4 +157,4 @@ Date: ________________    Date: ________________
 | Payment schedule | Rights under the open source license |
 | Support scope | Trademark use (priced separately) |
 | Multi-year discounts | Exclusivity |
-| The liability cap amount | Waiving claims against the open source version |
+| The liability cap amount | Waiver of claims against the open source version |

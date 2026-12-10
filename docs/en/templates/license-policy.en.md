@@ -2,23 +2,25 @@
 
 > Chinese original: [../../templates/license-policy.md](../../templates/license-policy.md).
 
-A machine-readable policy for the licenses of your **dependencies**: what may be pulled in without
-discussion, what needs review, and what is refused outright. Suggested filename: `.license-policy.yml`
-at the repository root.
+A machine-readable policy governing the licenses of **dependencies**: what may be introduced
+without discussion, what requires review, and what is refused outright. Suggested filename:
+`.license-policy.yml` at the repository root.
 
-This file governs dependencies, not your own project. Your own license is AGPL-3.0 — see
-[../agpl-guide.en.md](../agpl-guide.en.md).
+This file governs dependencies, not the project's own code. The project's own license is
+AGPL-3.0; see [../agpl-guide.en.md](../agpl-guide.en.md).
 
 ---
 
-## 0. Before you fill it in
+## 0. Preparatory steps
 
-- A policy without an SBOM is a wish list. Generate the SBOM first — see
+- A policy without an SBOM is a wish list. The SBOM should be generated first; see
   [../sbom-operations.en.md](../sbom-operations.en.md).
-- Anything in `allow` should be something you would not read twice. If it needs thought, it goes in `review`.
-- Keep `NOASSERTION` and the empty string in `deny`. Code with no license is all rights reserved, and
-  that is the most common way teams get burned.
-- Changes to this file go through code review. Loosening one entry loosens a whole class of dependencies.
+- An entry in `allow` should be a license that requires no second reading. Where deliberation
+  is needed, the entry belongs in `review`.
+- `NOASSERTION` and the empty string should be kept in `deny`. Code without a license is all
+  rights reserved, and this is the most common source of exposure for organisations.
+- Changes to this file are subject to code review. Loosening one entry loosens an entire class
+  of dependencies.
 
 ---
 
@@ -129,26 +131,26 @@ if bad:
 print("OK")
 ```
 
-The script only fails on `deny` and on missing licenses; `review` hits need to be surfaced as comments
-instead. For production use, reach for a maintained tool — `pnpm licenses list`, `license-checker`,
-or `ort` — rather than carrying this snippet forever.
+The script fails only on `deny` and on missing licenses; `review` hits must instead be surfaced
+as comments. For production use, a maintained tool should be adopted (`pnpm licenses list`,
+`license-checker`, or `ort`) rather than carrying this snippet indefinitely.
 
 ---
 
-## 3. Tuning
+## 3. Tuning by project type
 
 | Project type | Adjustment |
 |---|---|
 | Closed-source commercial product | Move AGPL-3.0 into `review` or `deny` |
 | Open source project | Keep the defaults |
 | Library (widely depended upon) | Move the GPL family into `review` |
-| Internal tooling | Relax substantially |
+| Internal tooling | Substantial relaxation |
 
 ---
 
 ## Related
 
-- [../sbom-operations.en.md](../sbom-operations.en.md) — generating and using an SBOM
-- [../supply-chain-security.en.md](../supply-chain-security.en.md) — the wider supply chain picture
-- [../dependency-policy.en.md](../dependency-policy.en.md) — the decision process for new dependencies
-- [../licensing-matrix.en.md](../licensing-matrix.en.md) — license compatibility matrix
+- [../sbom-operations.en.md](../sbom-operations.en.md): generating and using an SBOM
+- [../supply-chain-security.en.md](../supply-chain-security.en.md): the wider supply chain picture
+- [../dependency-policy.en.md](../dependency-policy.en.md): the decision process for new dependencies
+- [../licensing-matrix.en.md](../licensing-matrix.en.md): license compatibility matrix

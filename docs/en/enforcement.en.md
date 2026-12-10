@@ -1,7 +1,7 @@
 # Breach & Enforcement (English)
 
-> What happens when AGPL-3.0 is violated, Chinese case law, and how to respond
-> if you receive a notice. Not legal advice.
+> What happens when AGPL-3.0 is violated, Chinese case law, and the response to a
+> notice. Not legal advice.
 > Chinese original: [../enforcement.md](../enforcement.md).
 
 ## Legal characterization
@@ -17,8 +17,8 @@ User violates conditions         →  condition fulfilled, license terminates
 Continued use after termination  →  no legal basis → copyright infringement
 ```
 
-**Why this matters**: the holder can sue for **infringement**, not merely breach
-of contract, and can seek:
+**Significance**: the holder can sue for **infringement**, not merely breach of
+contract, and can seek:
 
 - injunction (stop distributing / stop the service)
 - removal of effects (public statement)
@@ -27,7 +27,7 @@ of contract, and can seek:
 
 | Dimension | Ordinary breach | Open source license breach |
 |---|---|---|
-| Written contract needed | Yes | **No** — use is acceptance |
+| Written contract needed | Yes | **No**: use is acceptance |
 | Legal basis | Contract | Contract + copyright infringement |
 | Remedies | Performance, damages | Injunction, damages, removal of effects |
 | Burden of proof | Contract + breach | Ownership + access + substantial similarity + violation |
@@ -48,10 +48,10 @@ of contract, and can seek:
   costs; reduced on appeal).
 
 **Takeaways**:
-1. **Where you place the license file affects the scope of copyleft.**
+1. **The placement of the license file affects the scope of copyleft.**
 2. The appellate court avoided ruling on GPL's validity and decided on facts.
    It is **not** authority that GPL is unenforceable.
-3. Plugin/main-program independence is a viable defense, but needs technical proof.
+3. Plugin/main-program independence is a viable defense, but requires technical proof.
 
 ### Luohe v. Wanyou (Guangzhou IP Court)
 
@@ -67,9 +67,9 @@ of contract, and can seek:
   3. Breach → license terminates automatically → continued use is **infringement**.
 
 **Takeaways**:
-1. You cannot bolt "no commercial use" onto AGPL/GPL — it is void. If you want
-   non-commercial terms, use a license that itself prohibits commercial use, or
-   don't open-source.
+1. A "no commercial use" term cannot be attached to AGPL/GPL; such a term is void.
+   Where non-commercial terms are required, a license that itself prohibits
+   commercial use should be used, or the work should not be open-sourced.
 2. The "termination → infringement" chain is established in China.
 
 ### Luohe v. Fengling — `(2021)最高法知民终2063号`
@@ -90,21 +90,21 @@ distribution lose their legal basis and constitute **infringement**.
 A developer's own breach of the GPL is a **breach of contractual obligation** and
 does not affect the copyright protection of their original work.
 
-**Takeaway**: you cannot argue that the original author's own violation strips them
-of standing. Copyright legitimacy rests on original expression, not on compliance
-status.
+**Takeaway**: the argument that the original author's own violation strips them of
+standing does not succeed. Copyright legitimacy rests on original expression, not on
+compliance status.
 
 ### Summary
 
 | Issue | Holding | Authority |
 |---|---|---|
-| Do open source licenses have legal effect? | Yes, as contracts | Luohe series |
-| Breach or infringement? | Termination → infringement | `2063号` |
-| Can you add "no commercial use" to GPL? | No, void | Luohe v. Wanyou |
-| Does the author's own breach affect standing? | No | `51号` |
-| What if the license file is misplaced? | Copyleft scope may fail | Digital Heaven v. Youzi |
+| Legal effect of open source licenses | Yes, as contracts | Luohe series |
+| Breach or infringement | Termination → infringement | `2063号` |
+| "No commercial use" added to GPL | No, void | Luohe v. Wanyou |
+| Effect of the author's own breach on standing | No | `51号` |
+| Misplaced license file | Copyleft scope may fail | Digital Heaven v. Youzi |
 
-## How holders discover violations
+## Discovery of violations by holders
 
 | Method | Detail |
 |---|---|
@@ -117,8 +117,8 @@ status.
 | **Community reports** | Competitors, former employees, users |
 | **Proactive audits** | Periodic sweeps of target industries |
 
-**Conclusion**: closed source is not invisibility. If the product is externally
-visible, discovery probability rises over time.
+**Conclusion**: closed source is not invisibility. Where the product is externally
+visible, the probability of discovery rises over time.
 
 ## Enforcement paths
 
@@ -133,51 +133,53 @@ visible, discovery probability rises over time.
 
 **Reality**: most enforcement ends at the contact or demand-letter stage.
 
-## If you receive a notice
+## Response to a notice
 
-### 1. Stop the violation immediately
-Stop distributing, stop the service, or publish the source. Section 8's cure
-window applies to **first** violations — miss it and it's gone.
+### 1. Immediate cessation of the violation
+Distribution and service provision must stop, or the source must be published.
+Section 8's cure window applies to **first** violations; once it lapses, it is not
+recoverable.
 
-### 2. Preserve evidence
-- When and how you received the notice
-- When and how you cured (timestamps, screenshots, deployment logs)
+### 2. Preservation of evidence
+- When and how the notice was received
+- When and how the violation was cured (timestamps, screenshots, deployment logs)
 - Any prior compliance assessment records
 
-### 3. Scope the problem
-- Which section was violated: 5, 6, or 13?
-- Which products, versions, customers?
-- Any knock-on effects (same code used in other products)?
+### 3. Determination of scope
+- The section violated: 5, 6, or 13
+- The products, versions, and customers affected
+- Knock-on effects (same code used in other products)
 
-### 4. Choose a path
+### 4. Selection of a path
 
 | Situation | Path |
 |---|---|
-| Small scope, can open-source | Open-source, preserve evidence, reply in writing |
-| Cannot open-source (trade secrets, customer contracts) | Negotiate a commercial license; stop the violating use |
-| Believe there is no violation | Respond in writing with the specific sections and architecture rationale |
+| Small scope, open-sourcing feasible | Open-source, preserve evidence, reply in writing |
+| Open-sourcing impossible (trade secrets, customer contracts) | Negotiate a commercial license; stop the violating use |
+| No violation believed | Respond in writing with the specific sections and architecture rationale |
 | Damage already done | Seek settlement early; avoid litigation |
 
-### 5. Do not
+### 5. Prohibited actions
 
-- ❌ Pretend you didn't receive it (forfeits the cure window)
-- ❌ Delete repos, history, or evidence (may be an aggravating factor)
-- ❌ Blame a contractor or an employee (corporate liability does not transfer)
-- ❌ Expand usage while under notice
+- ❌ Claiming non-receipt (forfeits the cure window)
+- ❌ Deleting repositories, history, or evidence (may be an aggravating factor)
+- ❌ Attributing fault to a contractor or an employee (corporate liability does not transfer)
+- ❌ Expanding usage while under notice
 
-## Prevention beats enforcement
+## Prevention over enforcement
 
 For users:
-1. Put SBOM generation in the build pipeline.
-2. Put license checks in CI.
-3. Put compliance assessment in the release review.
-4. **When unsure, buy a license** — usually far cheaper than an incident.
+1. SBOM generation belongs in the build pipeline.
+2. License checks belong in CI.
+3. Compliance assessment belongs in the release review.
+4. **Where doubt exists, a commercial license should be obtained**, usually far
+   cheaper than an incident.
 
 For holders:
-1. **Put the license file in the right place** — the Digital Heaven lesson.
+1. **The license file belongs in the correct place**, the lesson of Digital Heaven.
 2. Keep complete development records (git history, timestamps) as ownership evidence.
-3. Use a CLA to concentrate copyright, or you cannot license commercially.
-4. **Monitor the source endpoint** — the obligation is continuing.
+3. A CLA concentrates copyright; without one, commercial licensing is not possible.
+4. **The source endpoint must be monitored**; the obligation is continuing.
 
 ## References
 
@@ -187,5 +189,5 @@ For holders:
 - SPC `(2021)最高法知民终2063号`
 - SPC `(2021)最高法知民终51号`
 
-> Case summaries are based on public judgments and commentary. Consult the
-> original judgments for authoritative reasoning. Not legal advice.
+> Case summaries are based on public judgments and commentary. The original judgments
+> should be consulted for authoritative reasoning. Not legal advice.

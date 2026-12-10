@@ -2,27 +2,28 @@
 
 > Chinese original: [../../templates/dpa.md](../../templates/dpa.md).
 
-This is the contract annex you sign when a customer is the controller of personal data and you are
-the processor acting on their instructions. It sits alongside the master services agreement and has
-nothing to do with the open source license: the AGPL governs your code, the DPA governs the data
-your service touches.
+This is the contract annex executed where the customer is the controller of personal data and the
+supplier is the processor acting on the controller's instructions. It sits alongside the master
+services agreement and is unrelated to the open source license: the AGPL governs the code, the DPA
+governs the data processed by the service.
 
-Use it when you host customer data, or when you run operations for a customer and can reach their
-production systems. If you only ship software and never see the data, you usually need nothing
-here — see the decision table in section 0.
+It applies where customer data is hosted, or where operations are performed for a customer with
+access to that customer's production systems. Where software is supplied without access to the data,
+no DPA is normally required; see the decision table in section 0.
 
-Every obligation in this form has to be operationally true before you sign it. A DPA that promises
-encryption or audit cooperation you cannot deliver converts a sales document into an admission.
+Every obligation in this form must be operationally true at the time of signature. A DPA that
+promises encryption or audit cooperation that cannot be delivered converts a commercial document
+into an admission.
 
-## 0. Decide before you sign
+## 0. Determination prior to signature
 
 | Situation | DPA needed? |
 |---|---|
-| SaaS where customers hand you data to host | Yes |
-| Customer self-hosts and you never touch the data | Usually not (but remote support access may count as touching it) |
-| You deliver software and documentation only | No |
-| You provide managed operations with access to production databases | Yes |
-| You receive aggregated statistics only | Usually not, but define the aggregation criteria in the contract |
+| SaaS in which the customer provides data for hosting | Yes |
+| Customer self-hosts; the processor never accesses the data | Usually not (remote support access may constitute access) |
+| Software and documentation are supplied only | No |
+| Managed operations are provided with access to production databases | Yes |
+| Aggregated statistics only are received | Usually not, but the aggregation criteria shall be defined in the contract |
 
 ## 1. Parties and roles
 
@@ -46,7 +47,7 @@ encryption or audit cooperation you cannot deliver converts a sales document int
 | Volume | ________________ (order of magnitude is enough; this drives risk) |
 | Retention period | ________________ |
 
-The same facts in machine-readable form, so the annex can be diffed at renewal:
+The same facts in machine-readable form, so that the annex can be compared at renewal:
 
 ```yaml
 processing_activity:
@@ -59,22 +60,25 @@ processing_activity:
   sub_processors_reviewed_on: ________________
 ```
 
-> If this section is vague, every obligation after it is decoration. Spend the time here.
+> Where this section is vague, every subsequent obligation is decorative. The time invested here is
+> decisive.
 
 ## 3. Processor obligations
 
-- [ ] Process data only on the controller's documented instructions; do not change the purpose
-- [ ] Ensure everyone with access is under confidentiality obligations and only in a necessary role
-- [ ] Implement the security measures agreed in section 4
-- [ ] Do not use the data for your own purposes, including model training, product improvement, or
-      resale
-- [ ] Do not disclose to third parties without authorization; where law compels disclosure, notify
-      the controller first unless the law forbids it
-- [ ] Assist the controller in answering data subject requests
-- [ ] Assist the controller with data protection impact assessments
-- [ ] Notify under section 7 when an incident occurs
-- [ ] Handle data at termination as set out in section 8
-- [ ] Provide the information needed to demonstrate compliance (audit under section 9)
+- [ ] Data is processed only on the controller's documented instructions; the purpose shall not be
+      changed
+- [ ] Every person with access is subject to confidentiality obligations and acts only in a
+      necessary role
+- [ ] The security measures agreed in section 4 are implemented
+- [ ] The data shall not be used for the processor's own purposes, including model training, product
+      improvement, or resale
+- [ ] Disclosure to third parties requires authorization; where disclosure is compelled by law, the
+      controller is notified in advance unless the law prohibits such notification
+- [ ] The controller is assisted in responding to data subject requests
+- [ ] The controller is assisted with data protection impact assessments
+- [ ] Notification is given under section 7 when an incident occurs
+- [ ] Data at termination is handled as set out in section 8
+- [ ] The information required to demonstrate compliance is provided (audit under section 9)
 
 ## 4. Security measures
 
@@ -89,8 +93,8 @@ processing_activity:
 | Personnel security | ________________ (screening scope, access recovery on exit) |
 | Physical security | ________________ (own facility, or the split of responsibility with the cloud provider) |
 
-> "Industry-standard security measures" means nothing. Every row must name a mechanism someone can
-> point at.
+> The phrase "industry-standard security measures" has no determinate content. Every row must name a
+> mechanism that can be identified and demonstrated.
 
 ## 5. Sub-processors
 
@@ -123,8 +127,8 @@ processing_activity:
 | Content | nature of the incident, categories and approximate volume of data, likely consequences, measures taken |
 | Follow-up | updates until the incident is closed |
 
-> The processor does not report to a regulator — that is the controller's duty. The processor's job
-> is to make it possible for the controller to report on time.
+> The processor does not report to a supervisory authority; that duty rests with the controller. The
+> function of the processor is to enable the controller to report on time.
 
 ## 8. Data at termination
 
@@ -132,7 +136,7 @@ processing_activity:
 - [ ] Deletion covers primary storage, caches, logs, backups, analytics copies, and test
       environments
 - [ ] Anything retained under a legal obligation is identified with its basis and retention period,
-      and stays subject to confidentiality and security obligations
+      and remains subject to confidentiality and security obligations
 - [ ] Written certificate of deletion issued within ________________
 
 ```text
@@ -153,7 +157,7 @@ Verification performed by: <name, role>
 | Frequency | no more than ________________ times per year, excluding statutory requirements |
 | Notice | ________________ days |
 | Cost | ________________ |
-| Confidentiality | auditors sign an NDA and may not copy production data |
+| Confidentiality | auditors sign an NDA and shall not copy production data |
 | Substitution | a valid third-party certification report may replace an on-site audit |
 
 ## 10. Liability and precedence
@@ -172,11 +176,11 @@ Verification performed by: <name, role>
 
 ## Pre-signature checklist
 
-- [ ] Section 2 data categories match the fields the product actually stores — checked against the
+- [ ] Section 2 data categories match the fields the product actually stores, checked against the
       database schema
 - [ ] Every measure in section 4 can be demonstrated, not merely promised
 - [ ] The sub-processor list includes cloud hosting, email, monitoring, and log SaaS
 - [ ] The incident deadline is at or below the controller's own statutory reporting deadline
 - [ ] Deletion obligations cover backups, with a technically achievable deadline
-- [ ] The audit clause caps frequency and imposes confidentiality, or the customer can walk in
-      without limit
+- [ ] The audit clause caps frequency and imposes confidentiality, or the customer may conduct
+      audits without limitation

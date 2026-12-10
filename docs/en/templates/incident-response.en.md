@@ -1,6 +1,6 @@
 # Template: Compliance Incident Response
 
-> Prepare this before an incident. When it happens, follow it.
+> Prepare this document before an incident occurs. When an incident occurs, follow it.
 
 ## Severity levels
 
@@ -19,13 +19,14 @@
 - [ ] Preserve evidence (the notice, timestamps, system state)
 - [ ] Open an incident channel; designate one external spokesperson
 
-**Do not**: delete repos or history; respond publicly; admit or deny any fact publicly.
+**The following are prohibited**: deletion of repositories or history; public response;
+public admission or denial of any fact.
 
 ### Day 1
-- [ ] Verify the facts — is it actually a violation, and of which section?
-- [ ] Scope the impact — products, versions, customers
-- [ ] Assess exposure — business impact, potential damages
-- [ ] Choose a strategy — remediate / negotiate / defend
+- [ ] Verify the facts: whether a violation exists, and of which section
+- [ ] Scope the impact: products, versions, customers
+- [ ] Assess exposure: business impact, potential damages
+- [ ] Choose a strategy: remediate / negotiate / defend
 
 ### Day 3
 - [ ] Reply in writing (see [reply-to-complaint.en.md](reply-to-complaint.en.md))
@@ -40,8 +41,8 @@
 
 ## P1 response
 
-- Day 1: confirm the facts, scope the impact, stop new violations
-- Week 1: remediation plan (open-source / replace / buy), cost estimate, escalate for decision
+- Day 1: the facts are confirmed, the impact is scoped, and new violations are stopped
+- Week 1: remediation plan (open-source / replace / buy), cost estimate, escalation for decision
 - Day 30: remediation complete, records archived
 
 ## Incident record
@@ -113,7 +114,7 @@ Status: stopped <the violating activity>; currently <action>
 
 Decision needed: <the specific thing to decide>
 
-Recommendation: <your recommendation and why>
+Recommendation: <the recommendation and its rationale>
 
 Estimated cost: <people / money / time>
 ```
@@ -129,10 +130,11 @@ following action:
 2. The complete Corresponding Source is available here: <URL>;
 3. The issue does not affect the functionality or security of <product>.
 
-Please contact <contact> if you need further detail.
+Further detail is available from <contact>.
 ```
 
-**Don't conceal; don't over-explain.** State the facts, the action, the impact.
+**Nothing should be concealed, and no over-explanation should be offered.** The facts,
+the action, and the impact should be stated.
 
 ## Prevention
 

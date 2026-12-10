@@ -2,15 +2,15 @@
 
 > Chinese original: [../secret-leak-response.md](../secret-leak-response.md).
 
-The source is already public and it contains a working key. Every minute from here widens the exposure window. The order is fixed: triage, rotate, and only then investigate and clean history. Get the order wrong and the later work is wasted.
+The source is already public and contains a working key. Every minute from that point widens the exposure window. The order of operations is fixed: triage, rotation, and only then investigation and history cleanup. If the order is inverted, the later work is wasted.
 
-Readers: the on-call engineer, the security lead, and the technical manager called in to sign. The page assumes the leak has happened and has left your control boundary; for preventing it, see [Hardening a source release](source-release-hardening.en.md).
+The intended readers are the on-call engineer, the security lead, and the technical manager called in to sign. The page assumes that the leak has already occurred and that the credential has left the control boundary of the organisation; for prevention, see [Hardening a source release](source-release-hardening.en.md).
 
-One rule is not open to debate: **any credential that has touched a public network is treated as copied.**
+One rule admits no debate: **any credential that has touched a public network is treated as copied.**
 
-## Triage before you act
+## Triage before action
 
-The reflex is to delete the commit, force-push, and flip the repository back to private. None of that shortens the exposure window, and all of it destroys the evidence you need. Spend the first ten minutes filling in these dimensions.
+The reflex response is to delete the commit, force-push, and return the repository to private. None of these actions shortens the exposure window, and all of them destroy the evidence required. The first ten minutes should be spent filling in the following dimensions.
 
 | Dimension | Values | Effect on response |
 |---|---|---|
@@ -19,26 +19,26 @@ The reflex is to delete the commit, force-push, and flip the repository back to 
 | Forked / mirrored / indexed | Yes / no / unknown | Treat "unknown" as yes; indexed means automated systems already have it |
 | Credential still valid | Live / expired / revoked | The only dimension that decides urgency; highest priority |
 | Privilege scope | Read / write / admin / can escalate | Sizes the investigation and the notification level |
-| Audit logs available | Yes and retained / yes but short / none | With no logs you cannot prove no abuse; notification must be more conservative |
+| Audit logs available | Yes and retained / yes but short / none | With no logs, absence of abuse cannot be proved; notification must be more conservative |
 
-Three possible conclusions: **urgent rotation (the default)**, **routine rotation (already expired, or never left the internal network)**, **false positive (record why)**. The third requires written reasoning, or the postmortem cannot explain it.
+Three conclusions are possible: **urgent rotation (the default)**, **routine rotation (already expired, or never left the internal network)**, **false positive (record why)**. The third requires written reasoning; otherwise the postmortem cannot explain it.
 
-## The iron rule: rewriting history is not rotation
+## Governing rule: rewriting history does not constitute rotation
 
-**Rewriting git history does not change the fact that the key leaked.** A credential that was public is leaked; the only action that makes it safe again is rotation — revoke the old value, issue a new one, deploy, confirm the old one fails.
+**Rewriting git history does not change the fact that the key leaked.** A credential that was public is leaked; the only action that makes it safe again is rotation: revoke the old value, issue a new one, deploy, and confirm that the old one fails.
 
-The rule gets broken because rewriting looks cleaner: after `git filter-repo`, `git log -S` finds nothing and the scanner stops complaining. But the copies are not in your repository:
+The rule is broken because rewriting appears cleaner: after `git filter-repo`, `git log -S` finds nothing and the scanner stops reporting. The copies, however, are not confined to the repository:
 
 - Other people's clones and forks still hold the original commit; `git cat-file` returns it on demand
 - Public event archives, source archives, code-search indexes, and search snapshots have held the content
 - Secret-scanning bots scraped it within minutes of the push, some of them run by attackers
 - CI logs, build caches, image layers, and issue or PR threads may hold other copies of the same value
 
-So the relationship is: **rotation stops the bleeding, rewriting limits further spread.** The first is mandatory, the second is situational, and the second never substitutes for the first. Any decision to postpone rotation because "history is clean now" should be recorded, with the approver's name on it.
+The relationship is therefore this: **rotation stops the bleeding, rewriting limits further spread.** The first is mandatory, the second is situational, and the second never substitutes for the first. Any decision to postpone rotation on the ground that "history is clean now" should be recorded, with the name of the approver attached.
 
 ## Timeline by phase
 
-Roles are named for a small team; split them in a larger one, but every cell needs exactly one owner.
+The roles are named for a small team; in a larger team they may be split, but every cell requires exactly one owner.
 
 | Phase | Actions | Owner |
 |---|---|---|
@@ -50,13 +50,13 @@ Roles are named for a small team; split them in a larger one, but every cell nee
 | T+15–60 min | Return the repository to private if applicable, delete visible copies, request platform-side cleanup | On-call |
 | T+1–24 h | Complete the blast-radius review: what was read, whether anything was written or deleted, signs of lateral movement | Security lead |
 | T+1–24 h | Rewrite git history, notify fork owners and downstream teams; rebuild tags and SHA-pinned references | On-call |
-| T+1–24 h | If access is confirmed or cannot be excluded, notify per your duties; otherwise log an internal note | Legal |
+| T+1–24 h | If access is confirmed or cannot be excluded, notify in accordance with the applicable duties; otherwise log an internal note | Legal |
 | T+1–7 days | Postmortem; add detection (pre-commit hooks, CI gates, repo alerts); revise the process | Tech lead |
 | T+1–7 days | Close the incident record; archive evidence (scan reports, log exports, decision records) | Security lead |
 
-## Rotation order: revoke first, investigate second
+## Rotation order: revocation precedes investigation
 
-This is not a matter of style. The exposure window is the time from leak to credential death. Investigation — reading logs, scoping impact, confirming abuse — takes hours; revocation takes minutes. Investigate first and the credential stays live throughout.
+This is not a matter of style. The exposure window is the interval from leak to credential death. Investigation (reading logs, scoping impact, confirming abuse) takes hours; revocation takes minutes. Where investigation comes first, the credential remains live throughout.
 
 The price of revoking first is possible downtime. The mitigation is preparation, not delay: keep critical credentials dual-active (old and new side by side) so revoking the old one has a rollback path, and rehearse the cutover for credentials that cannot be dual-active, such as a single-instance database superuser.
 
@@ -66,7 +66,7 @@ openssl rand -base64 48                                       # URL-safe / highe
 openssl genpkey -algorithm ed25519 -out new-signing-key.pem   # key pair for signing
 ```
 
-Generic revoke-and-reissue sequence; adapt the commands to your cloud or self-hosted service:
+Generic revoke-and-reissue sequence; the commands are to be adapted to the cloud or self-hosted service in use:
 
 ```text
 1. revoke   kill the old value at the issuer (API console, IAM, database ALTER USER)
@@ -77,11 +77,11 @@ Generic revoke-and-reissue sequence; adapt the commands to your cloud or self-ho
 6. record   note the revocation time, verification result, and operator; this is your notice evidence
 ```
 
-Step 4 is not optional. Postmortems routinely find "rotated" incidents where the old value still worked — the wrong copy was revoked, a second credential shared the name, or a cache layer kept using the old token.
+Step 4 is not optional. Postmortems routinely find "rotated" incidents in which the old value still worked: the wrong copy was revoked, a second credential shared the name, or a cache layer continued to use the old token.
 
 ## Scoping the blast radius
 
-Two questions in parallel: where did this value appear in code and history, and where was it used in the real world.
+Two questions are pursued in parallel: where the value appeared in code and history, and where it was used in the real world.
 
 ```bash
 git log -S 'AKIA' --oneline --all                    # match commits by occurrence count
@@ -90,18 +90,18 @@ git log --all -S 'password' -- 'config/*' 'deploy/*' # restrict to paths
 git rev-list --all --objects | grep -F 'prod.env'    # post-cleanup: is the object still reachable
 ```
 
-Real-world use is only visible in audit logs. Filter by credential identifier on the provider side (AWS CloudTrail `userIdentity.accessKeyId`, GCP Cloud Audit Logs principal, Alibaba Cloud ActionTrail AccessKeyId), and by `Authorization` header or username on self-hosted services. Four signals matter:
+Use in the real world is visible only in audit logs. Filter by credential identifier on the provider side (AWS CloudTrail `userIdentity.accessKeyId`, GCP Cloud Audit Logs principal, Alibaba Cloud ActionTrail AccessKeyId), and by `Authorization` header or username on self-hosted services. Four signals matter:
 
-- Source IP or ASN outside your usual range
+- Source IP or ASN outside the usual range
 - Timing clustered in off-hours or the first minutes after the leak
-- Enumeration behaviour (listing buckets, instances, users) — usually automation
+- Enumeration behaviour (listing buckets, instances, users), usually automation
 - Writes or privilege changes: new keys, modified policies, exported data
 
 Short log retention is the common blind spot. If audit logs cover seven days and the leak happened thirty days ago, the conclusion is "abuse cannot be excluded", and notification follows that conclusion.
 
 ## Notification duties
 
-The test is whose data the credential could reach, not whether you observed abuse. Absence of evidence is not evidence of absence.
+The test is whose data the credential could reach, not whether abuse was observed. Absence of evidence is not evidence of absence.
 
 | Situation | Conclusion |
 |---|---|
@@ -109,13 +109,13 @@ The test is whose data the credential could reach, not whether you observed abus
 | Credential reaches customer data but is read-only, and complete logs show no anomalous access | Usually a written notice under the contract; statutory duty depends on the contract and the data category |
 | Credential reaches only internal non-production resources, no customer data | Internal record plus a debrief to the affected teams; external notice generally not required |
 | Credential was already expired at commit time and never used in production | Internal record; keep the reasoning and the verification evidence |
-| Credential was issued by a third party (cloud provider, partner) | Rotate as usual and notify per their requirements; they may ask you to support their investigation |
+| Credential was issued by a third party (cloud provider, partner) | Rotate as usual and notify per their requirements; they may require support for their investigation |
 
-Three disciplines for external notices: do not promise "unaffected" before the logs support it; do not notify direct customers while missing downstream parties in the processing chain; do not substitute "fixed" for what happened, who was affected, and what you did.
+Three disciplines apply to external notices: no promise of "unaffected" before the logs support it; no notification of direct customers that omits downstream parties in the processing chain; no substitution of "fixed" for an account of what happened, who was affected, and what was done.
 
 ## Post-incident review template
 
-Completed within a week of closure, with fixed fields so it does not become a narrative. It must answer: how much sooner would we catch the next one?
+Completed within a week of closure, with fixed fields so that it does not become a narrative. It must answer a single question: by how much the detection of the next incident could be advanced.
 
 ```yaml
 incident_id: SEC-YYYY-NNN
@@ -137,7 +137,7 @@ notification: whether sent, to whom, when, on what basis
 evidence: where the scan reports, log exports, and revocation records live
 ```
 
-One thing beyond the fields: record the exposure window in minutes. It is the only metric comparable across incidents, and the only one that proves an improvement worked.
+One item lies beyond the fields: the exposure window should be recorded in minutes. It is the only metric comparable across incidents, and the only one that demonstrates that an improvement has taken effect.
 
 ## Checklist
 

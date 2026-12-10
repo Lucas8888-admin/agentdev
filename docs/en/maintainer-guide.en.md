@@ -6,12 +6,12 @@
 
 | Identity | Duty | Conflict |
 |---|---|---|
-| **Open source maintainer** | Accept contributions, stay open | Conflicts with commercial interests |
-| **Copyright holder** | Enforce rights, issue commercial licenses | Conflicts with community expectations |
-| **Brand owner** | Protect the name and marks | Conflicts with forking freedom |
+| **Open source maintainer** | Accepts contributions, stays open | Conflicts with commercial interests |
+| **Copyright holder** | Enforces rights, issues commercial licenses | Conflicts with community expectations |
+| **Brand owner** | Protects the name and marks | Conflicts with forking freedom |
 
-**These three necessarily conflict.** Decide the boundaries in advance — cheaper
-than handling disputes later.
+**These three roles necessarily conflict.** The boundaries are to be decided in advance,
+which is cheaper than handling disputes at a later stage.
 
 ## Contribution management
 
@@ -34,7 +34,8 @@ Thanks for the contribution. This PR cannot be merged because:
 Happy to review a revised submission.
 ```
 
-**Give a reason and a path forward.** Never just "doesn't fit our guidelines."
+**A reason and a path forward are to be given**, not merely the statement that the
+contribution does not fit the guidelines.
 
 ### Response targets
 
@@ -45,12 +46,13 @@ Happy to review a revised submission.
 | Feature request | Directional reply within 2 weeks |
 | Documentation | As soon as practical |
 
-If you can't meet these, say so. "Limited bandwidth right now" beats silence.
+Where these targets cannot be met, that fact is to be stated; an explicit statement of
+limited bandwidth is preferable to silence.
 
 ## CLA execution
 
-For small projects, a statement pasted in the PR description is sufficient. Keep a
-record:
+For small projects, a statement pasted in the PR description is sufficient. A record is
+to be kept:
 
 ```markdown
 # CLA Sign-off Log
@@ -60,13 +62,13 @@ record:
 | 2026-12-09 | @alice | Alice | a@example.com | individual | #12 |
 ```
 
-**This is your evidence of relicense rights later.**
+**This record is the evidence of relicense rights at a later date.**
 
 | Situation | Handling |
 |---|---|
-| Trivial change (typo, formatting) | Acceptable risk, record it |
+| Trivial change (typo, formatting) | Acceptable risk; to be recorded |
 | Substantive code | **Must sign** before merge |
-| Already merged without a CLA | Request a signature; if unreachable, consider rewriting |
+| Already merged without a CLA | A signature is requested; if unreachable, a rewrite is considered |
 
 ## Handling commercial licensing inquiries
 
@@ -96,90 +98,94 @@ See [COMMERCIAL.md](../../COMMERCIAL.md) for the full decision flow.
 Deployment scale; number of product lines; OEM redistribution; trademark use;
 support/SLA requirements; industry.
 
-**Do not publish prices.** Once public, everyone negotiates at the lowest tier.
+**Prices are not to be published.** Once public, every counterparty negotiates at the
+lowest tier.
 
-### Don't
+### Prohibitions
 
-- ❌ Promise "free forever for you" — conflicts with AGPL and you'll regret it
-- ❌ Discuss specific prices in a public issue
-- ❌ Give a large company a free license (small customers will notice)
+- ❌ A promise of "free forever" to a named customer: conflicts with AGPL, and the
+  commitment will be regretted
+- ❌ Discussion of specific prices in a public issue
+- ❌ Granting a large company a free license (small customers will notice)
 
 ## Handling compliance complaints
 
-1. **Verify the facts** — screenshots, binary strings, code comparison
-2. **Assess severity** — negligent or malicious? how wide?
-3. **Send a notice** — email or issue, citing the specific sections
-4. **Allow 30 days** (Section 8)
-5. **Escalate** — platform complaint / demand letter / litigation
+1. **Verification of the facts**: screenshots, binary strings, code comparison
+2. **Assessment of severity**: negligent or malicious; extent of the impact
+3. **Dispatch of a notice**: by email or issue, citing the specific sections
+4. **Allowance of 30 days** (Section 8)
+5. **Escalation**: platform complaint / demand letter / litigation
 
 Template: [templates/notice-letter.md](../templates/notice-letter.md).
 
-**Be professional, not threatening.** Most violations are ignorance, not malice.
+**The tone is to be professional, not threatening.** Most violations arise from
+ignorance rather than malice.
 
 ## Trademark violations
 
 | Situation | Handling |
 |---|---|
-| Fork keeps the original name | Ask them to rename |
-| Cloud service uses the project name | Rename request, or negotiate a trademark license |
-| Implied endorsement | Ask them to remove the claim |
-| Domain registered with the name | Escalate directly, no cure period |
+| Fork keeps the original name | Renaming is requested |
+| Cloud service uses the project name | Renaming request, or negotiation of a trademark license |
+| Implied endorsement | Removal of the claim is requested |
+| Domain registered with the name | Immediate escalation, no cure period |
 
-Order: notice → 30-day cure → escalation. Malicious cases (impersonation, malware
-under the original name) skip the cure period.
+Order: notice → 30-day cure → escalation. Malicious cases (impersonation, malware under
+the original name) skip the cure period.
 
 ## Versions and releases
 
 Semantic versioning: breaking changes bump major; backward-compatible features bump
 minor; bug fixes bump patch.
 
-**A license change is a breaking change** — it affects downstream compliance, so
-bump major.
+**A license change is a breaking change**: it affects downstream compliance, so the major
+version is to be bumped.
 
-Release checklist: CHANGELOG updated; LICENSE unchanged (or the change recorded);
-source package generated; SBOM generated; compliance record archived; release notes
-include compliance information.
+Release checklist: CHANGELOG updated; LICENSE unchanged (or the change recorded); source
+package generated; SBOM generated; compliance record archived; release notes include
+compliance information.
 
 ## Community
 
-Signals of openness: respond to issues even just to acknowledge; publish a roadmap;
-explain rejections; admit uncertainty.
+Signals of openness: a response to issues, if only an acknowledgement; a published
+roadmap; explanations of rejections; admission of uncertainty.
 
 ### The dual-licensing tension
 
-The community will ask: "You're selling our contributions?"
+The community will ask whether its contributions are being sold.
 
-**Answer honestly**:
+**The answer is affirmative, and is to be given honestly**:
 
-> Yes — that is exactly what the CLA is for. In exchange, the project stays AGPL
-> open source and anyone can use it for free. Commercial users who cannot accept
-> the open source obligations pay, and that revenue sustains maintenance.
-> If you don't accept this arrangement, you can fork — AGPL guarantees that freedom.
+> That is exactly what the CLA is for. In exchange, the project stays AGPL open source
+> and anyone can use it for free. Commercial users who cannot accept the open source
+> obligations pay, and that revenue sustains maintenance. Where this arrangement is not
+> accepted, forking remains available; AGPL guarantees that freedom.
 
-**Don't dodge the question.** Dodging damages trust more than admitting it.
+**The question is not to be evaded.** Evasion damages trust more than admission does.
 
 ## Six dilemmas
 
-**1. A large company free-rides without violating anything.**
-Internal use is legal under AGPL. To change it you'd need a non-open-source license
-— and then you're no longer open source.
+**1. A large company free-rides without violating any provision.**
+Internal use is lawful under AGPL. Any change would require a non-open-source license,
+and the project would then no longer be open source.
 
 **2. A contributor demands relicensing to MIT.**
-Explain why AGPL was chosen and what would be lost. If they insist, they can fork.
+The reasons for the choice of AGPL, and what would be lost, are to be explained. Where
+the contributor insists, forking remains available.
 
 **3. A fork surpasses the original.**
-That is the design intent. Your advantages are brand, community, and the commercial
-channel — not code exclusivity.
+That is the design intent. The advantages are brand, community and the commercial
+channel, not code exclusivity.
 
 **4. A customer demands a warranty.**
 Sections 15 and 16 disclaim all warranties. A commercial license can include limited
-indemnity — assess the risk.
+indemnity; the risk is to be assessed.
 
-**5. You run out of energy.**
-Mark the maintenance status in the README; look for co-maintainers; or announce
-you're looking for a successor. **The worst option is pretending you're still
-maintaining it.**
+**5. Maintainer capacity is exhausted.**
+The maintenance status is to be marked in the README; co-maintainers are to be sought;
+or a search for a successor is to be announced. **The worst option is to continue
+presenting the project as actively maintained.**
 
-**6. You receive a demand letter.**
-Don't argue publicly. Verify the facts, consult a lawyer, follow the legal process,
-and assess whether to take down the code temporarily.
+**6. A demand letter is received.**
+No public argument is to be entered into. The facts are verified, a lawyer is consulted,
+the legal process is followed, and whether to take the code down temporarily is assessed.

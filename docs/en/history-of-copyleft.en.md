@@ -2,18 +2,18 @@
 
 > Chinese original: [../history-of-copyleft.md](../history-of-copyleft.md).
 
-## 1980s — a printer
+## 1980s: the printer episode
 
 Richard Stallman, then at the MIT AI Lab, wanted to modify the driver of a Xerox
 printer that kept jamming. Xerox refused to provide the source.
 
-The grievance was not "it costs money" but **"you bought the device and still cannot
-change its behaviour."** The same grievance returns in 2007 as AGPL's Installation
-Information clause.
+The grievance was not that the software cost money but that **the purchaser of the
+device could still not change its behaviour.** The same grievance returns in 2007 as
+AGPL's Installation Information clause.
 
 1985: the Free Software Foundation is founded.
 
-## 1989 — GPLv1
+## 1989: GPLv1
 
 **The innovation: copyleft.** Not waiving rights, but using copyright law to protect
 freedom.
@@ -27,15 +27,15 @@ GPL:         keep copyright → grant broad rights, on condition that
 Context: Unix was fragmenting and vendors were enclosing public code. GPL was a direct
 response to that enclosure.
 
-## 1991 — GPLv2 and Linux
+## 1991: GPLv2 and Linux
 
 GPLv2 clarified that **mere aggregation** does not spread the license, and stated the
 distribution trigger more clearly.
 
-1992: Linus Torvalds relicensed Linux from a custom license to GPLv2 — a decision that
+1992: Linus Torvalds relicensed Linux from a custom license to GPLv2, a decision that
 shaped the entire ecosystem.
 
-### Why Linux stayed on GPLv2
+### Reasons for Linux remaining on GPLv2
 
 | Reason | Detail |
 |---|---|
@@ -47,12 +47,12 @@ shaped the entire ecosystem.
 it becomes practically unchangeable.
 
 2004: **Welte v. Sitecom** (Germany) — the first European ruling that GPL is
-enforceable and violation constitutes infringement.
+enforceable and that violation constitutes infringement.
 
-## 1999 — the LGPL fork
+## 1999: the LGPL fork
 
-If glibc were GPL, every program linking it would have to be open — making free
-software unusable in many contexts.
+If glibc were GPL, every program linking it would have to be open, which would render
+free software unusable in many contexts.
 
 **Solution**: the Library GPL (later Lesser GPL), permitting dynamic linking without
 imposing the license on the main program.
@@ -61,16 +61,16 @@ imposing the license on the main program.
 sometimes has to compromise**. That concession is the reference point for the AGPL
 debate: AGPL chose not to compromise.
 
-## 2002 — Affero's first attempt
+## 2002: Affero's first attempt
 
-By 2000 the GPLv2 hole was obvious:
+By 2000 the gap in GPLv2 was obvious:
 
 ```
 Company takes GPL code → modifies it → runs it as a web service
 → never ships a binary → fully compliant with GPL
 ```
 
-Legally fine, spiritually against copyleft's intent.
+Lawful, but contrary to the intent of copyleft.
 
 Affero Inc., a developer-community company whose own product was built on GPL code,
 published **AGPLv1**: GPLv2 plus a network clause.
@@ -78,7 +78,7 @@ published **AGPLv1**: GPLv2 plus a network clause.
 Limitations: based on GPLv2, imprecise wording, single-vendor push, GPLv2
 compatibility problems.
 
-## 2007 — GPLv3 and AGPLv3
+## 2007: GPLv3 and AGPLv3
 
 ### Three new themes in GPLv3
 
@@ -90,16 +90,18 @@ compatibility problems.
 
 ### The TiVo problem
 
-TiVo used Linux but locked the bootloader. That was legal under GPLv2 — source was
-provided, you just couldn't install it. Stallman considered this a betrayal of GPL's
-spirit: **providing source you cannot technically use is the same as not providing it.**
+TiVo used Linux but locked the bootloader. That was lawful under GPLv2: source was
+provided, but installation was not possible. Stallman considered this a betrayal of
+GPL's spirit: **source that cannot be technically used is equivalent to source not
+provided.**
 
 GPLv3 Section 6 therefore requires Installation Information.
 
-### Linux didn't follow
+### The Linux non-adoption
 
-Linus objected that anti-Tivoization limits hardware vendors' freedom. Linux stayed on
-GPLv2 — which materially reduced GPLv3's adoption, and by extension AGPLv3's.
+Linus objected that anti-Tivoization limits the freedom of hardware vendors. Linux
+remained on GPLv2, which materially reduced GPLv3's adoption, and by extension that of
+AGPLv3.
 
 ### AGPLv3
 
@@ -107,7 +109,7 @@ FSF published AGPLv3 the same day: identical structure to GPLv3, with Section 13
 replaced by the remote network interaction clause. GPLv3 Section 13 explicitly permits
 combining GPLv3 and AGPLv3 code.
 
-### How Section 13 improved over AGPLv1
+### Refinements of Section 13 relative to AGPLv1
 
 | Aspect | AGPLv1 | AGPLv3 |
 |---|---|---|
@@ -116,9 +118,9 @@ combining GPLv3 and AGPLv3 code.
 | Content | source code | Corresponding Source (precisely defined) |
 | Manner | unspecified | prominently, free of charge, standard means |
 
-**AGPLv3's precision is a large part of why it got adopted at all.**
+**The precision of AGPLv3 is a substantial reason for its adoption.**
 
-## 2010s — the cloud conflict
+## 2010s: the cloud conflict
 
 ```
 Traditional software: sell licenses → users install it → distribution is visible
@@ -135,13 +137,13 @@ Copyleft's triggers all depend on distribution. The cloud made distribution disa
 | HashiCorp | 2023 | MPL → BUSL |
 | Terraform community | 2023 | forked OpenTofu |
 
-**Pattern**: permissive/weak copyleft → cloud vendors free-ride → move to a
+**Pattern**: permissive or weak copyleft → cloud vendors free-ride → move to a
 non-open-source license → community backlash → fork.
 
 Consequences: the "open source" label lost value; foundation ownership rose as a
 defence; forking became a routine response (OpenTofu, Valkey, OpenSearch).
 
-## 2018–2024 — the great relicensing
+## 2018–2024: the great relicensing
 
 ```
 Permissive (MIT/Apache/BSD)
@@ -160,10 +162,10 @@ Valkey the same year; Sentry moved from BSL to FSL.
 2. Community forks are cheaper than expected.
 3. Dual licensing plus a CLA is the most durable commercialization path (MySQL, Qt —
    twenty years and counting).
-4. The "not open source" label loses you distributions, enterprise procurement, and
-   ecosystem tooling.
+4. The "not open source" label entails the loss of distributions, enterprise
+   procurement, and ecosystem tooling.
 
-## 2024 onwards — AI and open-weight
+## 2024 onwards: AI and open-weight
 
 | Dimension | Software | Models |
 |---|---|---|
@@ -172,16 +174,16 @@ Valkey the same year; Sentry moved from BSL to FSL.
 | Licensing tradition | Mature OSI system | Custom per vendor |
 
 OSI published the **Open Source AI Definition (OSAID)** in 2024, requiring sufficient
-**data information**. Most self-described "open" models fail it — they provide weights
-and partial code but not data information.
+**data information**. Most self-described "open" models fail it, providing weights and
+partial code but not data information.
 
 Vendors therefore switched wording from "open source model" to **"open-weight model"**.
 The wording is accurate.
 
 **Badgeware** rose: Kimi K2's Modified MIT, the Kimi K3 License, the Llama Community
-License all follow one pattern — small scale fully free, large scale triggers
-attribution or negotiation. The OSI license-discuss list called it "a new kind of
-badgeware license".
+License all follow one pattern, under which small-scale use is fully free and large
+scale triggers attribution or negotiation. The OSI license-discuss list called it "a
+new kind of badgeware license".
 
 ## Five patterns
 
@@ -191,7 +193,7 @@ cloud → SSPL/BSL; 2020s models → OSAID/badgeware. **Licenses always lag tech
 
 **2. Tightening is easy; reversing is hard.**
 Loosen → tighten: possible (handle contributors). Tighten → loosen: possible, but lost
-trust doesn't come back. Released versions stay open forever.
+trust is not recovered. Released versions remain open permanently.
 
 **3. Adoption is inversely proportional to constraint.**
 
@@ -203,15 +205,15 @@ AGPL        ████                  lowest in enterprise settings
 Non-open     ██
 ```
 
-**This is the only curve that really matters when choosing a license.**
+**This curve is the decisive consideration in license selection.**
 
 **4. The business model determines the license.**
 Support/hosting → permissive. Enterprise edition → open core. Commercial licensing →
-strong copyleft + CLA + dual licensing. Hardware → GPL (mind Installation Information).
-Cloud service → AGPL or BSL.
+strong copyleft + CLA + dual licensing. Hardware → GPL (Installation Information
+should be noted). Cloud service → AGPL or BSL.
 
-**5. Individuals can't change a license; foundations can.**
-Linux is stuck on GPLv2 because of contributor count. A single company relicensing
+**5. Individuals cannot change a license; foundations can.**
+Linux is fixed on GPLv2 because of contributor count. Relicensing by a single company
 invites a fork. Donating to a foundation stabilizes the license.
 
 ## Timeline

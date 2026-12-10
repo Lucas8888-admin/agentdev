@@ -1,16 +1,16 @@
 # Template: Compliance Notice Letter
 
-> Send when someone violates AGPL-3.0. **Be professional, not threatening** — most
-> violations are ignorance, not malice.
+> Send where AGPL-3.0 is violated. **The tone should be professional, not threatening**;
+> most violations arise from ignorance rather than malice.
 
 ```
 Subject: [Compliance Notice] AGPL-3.0 compliance of <product> regarding <project>
 
-Hello,
+Dear Sir or Madam,
 
-We are the maintainers of <project> (<repo URL>). We have noticed that <product>
-(<URL>) uses code from our project without fulfilling the obligations of the GNU
-Affero General Public License v3.0.
+We are the maintainers of <project> (<repo URL>). It has come to our attention that
+<product> (<URL>) uses code from our project without fulfilling the obligations of the
+GNU Affero General Public License v3.0.
 
 ## Observations
 
@@ -23,34 +23,35 @@ Affero General Public License v3.0.
 
 ## Relevant provisions
 
-- AGPL-3.0 Section 13: if a modified version supports remote interaction over a
-  network, you must offer users the opportunity to receive the Corresponding Source
+- AGPL-3.0 Section 13: where a modified version supports remote interaction over a
+  network, users must be offered the opportunity to receive the Corresponding Source
   prominently.
-- AGPL-3.0 Section 6: when conveying object code, you must convey the machine-readable
-  Corresponding Source.
+- AGPL-3.0 Section 6: where object code is conveyed, the machine-readable
+  Corresponding Source must be conveyed.
 
 ## Requested action
 
-We would prefer to resolve this cooperatively. Please take one of the following
-actions within 30 days:
+We would prefer to resolve this matter cooperatively. One of the following actions
+should be taken within 30 days:
 
-1. Provide the complete Corresponding Source as required by AGPL-3.0 (preferred);
-2. Contact us to purchase a commercial license (if open-sourcing is not feasible);
-3. Cease use of our project.
+1. The complete Corresponding Source should be provided as required by AGPL-3.0
+   (preferred);
+2. A commercial license should be acquired (where open-sourcing is not feasible);
+3. Use of our project should cease.
 
-Please reply to confirm once you have taken action. We will verify promptly.
+A reply confirming the action taken is requested. Verification will follow promptly.
 
-If you believe our observations are incorrect, please let us know the details — we
-are happy to review.
+Should the observations above be considered incorrect, the details should be provided;
+we will review them.
 
 ## Note
 
-Under AGPL-3.0 Section 8, if this is your first notice of violation from us and you
-cure the violation within 30 days, your license is permanently reinstated.
+Under AGPL-3.0 Section 8, where this constitutes the first notice of violation served
+by us and the violation is cured within 30 days, the license is permanently reinstated.
 
-We would much rather see compliant use than termination.
+Compliant use is greatly preferred to termination.
 
-Regards,
+Yours faithfully,
 
 <name>
 Maintainer of <project>
@@ -64,15 +65,15 @@ Maintainer of <project>
 - [ ] The correct sections are cited
 - [ ] A clear remediation deadline is given
 - [ ] A record of the send time is kept
-- [ ] No threatening language
+- [ ] No threatening language is used
 - [ ] A communication channel is offered
 
 ## After sending
 
 | Time | Action |
 |---|---|
-| 7 days | If no reply, send one reminder |
-| 30 days | If not remediated, escalate (platform complaint / demand letter) |
-| Any time | If they reply, move to negotiation |
+| 7 days | If no reply, one reminder is sent |
+| 30 days | Where the matter is not remediated, escalate (platform complaint / demand letter) |
+| Any time | If a reply arrives, move to negotiation |
 
-**Keep all correspondence** — it is important evidence in later litigation.
+**All correspondence should be retained**; it is important evidence in later litigation.

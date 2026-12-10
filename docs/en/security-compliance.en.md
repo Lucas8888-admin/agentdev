@@ -2,21 +2,21 @@
 
 > Chinese original: [../security-compliance.md](../security-compliance.md).
 
-## Two different tracks
+## Two distinct tracks
 
 | Dimension | Open source compliance | Supply chain security |
 |---|---|---|
 | Focus | Legal obligations | Code defects |
-| Question | "Are we violating a license?" | "Do we have known vulnerabilities?" |
+| Question | Whether a license is being violated | Whether known vulnerabilities exist |
 | Evidence | SBOM + assessment records | SBOM + vulnerability reports |
 | Failure | Shutdown, damages, forced open-sourcing | Data breach, outage |
 | Owner | Legal + architecture | Security + operations |
 
-**They share the same SBOM.** That is the highest-leverage integration point.
+**Both tracks draw on the same SBOM**, which constitutes the highest-leverage integration point.
 
 ## Intersection 1: SBOM
 
-One artifact, two uses: `licenses` for compliance; `purl` + `version` for
+A single artifact serves two purposes: `licenses` for compliance; `purl` + `version` for
 vulnerability correlation.
 
 | Practice | Benefit |
@@ -28,20 +28,20 @@ vulnerability correlation.
 
 ## Intersection 2: vulnerability disclosure
 
-**Conflict**: security wants to publish quickly; legal worries that disclosure
+**Conflict**: security favours prompt publication; legal is concerned that disclosure
 increases liability.
 
-**Balance**: fix first, then disclose; give downstream 30–90 days; state the fixed
+**Balance**: fix first, then disclose; allow downstream 30–90 days; state the fixed
 version; disclaim honestly (Sections 15–16 already disclaim warranty).
 
-AGPL does not require you to disclose vulnerabilities. But if you **distributed** an
-affected version, notify recipients and ship a fix (as a new distribution, fulfilling
-source obligations).
+AGPL does not require disclosure of vulnerabilities. Where an affected version has been
+**distributed**, however, recipients are to be notified and a fix released, as a new
+distribution that fulfils source obligations.
 
 ## Intersection 3: dependency upgrades
 
-**Conflict**: security demands a 24-hour upgrade; legal discovers the new version
-changed license (MIT → SSPL).
+**Conflict**: security demands a 24-hour upgrade; legal discovers that the new version
+has changed license (MIT → SSPL).
 
 ```
 1. Scanner finds a vulnerability
@@ -55,7 +55,7 @@ changed license (MIT → SSPL).
 Real-world examples: MongoDB (AGPL → SSPL), Elasticsearch (Apache → Elastic →
 AGPL), Redis (BSD → RSAL/SSPL → AGPL), HashiCorp (MPL → BUSL).
 
-**Conclusion**: check licenses before upgrading. Tooling should report both
+**Conclusion**: licenses are to be verified before upgrading. Tooling should report both
 vulnerabilities and license changes.
 
 | Strategy | Pro | Con |
@@ -68,15 +68,16 @@ vulnerabilities and license changes.
 
 | Change | Handling |
 |---|---|
-| Loosened (GPL → MIT) | Continue, or stay on the old version |
-| Tightened (MIT → SSPL) | **Stay on the last permissive version**, self-maintain |
+| Loosened (GPL → MIT) | Continue, or remain on the earlier version |
+| Tightened (MIT → SSPL) | **Remain on the last permissive version**, self-maintained |
 | Becomes non-open-source | Evaluate whether to fork |
 | Added terms | Check whether they constitute "further restrictions" |
 
-Forking an abandoned version means you own security maintenance and must still comply
-with the license in force at that time. **Not free** — include long-term cost.
+Forking an abandoned version transfers security maintenance to the forking party, which
+must still comply with the license in force at that time. The arrangement is **not free
+of charge**: long-term cost is to be included.
 
-Record each dependency's license history:
+The license history of each dependency is to be recorded:
 
 ```yaml
 some-lib:
@@ -105,8 +106,8 @@ Upstream archived
     └─ No → continue, review periodically
 ```
 
-**Self-maintained forks still carry obligations**: preserve the original license and
-fulfil AGPL duties if the original is AGPL.
+**Self-maintained forks still carry obligations**: the original license is to be
+preserved, and AGPL duties are to be fulfilled where the original is AGPL.
 
 ## Unified pipeline
 
@@ -133,7 +134,7 @@ Runtime
 
 | Question | Material | Owner |
 |---|---|---|
-| What components do we use? | SBOM | Security |
+| Which components are in use? | SBOM | Security |
 | What licenses? | SBOM | Legal |
 | Any denied licenses? | SBOM + policy | Legal |
 | Any known vulnerabilities? | SBOM + vuln DB | Security |
@@ -142,25 +143,25 @@ Runtime
 
 ## Four common conflicts
 
-### 1. Security wants to upgrade, legal says no
-Cause: the new version changed license. Resolve by backporting the patch, finding a
-license-compatible alternative, or buying a license — in that order.
+### 1. Security upgrade requirement and legal objection
+Cause: the new version changed license. Resolution, in that order: backport the patch,
+identify a license-compatible alternative, or acquire a license.
 
-### 2. Legal wants to open-source, security worries about exposure
-Security does not depend on source secrecy (Kerckhoffs's principle). But: scan for
-hardcoded secrets first; remove internal addresses and accounts; don't publish
-unfixed vulnerability details.
+### 2. Open-sourcing proposal and security concern about exposure
+Security does not depend on source secrecy (Kerckhoffs's principle). Nevertheless:
+hardcoded secrets are to be scanned for first; internal addresses and accounts are to be
+removed; unfixed vulnerability details are not to be published.
 
-### 3. The SBOM exposes your stack
-Provide a trimmed version externally (only components with disclosure obligations);
-the full version to auditors and customers. AGPL requires the **Corresponding
-Source**, not a full SBOM.
+### 3. Exposure of the technology stack through the SBOM
+A trimmed version is to be provided externally (only components with disclosure
+obligations); the full version to auditors and customers. AGPL requires the
+**Corresponding Source**, not a full SBOM.
 
-### 4. The source package contains secrets
-**The most common disaster**: open-sourcing for compliance leaks credentials.
+### 4. Secrets contained in the source package
+**The most common failure**: open-sourcing for compliance purposes discloses credentials.
 
-Mitigate: scan before packaging; exclude via `.gitignore` and explicit packaging
-rules; manually inspect the package once.
+Mitigation: scan before packaging; exclude through `.gitignore` and explicit packaging
+rules; inspect the package manually once.
 
 ## Checklist
 

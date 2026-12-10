@@ -6,23 +6,23 @@
 
 | Type | Risk | Example |
 |---|---|---|
-| **Purchased software** | Contains a denied license, making your product undistributable | A purchased SDK embeds GPL-2.0-only code |
-| **SaaS** | Your data flows into an AGPL component, or the vendor's breach touches you | Vendor's reporting service runs unmodified AGPL without disclosure |
+| **Purchased software** | Contains a denied license, rendering the product undistributable | A purchased SDK embeds GPL-2.0-only code |
+| **SaaS** | Customer data flows into an AGPL component, or the vendor's breach affects the customer | Vendor's reporting service runs unmodified AGPL without disclosure |
 | **Outsourced code** | The vendor copied open source code without declaring it | Delivered module contains AGPL code |
 
-**Common factor**: when something goes wrong, the liability lands on you, because you
-are the one distributing the final product.
+**Common factor**: when a failure occurs, liability attaches to the party that
+distributes the final product.
 
 ## Pre-purchase review
 
-### Six questions
+### Six review questions
 
-1. Does the deliverable contain open source components? Provide an SBOM.
-2. What license is each component under?
-3. Are there AGPL/GPL or denied-license components? How are they handled?
-4. If AGPL is present, have you fulfilled the obligations (provided source)?
-5. Does the deliverable contain third-party code you cannot license to us?
-6. Will you commit to open source compliance in the contract?
+1. Whether the deliverable contains open source components, evidenced by an SBOM.
+2. The license applicable to each component.
+3. Whether AGPL/GPL or denied-license components are present, and how each is handled.
+4. Where AGPL is present, whether the obligations have been fulfilled (source provision).
+5. Whether the deliverable contains third-party code that the vendor cannot license to the Customer.
+6. Whether the vendor will commit to open source compliance in the contract.
 
 ### Flow
 
@@ -42,10 +42,10 @@ Write into the contract (SBOM attached)
 
 | Signal | Meaning |
 |---|---|
-| Cannot provide an SBOM | They don't know what they're using |
-| "We don't use open source" | Nearly impossible, and shows ignorance |
+| Cannot provide an SBOM | The vendor does not know what it uses |
+| "We do not use open source" | Nearly impossible, and indicative of ignorance |
 | Many `NOASSERTION` entries | Unknown provenance |
-| Refuses compliance commitments | Something to hide |
+| Refuses compliance commitments | Indicative of concealment |
 | Obfuscated code | Cannot be audited |
 
 ## Contract clauses
@@ -108,7 +108,7 @@ Write into the contract (SBOM attached)
 - [ ] Source package builds (where applicable)
 - [ ] Contract contains the open source clauses
 
-### If acceptance fails
+### Failure of acceptance
 
 | Situation | Handling |
 |---|---|
@@ -119,14 +119,14 @@ Write into the contract (SBOM attached)
 
 ## SaaS vendors
 
-### Risk 1: your data enters their AGPL system
-Require a written statement of their open source compliance status.
+### Risk 1: customer data entering the vendor's AGPL system
+A written statement of the vendor's open source compliance status should be required.
 
 ### Risk 2: service interruption
-Unrelated to open source, but equally important: SLA, data export, exit terms.
+Unrelated to open source, but of equal importance: SLA, data export, and exit terms.
 
-### Risk 3: your data used for model training
-Prohibit explicitly unless agreed.
+### Risk 3: customer data used for model training
+Explicit prohibition is required unless otherwise agreed.
 
 ```
 The Supplier warrants that the software used to provide the service complies with
@@ -141,10 +141,10 @@ prior written consent.
 
 | Risk | Note |
 |---|---|
-| **Copied open source without declaring it** | Most common — vendors copy from GitHub to meet deadlines |
-| **The vendor becomes a "third party"** | Giving them system accounts may trigger Section 13 |
-| **Unclear copyright ownership** | The vendor may own the code they wrote |
-| **Staff turnover takes code away** | Hard to pursue without an NDA |
+| **Copied open source without declaring it** | Most common: vendors copy from GitHub to meet deadlines |
+| **The vendor becomes a "third party"** | Granting system accounts may trigger Section 13 |
+| **Unclear copyright ownership** | The vendor may own the code it wrote |
+| **Staff turnover takes code away** | Difficult to pursue without an NDA |
 
 ### Contract clauses
 

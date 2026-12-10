@@ -10,17 +10,17 @@ This project is licensed under the **GNU Affero General Public License v3.0 (AGP
 The full text is in [LICENSE](../agpl-text.md).
 
 AGPL-3.0 is GPL-3.0 plus one addition: **Section 13 (Remote Network Interaction)**.
-It exists to prevent someone from taking this project, modifying it, and running it
+It exists to prevent the taking of this project, its modification, and its operation
 as a closed-source network service.
 
 Copyright is held solely by Lucas8888-admin. The project uses a **dual-licensing**
 model: AGPL-3.0 for open source use, commercial license for closed-source use.
 See [COMMERCIAL.md](../../COMMERCIAL.md).
 
-## 30-second decision
+## The 30-second decision
 
 ```
-How will you use it?
+How will the software be used?
 │
 ├─ Read the code, run it locally
 │     → No obligations
@@ -35,39 +35,40 @@ How will you use it?
 │     → Must provide the complete Corresponding Source (Section 6)
 │
 ├─ Modify it and offer it as a network service
-│     → Must provide the Corresponding Source to your users (Section 13)
+│     → Must provide the Corresponding Source to its users (Section 13)
 │
-├─ Embed it in a closed-source product you sell
+├─ Embed it in a closed-source product for sale
 │     → Open-source that product under AGPL-3.0
-│       or → buy a commercial license
+│       or → obtain a commercial license
 │
 └─ Any of the above is impossible
-      → Buy a commercial license
+      → Obtain a commercial license
 ```
 
-**In one sentence: internal use is unrestricted; anything external requires
-open-sourcing; if you can't open-source, buy a license.**
+**In one sentence: internal use is unrestricted; any external provision requires
+open-sourcing; where open-sourcing is not acceptable, a commercial license must be
+obtained.**
 
-## What you may do
+## Permitted acts
 
 All of the following require **no permission, no notice, no payment**:
 
 - Download, read, compile, run the project
-- Deploy on your own machines, corporate intranet, private cloud
-- Modify the source, as much as you like
+- Deploy on own machines, corporate intranet, private cloud
+- Modify the source without limit
 - Build internal tooling on top of it
 - Use it for teaching, research, security auditing
 - Distribute source or binaries (while fulfilling the obligations below)
-- **Use it commercially** — AGPL-3.0 lets you make money with it
+- **Use it commercially** — AGPL-3.0 permits commercial exploitation
 - Use the **output** of the program for anything — output is not covered
 - Charge for consulting, support, training, or custom development
 
-## What you must do
+## Required obligations
 
-| Your action | Obligation |
+| Action | Obligation |
 |---|---|
 | Distribute unmodified source | Keep `LICENSE`, copyright notices, and change notices |
-| Distribute modified source | All of the above + license your modifications under AGPL-3.0 |
+| Distribute modified source | All of the above + modifications licensed under AGPL-3.0 |
 | Distribute binaries | Provide the complete **Corresponding Source** (Section 6) |
 | Offer a modified version over a network | Provide the complete Corresponding Source to each user (Section 13) |
 | Any distribution or service | Keep the "no warranty" notice; do not imply endorsement |
@@ -77,18 +78,18 @@ binary: all source code, build scripts, installation information, and the interf
 definition files. Handing over a `src/` directory, or a link to the upstream original,
 **does not satisfy** the requirement.
 
-## Where the free boundary is
+## The boundary of unencumbered use
 
 **Purely internal use, with no access provided to any third party (neither by
 distribution nor over a network) — no obligations at all.**
 
-This is exactly the difference between GPL and AGPL:
+This is precisely the difference between GPL and AGPL:
 
 - **GPL-3.0** treats "providing a service over a network" as **not** distribution.
   A company could take GPL code, close it, and sell it as SaaS without ever
   publishing anything.
-- **AGPL-3.0** Section 13 closes that hole: if users interact with your modified
-  version over a network, you must offer them the source.
+- **AGPL-3.0** Section 13 closes that loophole: where users interact with a modified
+  version over a network, the source must be offered to them.
 
 ## Comparison
 
@@ -109,40 +110,42 @@ This is exactly the difference between GPL and AGPL:
 No. Internal use is neither distribution nor a network service.
 
 **"We run a SaaS, but only for our own employees."**
-A purely internal system with no third-party access is generally fine. But
-contractors, partners, and customers are third parties — that counts as external.
+A purely internal system with no third-party access is generally acceptable.
+Contractors, partners, and customers, however, are third parties, and their access
+counts as external.
 
 **"We push a Docker image to a public registry — is that distribution?"**
-Yes. The image contains the compiled program. You must provide the source.
+Yes. The image contains the compiled program, so the source must be provided.
 
-**"We renamed it and changed the UI, so we're fine."**
+**"We renamed it and changed the UI, so we are compliant."**
 No. AGPL constrains the code, not the name. Renaming only affects trademark.
 
 **"Our frontend calls an AGPL backend — must the frontend be open-sourced?"**
 **This is the most contested area in AGPL and there is no settled answer.**
-The conservative reading: if the frontend and backend share code, are built
-together, or are tightly coupled, treat them as one work. If you're unsure,
-assume yes — or buy a commercial license.
+The conservative reading: where the frontend and backend share code, are built
+together, or are tightly coupled, they are treated as one work. Where the position is
+uncertain, the conservative assumption applies, or a commercial license should be
+obtained.
 
-**"The original author violated AGPL too, so they can't sue us."**
+**"The original author violated AGPL too, so they cannot sue us."**
 Wrong. Chinese courts have held that a developer's own breach is a contractual
 matter and does not invalidate their copyright. See `(2021)最高法知民终51号`.
 
 ## Compliance checklist
 
-Before using this project commercially:
+Before commercial use of this project:
 
-- [ ] Do we **distribute** it (binaries, images, installers, source)?
-- [ ] Do we **modify** it?
-- [ ] Do we **provide a network service** based on it to third parties?
-- [ ] If any answer is yes: can we provide the **complete Corresponding Source**?
-- [ ] Is our build **reproducible** enough to prove source ↔ binary correspondence?
-- [ ] Have we kept the original copyright notices and `LICENSE`?
-- [ ] Have we documented what we changed and when?
-- [ ] Is our product name free of conflict with this project's name?
-- [ ] Are all third-party dependencies AGPL-3.0 compatible?
-- [ ] Is our "internal use" really internal (no contractors, customers, partners)?
-- [ ] If any of the above is impossible, have we considered a commercial license?
+- [ ] Whether the project is **distributed** (binaries, images, installers, source)
+- [ ] Whether the project is **modified**
+- [ ] Whether a **network service** based on it is provided to third parties
+- [ ] If any answer is affirmative: whether the **complete Corresponding Source** can be provided
+- [ ] Whether the build is **reproducible** enough to prove source ↔ binary correspondence
+- [ ] Whether the original copyright notices and `LICENSE` have been retained
+- [ ] Whether the changes and their dates have been documented
+- [ ] Whether the product name is free of conflict with this project's name
+- [ ] Whether all third-party dependencies are AGPL-3.0 compatible
+- [ ] Whether the "internal use" is genuinely internal (no contractors, customers, partners)
+- [ ] If any of the above is impossible, whether a commercial license has been considered
 
 ## Documentation index
 
@@ -172,23 +175,25 @@ Before using this project commercially:
 
 ## Commercial licensing
 
-AGPL-3.0's obligations don't fit every scenario — closed-source delivery,
-contractual bans on disclosing source, corporate policies that exclude AGPL.
+AGPL-3.0's obligations do not suit every scenario: closed-source delivery,
+contractual prohibitions on disclosing source, corporate policies that exclude AGPL.
 In those cases a **commercial license** is available.
 
-Open an [issue](https://github.com/Lucas8888-admin/agentdev/issues) with a
-`[commercial]` prefix, or contact [@Lucas8888-admin](https://github.com/Lucas8888-admin).
+An [issue](https://github.com/Lucas8888-admin/agentdev/issues) with a `[commercial]`
+prefix may be opened, or [@Lucas8888-admin](https://github.com/Lucas8888-admin)
+contacted.
 
 ## Trademark
 
-**The code license does not cover the name or logo.** You may fork and modify
-the code, but you may not keep using `agentdev` as the name of your distribution
+**The code license does not cover the name or logo.** The code may be forked and
+modified, but `agentdev` must not continue to be used as the name of a distribution
 or service. See [TRADEMARK.md](../../TRADEMARK.md).
 
 ## Contributing
 
-Read [CONTRIBUTING.md](../../CONTRIBUTING.md) and sign [CLA.md](../../CLA.md)
-before submitting a pull request. **PRs without a signed CLA will not be merged.**
+[CONTRIBUTING.md](../../CONTRIBUTING.md) should be read and [CLA.md](../../CLA.md)
+signed before a pull request is submitted. **PRs without a signed CLA will not be
+merged.**
 
 ## Versioning
 

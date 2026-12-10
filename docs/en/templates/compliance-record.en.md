@@ -1,6 +1,6 @@
 # Template: Compliance Assessment Record
 
-> Purpose: an audit trail proving you made a reasonable judgment at the time.
+> Purpose: an audit trail evidencing that a reasonable judgment was made at the time.
 > Retention: product lifetime + 3 years.
 
 ```markdown
@@ -26,7 +26,7 @@
 - [ ] Embedded in a closed-source product
 - [ ] Shipped in hardware
 
-## Modified?
+## Modification
 - [ ] No
 - [ ] Yes (see CHANGES.md)
 
@@ -44,7 +44,7 @@
 - [ ] Provide Corresponding Source (Section 6)
 - [ ] Provide source to network users (Section 13)
 - [ ] Open-source the whole work (derivative work)
-- [ ] Purchase a commercial license
+- [ ] Acquire a commercial license
 
 ## Fulfilment
 | Obligation | How fulfilled | Location | Verified on |
@@ -83,10 +83,10 @@
 
 | Field | Requirement |
 |---|---|
-| Basis | Must cite a specific section or document chapter — not "assessed as OK" |
-| Architecture | Must select one; cannot be blank |
-| Fulfilment | Must state a location someone can actually find |
-| Next review | Must have a date, or the record goes stale |
-| Sign-off | At least engineering lead + legal |
+| Basis | Must cite a specific section or document chapter, not "assessed as OK" |
+| Architecture | Must select one; cannot be left blank |
+| Fulfilment | Must state a location that can be found in practice |
+| Next review | Must have a date; otherwise the record becomes stale |
+| Sign-off | At least the engineering lead and legal |
 
 **A record without signatures and dates has no value in an audit.**

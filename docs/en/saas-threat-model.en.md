@@ -2,23 +2,23 @@
 
 > Chinese original: [../saas-threat-model.md](../saas-threat-model.md).
 
-Turning an AGPL project into a SaaS exposes three faces: **the license face** (the source-offer duty), **the technical face** (multi-tenant isolation) and **the data face** (personal data processing). They fail differently and are controlled differently; one risk register will miss items.
+Turning an AGPL project into a SaaS exposes three faces: **the license face** (the source-offer duty), **the technical face** (multi-tenant isolation) and **the data face** (personal data processing). They fail differently and are controlled differently; a single risk register will omit items.
 
-What follows drops into an architecture review: draw the trust boundaries, map STRIDE onto this scenario, list threats and controls per face, and finish with one executable monitoring idea. Readers: architects, SREs and security leads owning the hosted offering.
+The material below is intended for insertion into an architecture review: trust boundaries are drawn, STRIDE is mapped onto this scenario, threats and controls are listed per face, and one executable monitoring measure is given at the end. The intended readers are architects, SREs and security leads responsible for the hosted offering.
 
-A threat model is not a one-off: every new subprocessor, log pipeline or object store means revisiting this table.
+A threat model is not a one-off exercise: every new subprocessor, log pipeline or object store requires this table to be revisited.
 
-## Why model this separately
+## Rationale for Separate Modelling
 
 A generic web application threat model misses three AGPL-specific risks.
 
-First, **a license obligation is an availability goal.** Most compliance items are done once; the source offer is continuous: while the service runs, the offer channel must be reachable and versions must match. Traditional models have no slot for a standing obligation, yet that is what an incident magnifies.
+First, **a license obligation is an availability goal.** Most compliance items are performed once; the source offer is continuous: while the service runs, the offer channel must remain reachable and the versions must match. Traditional models provide no slot for a standing obligation, yet a standing obligation is what an incident magnifies.
 
-Second, **multi-tenancy multiplies the blast radius.** In a single-tenant deployment an authorization bug affects one customer; one missing `WHERE tenant_id` in a shared schema affects all of them, and is usually discovered when a customer complains.
+Second, **multi-tenancy multiplies the blast radius.** In a single-tenant deployment an authorization defect affects one customer; a single missing `WHERE tenant_id` in a shared schema affects all of them, and is usually discovered when a customer complains.
 
-Third, **maintainers and operators are usually different people.** Whether your instance is patched and whether you published matching source are two timelines, and one often finishes while the other stalls.
+Third, **maintainers and operators are usually different parties.** Whether a given instance is patched and whether matching source has been published are two separate timelines, and one often completes while the other stalls.
 
-## Trust boundaries and data flow
+## Trust Boundaries and Data Flow
 
 Every arrow is a trust boundary; each is annotated with what crosses it and who can see it.
 
@@ -38,72 +38,72 @@ Every arrow is a trust boundary; each is annotated with what crosses it and who 
 [backup store]        sees: historical full data; rarely accessed, weakest monitoring
 ```
 
-Three bypasses get overlooked:
+Three bypasses are commonly overlooked:
 
-- **Log pipeline**: app → aggregator → support search UI. The data face breaks here most often: "to debug" needs no ticket.
+- **Log pipeline**: app → aggregator → support search UI. The data face fails here most often: "to debug" requires no ticket.
 - **Analytics copy**: database → warehouse or BI. No retention period, not in the deletion path.
 - **Source publishing channel**: CI → tarball → public page. No customer data, but the license obligation, and the only delivery point for the license face.
 
-A boundary is real if data changes shape crossing it (redaction, aggregation, dropped fields) and if you can say who sees it afterwards. Doing only the first moves data elsewhere unclothed.
+A boundary is genuine if data changes shape in crossing it (redaction, aggregation, dropped fields) and if it can be stated who sees the data afterwards. Meeting only the first condition relocates data without protection.
 
-## STRIDE mapping
+## STRIDE Mapping
 
-| Category | Threat here | How you would find it |
+| Category | Threat here | Detection method |
 |---|---|---|
 | Spoofing | Tenant A impersonates B with a guessed object key or a shared cookie domain | Authorization tests, session-to-tenant binding checks |
 | Tampering | Image tag overwritten, artifact replaced; production runs an unaudited build | Digest pinning plus verification at deploy |
-| Repudiation | Ops export data with no audit trail; nobody can prove who did what | Audit-log coverage review |
+| Repudiation | Operations export data with no audit trail; no proof of who did what | Audit-log coverage review |
 | Information disclosure | Cache key without tenant, enumerable object paths, unencrypted backups | Cache-key review, storage listing tests |
-| Denial of service | Source page knocked out, so §13 cannot be met during an incident | External synthetic monitoring |
+| Denial of service | Source page made unavailable, so §13 cannot be met during an incident | External synthetic monitoring |
 | Elevation of privilege | Support staff keep production read access after a temporary escalation | Periodic access review, expiring credentials |
 
-STRIDE supplies categories only. The value is that every row names a detection method; a threat without one was never modelled.
+STRIDE supplies categories only. Its value lies in the fact that every row names a detection method; a threat without one has not been modelled.
 
-## License-face threats
+## License-Face Threats
 
-This is what separates a hosted AGPL service from ordinary SaaS: the source offer is not a one-time delivery but a standing commitment.
+This is what distinguishes a hosted AGPL service from ordinary SaaS: the source offer is not a one-time delivery but a standing commitment.
 
 | Threat | Detection | Mitigation |
 |---|---|---|
-| Source page unavailable | External synthetic check every 5 minutes; assert 200 plus the current version and a download link | Static hosting on object storage plus CDN, decoupled from the app; keep a mirror |
-| Only a minified bundle published | Sample-download the source package; check for build scripts, lockfiles and readable source, not just a bundle | Generate the package with `git archive` from a clean repo; verify reproducibility |
-| Version mismatch | Read the running version or commit (say `/version`) and compare with the tag on the source page | Write the commit SHA into both the image tag and the source page; alert on mismatch |
-| Customer data inside the source | Scan the package for secrets and personal data; diff against upstream | Package only from a clean repo; builds never read production data; scan as a release gate |
+| Source page unavailable | External synthetic check every 5 minutes; assert 200 plus the current version and a download link | Static hosting on object storage plus CDN, decoupled from the application; maintain a mirror |
+| Only a minified bundle published | Sample-download the source package; check for build scripts, lockfiles and readable source, not only a bundle | Generate the package with `git archive` from a clean repository; verify reproducibility |
+| Version mismatch | Read the running version or commit (for example `/version`) and compare it with the tag on the source page | Write the commit SHA into both the image tag and the source page; alert on mismatch |
+| Customer data inside the source | Scan the package for secrets and personal data; diff against upstream | Package only from a clean repository; builds never read production data; scan as a release gate |
 
-### Why a minified bundle is a breach
+### The Minified Bundle as a Breach
 
-"Corresponding source" means the form preferred for modifying and regenerating the program, including build scripts and installation materials. A minified bundle, or a tarball without build configuration, cannot be rebuilt by users — the same as not providing it. That is not a formatting preference; it decides whether the obligation was met. See [source release hardening](source-release-hardening.en.md).
+"Corresponding source" means the form preferred for modifying and regenerating the program, including build scripts and installation materials. A minified bundle, or a tarball without build configuration, cannot be rebuilt by users and is therefore equivalent to not providing it. This is not a formatting preference; it determines whether the obligation has been met. See [source release hardening](source-release-hardening.en.md).
 
-### Version drift is the commonest failure
+### Version Drift as the Commonest Failure
 
-Hosted services deploy continuously while the source page is often updated only for major versions: production runs `v2.7.3-hotfix`, the page advertises `v2.6.0`, and nobody notices by hand. Expose the commit SHA as read-only runtime metadata and compare it for equality with the page.
+Hosted services deploy continuously, while the source page is often updated only for major versions: production runs `v2.7.3-hotfix`, the page advertises `v2.6.0`, and manual inspection does not detect the difference. The commit SHA is exposed as read-only runtime metadata and compared for equality with the page.
 
-### Embedded customer data is a second incident
+### Embedded Customer Data as a Second Incident
 
-Package from a production branch and test exports, `.env` files or customer domain configuration ride along: the package satisfies the license and violates the data rules at once. Scan before release, covering customer domains and internal hostnames, not just generic secret patterns.
+Where packaging is performed from a production branch, test exports, `.env` files or customer domain configuration are carried along: the package satisfies the license and violates the data rules simultaneously. Scanning precedes release and covers customer domains and internal hostnames, not merely generic secret patterns.
 
-## Technical and data faces
+## Technical and Data Faces
 
-**Tenant isolation failure.** The classic is a missing tenant filter on a shared schema. Defend structurally with row-level security or a schema per tenant, the application role unable to bypass RLS. Detect with cross-tenant tests in CI, not code review.
+**Tenant isolation failure.** The classic case is a missing tenant filter on a shared schema. The structural defence is row-level security or a schema per tenant, with the application role unable to bypass RLS. Detection relies on cross-tenant tests in CI, not code review.
 
-**Cache leaking across tenants.** Keys must include the tenant and the authorization context. Keying by URL or object ID alone leaks intermittently and is hard to reproduce; by the time it shows, it is a cross-customer breach.
+**Cache leaking across tenants.** Keys must include the tenant and the authorization context. Keying by URL or object ID alone leaks intermittently and is difficult to reproduce; by the time the leak becomes visible, it is a cross-customer breach.
 
-**Enumerable object paths.** Sequential IDs or predictable prefixes let attackers walk the bucket. Use random unguessable keys, short-lived signed URLs, bucket listing disabled, and downloads authorized in the application layer.
+**Enumerable object paths.** Sequential IDs or predictable prefixes allow attackers to walk the bucket. The controls are random unguessable keys, short-lived signed URLs, disabled bucket listing, and download authorization in the application layer.
 
-**Logs visible beyond their scope.** Once centralised, one support agent can search every tenant's requests. Redact before ingest, index per tenant with access control, audit the queries.
+**Logs visible beyond their scope.** Once logs are centralised, a single support agent can search every tenant's requests. Redaction precedes ingest, indexing is per tenant with access control, and queries are audited.
 
-Three recurring data-face failures:
+Three data-face failures recur:
 
-- **Unencrypted backups.** Copies land on cheaper storage where encryption and access control degrade. Require encryption at rest, separate keys, approval to restore.
-- **Analytics copies with no retention.** The copy exported for reporting has no lifecycle policy, and nobody remembers it when a deletion request arrives. Register copies; put them in the deletion path.
-- **Support staff querying production.** No ticket, no redaction, no session record. Require temporary credentials, time limits, audit trails, and prefer redacted views. See [audit rights and privacy](audit-vs-privacy.en.md).
+- **Unencrypted backups.** Copies are placed on cheaper storage where encryption and access control degrade. Encryption at rest, separate keys and approval to restore are required.
+- **Analytics copies with no retention.** The copy exported for reporting has no lifecycle policy and is not recalled when a deletion request arrives. Copies are registered and included in the deletion path.
+- **Support staff querying production.** No ticket, no redaction, no session record. Temporary credentials, time limits and audit trails are required, and redacted views are preferred. See [audit rights and privacy](audit-vs-privacy.en.md).
 
-## Control points
+## Control Points
 
 | # | Threat | Impact | Control | Residual risk |
 |---|---|---|---|---|
 | 1 | Source page unreachable | §13 unmet; customers and downstream cannot obtain source | Separate static hosting, 5-minute synthetic checks, mirror | Prolonged regional network failure |
-| 2 | Source version drift | Published source does not match what runs | Pipeline writes the commit SHA; automatic comparison | Hotfixes bypassing the pipeline |
+| 2 | Source version drift | Published source does not match what is running | Pipeline writes the commit SHA; automatic comparison | Hotfixes bypassing the pipeline |
 | 3 | Customer data in the source | Breach plus second incident | Clean-repo packaging, pre-release scan gate | Custom formats the scanner misses |
 | 4 | Cross-tenant read | Bulk customer data exposure | RLS, per-request tenant context, CI abuse cases | New tables without RLS |
 | 5 | Cache crossing tenants | Intermittent cross-customer exposure | Tenant and authorization in the cache key | Third-party cache defaults |
@@ -115,11 +115,11 @@ Three recurring data-face failures:
 | 11 | Image tag overwritten | Unaudited build in production | Digest-pinned deploys, signature verification | Manual rollback bypassing checks |
 | 12 | Unrevoked escalation | Long-lived excess privilege | Auto-expiring temporary rights, quarterly review | Approver oversight |
 
-## Wiring §13 to availability
+## Linking §13 to Availability
 
-If the source offer is continuous it deserves an SLO and alerts, not a static page.
+Because the source offer is continuous, it warrants an SLO and alerts rather than a static page.
 
-Minimal monitoring: an external probe requests the source page every five minutes, checks the status code and that the declared version matches the running one, then samples a download for reachability and checksum.
+Minimal monitoring consists of an external probe that requests the source page every five minutes, checks the status code and that the declared version matches the running version, then samples a download for reachability and checksum.
 
 ```bash
 #!/usr/bin/env bash
@@ -134,20 +134,20 @@ curl -fsS --max-time 30 -o /tmp/src.tgz "${BASE}/${TARBALL}"
 sha256sum /tmp/src.tgz
 ```
 
-Alert grading: an unreachable page is Sev-2 (a clear duty, but a short outage is not automatically a breach); a version mismatch is Sev-1, because a published statement diverging from reality gets harder to explain the longer it lasts. See [incident notification](incident-notification.en.md).
+Alert grading: an unreachable page is Sev-2 (a clear duty, although a short outage is not automatically a breach); a version mismatch is Sev-1, because a published statement that diverges from reality becomes harder to explain the longer it persists. See [incident notification](incident-notification.en.md).
 
 ## Checklist
 
 - [ ] License, technical and data faces each have their own risk entries, not one merged table
 - [ ] The boundary diagram covers log pipelines, analytics copies, source publishing
 - [ ] Every STRIDE row points at a concrete detection method
-- [ ] The source page has synthetic monitoring checking version consistency, not just 200
-- [ ] Source packages come from a clean repo, include build scripts and lockfiles, reproducible
+- [ ] The source page has synthetic monitoring that checks version consistency, not only a 200 response
+- [ ] Source packages come from a clean repository, include build scripts and lockfiles, and are reproducible
 - [ ] Pre-release scans cover secrets and customer identifiers as a pipeline gate
 - [ ] Tenant isolation has a structural defence (RLS or separate schemas) and CI abuse cases
-- [ ] Cache keys include tenant and authorization; storage forbids listing, uses short-lived signed URLs
+- [ ] Cache keys include tenant and authorization; storage forbids listing and uses short-lived signed URLs
 - [ ] Logs are redacted before ingest; staff search is access-controlled and audited
-- [ ] Backups encrypted with separate keys and restore approval; analytics copies registered, in the deletion path
+- [ ] Backups encrypted with separate keys and restore approval; analytics copies registered and included in the deletion path
 - [ ] Every control row has a residual risk with a named owner
 
-Run the output with the [security and privacy launch checklist](security-privacy-checklist.en.md); supply-chain threats: [supply chain security](supply-chain-security.en.md).
+The output is applied together with the [security and privacy launch checklist](security-privacy-checklist.en.md); supply-chain threats are covered in [supply chain security](supply-chain-security.en.md).

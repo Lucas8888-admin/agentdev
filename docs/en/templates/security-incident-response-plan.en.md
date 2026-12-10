@@ -2,17 +2,19 @@
 
 > Chinese original: [../../templates/security-incident-response-plan.md](../../templates/security-incident-response-plan.md).
 
-This plan fixes in advance who does what when something breaks, and who must be told within how
-many hours. It covers security and data incidents — a leaked database, a compromised host, a
-poisoned dependency — not license breaches, which have their own
-[compliance incident template](incident-response.en.md). A single event can trigger both, so keep
-the two documents cross-referenced.
+This plan determines in advance who performs which function when an incident occurs, and who must be
+notified within what period. It covers security and data incidents (a leaked database, a compromised
+host, a poisoned dependency), not license breaches, which are addressed by the
+[compliance incident template](incident-response.en.md). A single event may trigger both, and the
+two documents shall be kept cross-referenced.
 
-Fill it in before you need it. The blanks you leave empty are the decisions you will be making at
-2 a.m. with incomplete information, under pressure, while a customer waits.
+The template shall be completed before it is required. Every blank left empty is a decision that
+will otherwise be taken at 2 a.m., with incomplete information, under pressure, and while a
+customer waits.
 
-Owners: whoever is on call, the incident commander pool, legal, and the person authorized to speak
-publicly. If nobody can name those people today, that is the first gap this plan exposes.
+Owners: the on-call responder, the incident commander pool, legal, and the person authorized to
+speak publicly. If these individuals cannot be named at present, that is the first gap this plan
+exposes.
 
 ## 1. Roles
 
@@ -24,7 +26,7 @@ publicly. If nobody can name those people today, that is the first gap this plan
 | Legal | Notification duties, review of wording | ________________ | ________________ |
 | Scribe | Timeline throughout, decisions recorded | ________________ | ________________ |
 
-> The IC and the communications lead must be different people, and technical responders do not
+> The IC and the communications lead must be different persons, and technical responders do not
 > speak to the outside.
 
 ## 2. Severity and activation
@@ -36,15 +38,15 @@ publicly. If nobody can name those people today, that is the first gap this plan
 | P2 | Found internally, no external impact | Technical plus scribe | ________________ |
 | P3 | Hardening, or suspicious but unevidenced | On-call engineer | ________________ |
 
-## 3. Decision tree: do we have to notify anyone?
+## 3. Decision tree: notification requirement
 
 ```text
 Incident detected
   │
-  ├─ Does it involve personal data?
+  ├─ Personal data involved?
   │    ├─ No → internal handling only; if availability is affected, notify per contract
   │    └─ Yes
-  │         ├─ Could it harm individuals' rights?
+  │         ├─ Risk of harm to individuals' rights?
   │         │    ├─ No → record internally; after assessment, notification may be skipped
   │         │    └─ Yes
   │         │         ├─ EU data subjects involved → report to the supervisory authority within
@@ -52,34 +54,35 @@ Incident detected
   │         │         ├─ Personal data of people in mainland China → remediate immediately and
   │         │         │   notify the regulator and the individuals as required
   │         │         └─ US state law subjects → use the shortest applicable state deadline
-  │         └─ Is it data the customer controls as controller? → notify the customer and let them
-  │             decide on regulatory reporting
+  │         └─ Data controlled by the customer as controller? → notify the customer, which decides
+  │             on regulatory reporting
   │
-  └─ Is service availability affected?
+  └─ Service availability affected?
        ├─ Yes → notify customers per SLA and post on the status page
        └─ No → record internally
 ```
 
-> A processor does not report a customer's data incident to a regulator. The processor's job is to
-> make it possible for the customer to report on time.
+> A processor does not report a customer's data incident to a regulator. The function of the
+> processor is to enable the customer to report on time.
 
 ## 4. Response phases
 
 ### 4.1 Containment (from T+0)
 
-- [ ] Isolate affected systems — not by powering them off, which loses memory and connection state
-- [ ] Revoke the relevant credentials and tokens
-- [ ] Block suspicious sources while retaining access logs
-- [ ] Stop the affected data flows (exports, sync jobs, backups)
-- [ ] Confirm the containment itself does not widen the impact — a block that fails health checks
-      can cascade
+- [ ] Affected systems are isolated, not by powering them off, which loses memory and connection
+      state
+- [ ] The relevant credentials and tokens are revoked
+- [ ] Suspicious sources are blocked while access logs are retained
+- [ ] The affected data flows are stopped (exports, sync jobs, backups)
+- [ ] Containment is confirmed not to widen the impact; a block that fails health checks can cascade
 
 ### 4.2 Forensics (in parallel with containment)
 
-- [ ] Preserve: system snapshots, exported logs, process lists, network connections, image digests
-- [ ] Record who did what and when, so the chain of custody holds
-- [ ] Do not analyse on the production host; work from a copy
-- [ ] Define the forensic scope: the starting timestamp and the retention period
+- [ ] Preservation of system snapshots, exported logs, process lists, network connections, and image
+      digests
+- [ ] Record of who did what and when, so that the chain of custody holds
+- [ ] Analysis is not performed on the production host; a copy is used
+- [ ] Definition of the forensic scope: the starting timestamp and the retention period
 
 ### 4.3 Assessment (within T+24)
 
@@ -94,10 +97,10 @@ Incident detected
 
 ### 4.4 Remediation and recovery
 
-- [ ] Fix the root cause, not just the entry point
-- [ ] Restore in stages: read-only first, then writes
-- [ ] Keep heightened monitoring for 24 hours after recovery
-- [ ] Verify the fix by re-running the original attack path
+- [ ] The root cause is fixed, not merely the entry point
+- [ ] Restoration proceeds in stages: read-only first, then writes
+- [ ] Heightened monitoring is maintained for 24 hours after recovery
+- [ ] The fix is verified by re-running the original attack path
 
 ### 4.5 Notification
 
@@ -111,52 +114,52 @@ Incident detected
 
 ### 4.6 Closure and review
 
-- [ ] Write down the closure criteria — not "it feels over"
+- [ ] The closure criteria are documented, and are not "it feels over"
 - [ ] Post-mortem completed within ________________ days
 - [ ] Actions entered into the task tracker with owners and due dates
-- [ ] Revise this plan; every incident should produce at least one revision
+- [ ] This plan is revised; every incident should produce at least one revision
 
 ## 5. Notification content skeleton
 
 ```text
 [Incident notice] <id> · <severity>
 
-1. What happened
+1. Event
    <one or two factual sentences, no speculation>
 
-2. When we found out
-   <time and time zone>; we confirmed the scope at <time>
+2. Time of discovery
+   <time and time zone>; scope confirmed at <time>
 
-3. What was affected
+3. Data and systems affected
    Data categories: <list>
    Scope: <range / customer list / tenant identifiers>
    Sensitive personal data: <yes / no>
 
-4. What we have done
+4. Measures taken
    <containment, remediation, added monitoring>
 
-5. What you should do
+5. Action required of recipients
    <rotate passwords, check logs, notify your users>
 
-6. What happens next
-   We will update you at <time>; contact <email / phone>
+6. Subsequent steps
+   Further information will be provided at <time>; contact <email / phone>
 ```
 
-Wording discipline:
+Wording requirements:
 
-- Do not use "possibly" or "may have" to soften facts you know, and do not claim "fully resolved"
-  before you have verified it
-- Do not speculate about who the attacker is or why
-- Do not commit to a remediation date you have not achieved
-- Do not put full technical detail in the first notice; it invites a second exploitation
+- Hedging such as "possibly" or "may have" shall not be applied to established facts, and "fully
+  resolved" shall not be claimed before it has been verified
+- No speculation about the identity or motive of the attacker
+- No commitment to a remediation date that has not been achieved
+- No full technical detail in the first notice; it invites a second exploitation
 
 ## 6. Interaction with license obligations
 
 | Question | Answer |
 |---|---|
-| Does a security incident trigger AGPL source obligations? | No. The obligation comes from offering the software over a network, not from the incident |
-| May the fix be given only to paying customers? | No. The patch is software you convey, so it goes out under the AGPL |
-| May we require reporters to sign an NDA before getting the patch? | You may agree a disclosure date, but you cannot attach restrictions beyond the license |
+| Does a security incident trigger AGPL source obligations? | No. The obligation arises from offering the software over a network, not from the incident |
+| May the fix be provided only to paying customers? | No. The patch is software that is conveyed, and therefore falls under the AGPL |
+| May reporters be required to sign an NDA before receiving the patch? | A disclosure date may be agreed, but restrictions beyond the license cannot be attached |
 | May the notice omit vulnerability detail? | Yes, and it should; no exploit detail during coordinated disclosure |
 
 ## 7. Exercises
@@ -167,7 +170,7 @@ Wording discipline:
 | Scenarios | credential leak / database exposure / dependency poisoning / tampered source-offer page |
 | Participants | IC, technical, communications, legal |
 | Output | list of gaps found, and a revised plan |
-| Verification | spot check: can you reach every role within ________________ minutes |
+| Verification | spot check: every role can be reached within ________________ minutes |
 
 ## 8. Appendix: contacts
 
@@ -181,10 +184,11 @@ Wording discipline:
 
 ## Pre-launch checklist
 
-- [ ] Every role has a named primary and backup, and both know it
+- [ ] Every role has a named primary and backup, and both are aware of the assignment
 - [ ] Notification templates have been through legal review
-- [ ] Deadlines for each jurisdiction are verified and written into the table, not recalled
+- [ ] Deadlines for each jurisdiction are verified and recorded in the table, not recalled from
+      memory
 - [ ] Forensic tooling and permissions are ready; requesting access mid-incident costs hours
-- [ ] At least one exercise has run and its gaps are closed
+- [ ] At least one exercise has been run and its gaps are closed
 - [ ] Cross-referenced with the compliance incident template and the
       [credential leak runbook](secret-leak-runbook.en.md)

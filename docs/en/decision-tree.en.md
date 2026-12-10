@@ -1,6 +1,6 @@
 # Decision Tree (English)
 
-> One page for 90% of the questions. Chinese original: [../decision-tree.md](../decision-tree.md).
+> A single page covering 90% of the questions. Chinese original: [../decision-tree.md](../decision-tree.md).
 
 ## Main tree
 
@@ -63,9 +63,9 @@ How will you use this project?
     └→ ❌ Not allowed (derivatives must remain AGPL-3.0)
 ```
 
-## Quick table
+## Summary table
 
-| Your action | §4 | §5 | §6 | §13 | Conclusion |
+| Action | §4 | §5 | §6 | §13 | Conclusion |
 |---|---|---|---|---|---|
 | Read source | — | — | — | — | None |
 | Run locally | — | — | — | — | None |
@@ -75,43 +75,44 @@ How will you use this project?
 | Distribute modified | ✅ | ✅ | ✅ | — | Provide source + mark changes |
 | Modified as SaaS | — | — | — | ✅ | Source to users |
 | Unmodified as SaaS | — | — | — | — | No mandatory obligation |
-| Embed in closed product | — | ✅ | — | — | Open-source whole or buy license |
+| Embed in closed product | — | ✅ | — | — | Open-source the whole work or obtain a license |
 | Ship in hardware | — | ✅ | ✅ | — | Source + Installation Information |
 | Fork and publish | ✅ | ✅ | ✅ | ✅ | Full compliance |
 
 ## Five decision points
 
-### 1. Is it "external"?
+### 1. The "external" determination
 
-**Judge by legal-entity boundary, not network boundary.**
+**The determination follows the legal-entity boundary, not the network boundary.**
 
-| Who accesses | External? |
+| Accessing party | External? |
 |---|---|
-| Your employees | ❌ Internal |
+| Employees of the entity | ❌ Internal |
 | Contractor staff | ✅ External |
 | Customers | ✅ External |
 | Partners | ✅ External |
 | Parent/subsidiary (separate entities) | ✅ Usually external |
 | Unspecified public | ✅ External |
 
-### 2. Is it "modified"?
+### 2. The "modified" determination
 
-Modification = any change requiring copyright permission: code, behavior-affecting
-config, UI, added/removed features.
+Modification denotes any change that requires copyright permission: code,
+behavior-affecting configuration, the user interface, and added or removed features.
 
-**Not modification**: environment variables, deployment parameters, external skins.
+**The following do not constitute modification**: environment variables, deployment
+parameters, external skins.
 
-### 3. Is it "conveyed"?
+### 3. The "conveyed" determination
 
 | Action | Conveying? |
 |---|---|
 | Send an archive | ✅ |
 | Push a Docker image | ✅ |
 | Provide a download link | ✅ |
-| Deploy on your own server | ❌ (not conveying, but may trigger §13) |
-| Let a customer log into your system | ❌ not conveying, but §13 applies |
+| Deploy on the entity's own server | ❌ (not conveying, but may trigger §13) |
+| Customer login to the entity's system | ❌ not conveying, but §13 applies |
 
-### 4. Is it a derivative work?
+### 4. The derivative-work determination
 
 | Coupling | Leans |
 |---|---|
@@ -123,9 +124,9 @@ config, UI, added/removed features.
 | Same container | Favorable, not decisive |
 | Shared database | Usually no |
 
-**Unsure → treat as yes.**
+**Where the determination is uncertain, it is treated as affirmative.**
 
-### 5. Is it a "User Product"?
+### 5. The "User Product" determination
 
 | Product | User Product? |
 |---|---|
@@ -137,7 +138,7 @@ config, UI, added/removed features.
 
 **Doubtful cases are resolved in favor of coverage.**
 
-## Three ways out
+## Three permitted routes
 
 ```
 1. Change the architecture → make it clearly not a derivative work
@@ -149,5 +150,5 @@ config, UI, added/removed features.
 3. Buy a license → commercial license exempts the disclosure obligations
 ```
 
-**There is no fourth option.** "Probably nobody will notice" is not a path — it's
-a risk.
+**There is no fourth option.** Reliance on the likelihood that the non-compliance goes
+unnoticed is not a route but a risk.

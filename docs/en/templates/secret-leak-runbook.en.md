@@ -3,75 +3,81 @@
 > Chinese original: [../../templates/secret-leak-runbook.md](../../templates/secret-leak-runbook.md).
 
 A key, token, or password has appeared in a public repository, a log, an image layer, or a release
-artifact. This runbook is what you do next, in minutes. Print it and keep it within reach — during
-an incident nobody reconstructs a process from memory.
+artifact. This runbook specifies the subsequent actions, in order of minutes. It should be printed
+and kept within reach: during an incident, no process is reconstructed from memory.
 
-The order matters more than the thoroughness. Revocation takes one click and stops the bleeding;
-investigation takes hours. Do the cheap thing first, and do not let a tidy git history stand in for
-a rotated credential.
+Sequence matters more than thoroughness. Revocation requires a single action and halts the exposure;
+investigation requires hours. The inexpensive action is taken first, and a tidy git history is not
+accepted as a substitute for a rotated credential.
 
-The people who need this are whoever is on call when the scanner fires, plus the engineer who owns
-the affected system and the person who will speak to customers if it comes to that.
+The document is addressed to the on-call responder at the time the scanner reports, the engineer
+responsible for the affected system, and the person designated to speak to customers should that
+become necessary.
 
 ## 0. Non-negotiables
 
-1. **Any credential that has been public is compromised.** Rewriting git history does not substitute
+1. **Any credential that has been public is compromised.** A git history rewrite is not a substitute
    for rotation.
-2. **Revoke first, investigate second.** Investigation takes time; revocation takes one click.
-3. **Do not destroy evidence.** Screenshot and export logs before cleaning anything up.
-4. **One person speaks externally.** Everyone else contributes facts internally and says nothing in
-   public.
+2. **Revocation precedes investigation.** Investigation takes time; revocation requires a single
+   action.
+3. **Evidence shall not be destroyed.** Logs are screenshotted and exported before any cleanup.
+4. **A single person speaks externally.** All other participants contribute facts internally and
+   make no public statement.
 
 ## 1. Triage (first 5 minutes)
 
 | Question | Yes | No |
 |---|---|---|
 | Has the credential reached a public repository or public image? | Treat as leaked | Check the other exposure surfaces: logs, CI artifacts, ticket attachments |
-| Is the credential still valid? | Revoke now | Still run the full process and record it |
-| Has it been exposed for more than an hour? | Assume use; check abuse logs | Check anyway; do not assume safety |
-| Has the repository been forked or mirrored? | History rewrite is futile; rotate and notify | A rewrite is still an option |
+| Is the credential still valid? | Revoke now | Run the full process regardless and record it |
+| Has it been exposed for more than an hour? | Assume use; check abuse logs | Verify regardless; safety is not assumed |
+| Has the repository been forked or mirrored? | A history rewrite is futile; rotate and notify | A rewrite remains an option |
 | Does it grant production data or release rights? | Escalate to P0 | Handle as P2 |
-| Does it belong to a third party (customer, supplier)? | Notify them immediately | Handle internally |
+| Does it belong to a third party (customer, supplier)? | Notify immediately | Handle internally |
 
 ## 2. Timeline
 
 ### T+0 to T+15 minutes
 
-- [ ] Appoint one incident commander and one external spokesperson
-- [ ] Open an incident channel with security, operations, the engineering lead, and legal (for P0)
-- [ ] Revoke the credential: ________________ (list the revocation entry point for each platform)
-- [ ] Record: discovery time, how it was found, credential type, exposure surface, exposure window
-- [ ] Decide whether to take the service down — only if the credential allows data exfiltration or
-      financial loss
+- [ ] Appointment of one incident commander and one external spokesperson
+- [ ] Opening of an incident channel with security, operations, the engineering lead, and legal (for
+      P0)
+- [ ] Revocation of the credential: ________________ (revocation entry point for each platform to be
+      listed)
+- [ ] Record of discovery time, method of discovery, credential type, exposure surface, and exposure
+      window
+- [ ] Decision on whether to take the service down, taken only where the credential permits data
+      exfiltration or financial loss
 
 ### T+15 to T+60 minutes
 
-- [ ] Issue a replacement credential and deploy it through the secret manager, never through a file
-      in the repository
-- [ ] Verify the service is healthy
-- [ ] Pull abuse logs: ________________ (cloud audit trail / API gateway / database audit)
-- [ ] Determine whether any unauthorized action occurred
-- [ ] If the repository is public: remove the release artifact, the image tag, and the release
+- [ ] Issue of a replacement credential, deployed through the secret manager and never through a
+      file in the repository
+- [ ] Verification that the service is healthy
+- [ ] Retrieval of abuse logs: ________________ (cloud audit trail / API gateway / database audit)
+- [ ] Determination of whether any unauthorized action occurred
+- [ ] If the repository is public: removal of the release artifact, the image tag, and the release
       attachment
 
 ### T+1 to T+24 hours
 
-- [ ] Scan the whole repository for the same class of credential:
+- [ ] Scan of the whole repository for the same class of credential:
       `gitleaks detect --source . --report-format json --report-path leaks.json`
-- [ ] Scan history as well: `gitleaks detect --source . --log-opts="--all"`
-- [ ] Check CI variables, image layers, documentation examples, and test fixtures
-- [ ] If abuse is confirmed, scope the impact and move to the
+- [ ] Scan of history as well: `gitleaks detect --source . --log-opts="--all"`
+- [ ] Check of CI variables, image layers, documentation examples, and test fixtures
+- [ ] If abuse is confirmed, scoping of the impact and transition to the
       [security incident response plan](security-incident-response-plan.en.md)
-- [ ] Brief internally only — no external statements yet
+- [ ] Internal briefing only; no external statement at this stage
 
 ### T+1 to T+7 days
 
-- [ ] Decide whether to rewrite git history (only when unforked and genuinely necessary)
-- [ ] Close the gap that let it through: pre-commit hook, CI scan, release gate
-- [ ] Complete the post-mortem with actions and named owners
-- [ ] If external notice is needed, run the incident response plan
+- [ ] Decision on whether to rewrite git history (only where the repository is unforked and the
+      rewrite is genuinely necessary)
+- [ ] Closure of the gap through which the credential passed: pre-commit hook, CI scan, release gate
+- [ ] Completion of the post-mortem with actions and named owners
+- [ ] Where external notice is required, execution of the incident response plan
 
-## 3. Where to revoke what
+## 3. Revocation points
 
 | Platform | Action | Notes |
 |---|---|---|
@@ -82,7 +88,7 @@ the affected system and the person who will speak to customers if it comes to th
 | Third-party API key | Rotate in the vendor console | Watch for quota and rate-limit resets |
 | SSH private key | Remove the matching public key from `authorized_keys` | Sweep every host that key was added to |
 
-## 4. History cleaning (only when warranted)
+## 4. History cleaning (where warranted)
 
 ```bash
   # install
@@ -95,12 +101,12 @@ the affected system and the person who will speak to customers if it comes to th
   git filter-repo --replace-text <(echo 'literal:ACTUAL_SECRET==>REDACTED')
 ```
 
-Tell the affected parties the cost before you do it:
+Affected parties shall be informed of the cost before the rewrite is performed:
 
 - every commit hash changes and downstream forks break
 - every existing clone must be re-cloned
 - published tags must be re-cut
-- copies on mirrors, caches, and search engines **will not** disappear
+- copies on mirrors, caches, and search engines **do not** disappear
 
 ## 5. Investigation commands
 
@@ -115,7 +121,7 @@ Tell the affected parties the cost before you do it:
   git log --all --diff-filter=A --name-only --pretty=format: | sort -u | grep -Ei '\.env|secret|credential|\.pem|\.p12'
 ```
 
-## 6. Record sheet (archive after the fact)
+## 6. Record sheet (archived after closure)
 
 | Item | Content |
 |---|---|
@@ -141,7 +147,7 @@ Tell the affected parties the cost before you do it:
 | CI log output | `echo $TOKEN`, or `set -x` left on | Disable xtrace; redact logs in CI |
 | Image layer residue | Secret copied during build | Multi-stage build; keep it out of the final layer |
 | Documentation example | A real token pasted into the README | Placeholders in docs, and scan the docs directory |
-| Third-party leak | A supplier posts your configuration publicly | Contractual terms plus scheduled rotation |
+| Third-party leak | A supplier publishes the configuration publicly | Contractual terms plus scheduled rotation |
 
 ## 8. Preventive gates
 
@@ -154,8 +160,8 @@ repos:
       - id: gitleaks
 ```
 
-- [ ] pre-commit installed on every developer machine
+- [ ] pre-commit installed on every developer workstation
 - [ ] CI runs a secret scan on every pull request and blocks on failure
 - [ ] The release pipeline scans once more before packaging
-- [ ] Secrets live in a secret manager; the repository holds only references
-- [ ] Long-lived credentials rotated quarterly
+- [ ] Secrets reside in a secret manager; the repository holds references only
+- [ ] Long-lived credentials are rotated quarterly

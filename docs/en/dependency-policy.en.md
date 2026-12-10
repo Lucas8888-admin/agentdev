@@ -4,19 +4,19 @@
 
 ## Three admission criteria
 
-Every new dependency must satisfy all three:
+Every new dependency must satisfy all three criteria:
 
-1. **Necessary** — the standard library, an existing dependency, or a small amount
-   of in-house code cannot solve it.
-2. **Compliant** — the license is AGPL-3.0 compatible.
-3. **Healthy** — actively maintained, no unfixed high-severity vulnerabilities,
+1. **Necessary** — the standard library, an existing dependency, or a small amount of
+   in-house code cannot solve the problem.
+2. **Compliant** — the license is compatible with AGPL-3.0.
+3. **Healthy** — actively maintained, free of unfixed high-severity vulnerabilities, with
    identifiable maintainers.
 
-**If any fails, the PR is not merged.**
+**Failure of any criterion prevents the merge of the pull request.**
 
 ## License admission
 
-### Allowlist (auto-pass)
+### Allowlist (automatic approval)
 
 MIT, BSD-2-Clause, BSD-3-Clause, ISC, Apache-2.0, MPL-2.0, CC0-1.0, Unlicense,
 AGPL-3.0, GPL-3.0, LGPL-3.0 (dynamic linking).
@@ -53,8 +53,8 @@ cargo metadata --format-version 1 | jq '.packages[] | {name, license}'
 gh api repos/<owner>/<repo>/license --jq '.license.spdx_id'
 ```
 
-**The `LICENSE` file in the repository governs.** A README statement generally does
-not constitute a grant. If they conflict, ask the author.
+**The `LICENSE` file in the repository governs.** A README statement generally does not
+constitute a grant. Where the two conflict, the author is consulted.
 
 ## Maintenance health
 
@@ -76,7 +76,7 @@ gh api repos/<owner>/<repo> --jq '.archived'   # true = no longer maintained
 |---|---|
 | Active + multiple maintainers | ✅ Pass |
 | Active + single maintainer | ⚠️ Acceptable, record the risk |
-| Archived | ⚠️ Assess whether you can maintain it yourself |
+| Archived | ⚠️ Assess whether the project can be maintained internally |
 | Stale + high-severity vulnerability | ❌ Deny |
 
 ## Security assessment
@@ -95,7 +95,7 @@ cargo audit
 govulncheck ./...
 ```
 
-**Deny criteria**: unfixed critical/high vulnerabilities; unnecessary unauditable
+**Deny criteria**: unfixed critical or high vulnerabilities; unnecessary unauditable
 binary blobs; permissions beyond the functional need.
 
 ## Size and performance
@@ -106,23 +106,24 @@ pipdeptree | wc -l
 cargo tree | wc -l
 ```
 
-A dependency that brings more than 50 transitive dependencies needs explicit
+A dependency that introduces more than 50 transitive dependencies requires explicit
 justification.
 
-**Common traps**: importing a whole framework for one function; introducing a
-functionally overlapping library; using a deprecated library; shipping a huge bundle.
+**Common pitfalls**: importing a whole framework for one function; introducing a
+functionally overlapping library; using a deprecated library; shipping an excessively
+large bundle.
 
 ## Alternative priority
 
 1. **Standard library**
 2. **Existing dependencies**
 3. **Small in-house implementation** (under ~50 lines)
-4. **Lightweight dependency** (single purpose, no transitive deps)
+4. **Lightweight dependency** (single purpose, no transitive dependencies)
 5. **Heavyweight dependency** (framework, platform) — requires architecture review
 
 ## Review process
 
-The PR must include:
+The pull request must include:
 
 ```markdown
 ## Dependency changes
@@ -146,14 +147,14 @@ The PR must include:
 | Security | Vulnerabilities, permissions, tree size |
 | Architecture | Size, overlap, long-term maintainability |
 
-CI should comment automatically with: new licenses, transitive dependency count
-change, known vulnerabilities, bundle size change.
+CI comments automatically on: new licenses, change in the transitive dependency count,
+known vulnerabilities, and change in bundle size.
 
 ## Exemptions
 
-Permitted when: the dependency is development-only and not shipped; test-only; the
-license issue can be avoided by isolation (e.g. separate process); or a commercial
-license exists.
+An exemption is permitted where the dependency is development-only and not shipped, where
+it is test-only, where the license issue can be avoided by isolation (for example, a
+separate process), or where a commercial license exists.
 
 ```yaml
 exemptions:
@@ -166,18 +167,19 @@ exemptions:
     expires: 2027-12-09
 ```
 
-**Exemptions must expire.**
+**Exemptions must carry an expiry date.**
 
-Not exemptible: GPL-2.0-only shipped in the artifact; unlicensed components in the
-artifact; any `-NC` license in a commercial product.
+The following are not exemptible: GPL-2.0-only shipped in the artifact; unlicensed
+components in the artifact; any `-NC` license in a commercial product.
 
 ## Retirement
 
-Remove when: unmaintained for over 2 years; unfixed high-severity vulnerability;
-license tightened; a better alternative exists; usage is trivial.
+Removal is required where the dependency has been unmaintained for over 2 years, where an
+unfixed high-severity vulnerability exists, where the license has been tightened, where a
+better alternative exists, or where the usage is trivial.
 
-Steps: identify all call sites → find a replacement or write in-house → migrate →
-remove → update the SBOM → record in CHANGELOG.
+Steps: identify all call sites → find a replacement or write the code in-house → migrate →
+remove → update the SBOM → record the change in the CHANGELOG.
 
 Quarterly review:
 

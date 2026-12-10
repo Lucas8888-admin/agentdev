@@ -2,10 +2,10 @@
 
 > Chinese original: [../release-process.md](../release-process.md).
 
-## Why at release time
+## The release stage as the decisive point
 
-Obligations are triggered almost exclusively by **distribution** and **offering a
-service** — i.e. by releasing.
+Obligations are triggered almost exclusively by **distribution** and by **offering a
+service**, that is, by releasing.
 
 ```
 development: no obligations (internal modification)
@@ -26,13 +26,14 @@ release      → publish artifacts + source + notices together
 post-release → link monitoring, SBOM archiving, records
 ```
 
-## Stage 1 — Pre-commit
+## Stage 1: pre-commit
 
-For each new or upgraded dependency, answer three questions:
+For each new or upgraded dependency, three questions are to be answered:
 
-1. **What is the license?** State the SPDX identifier in the PR.
-2. **Is it AGPL-3.0 compatible?** Check [licensing-matrix.en.md](licensing-matrix.en.md).
-3. **Why is it needed?** Can the standard library or an existing dependency do it?
+1. **What is the license?** The SPDX identifier is to be stated in the PR.
+2. **Is it AGPL-3.0 compatible?** See [licensing-matrix.en.md](licensing-matrix.en.md).
+3. **Why is it needed?** Whether the standard library or an existing dependency can serve
+   the same purpose is to be considered.
 
 ### Fixed PR template section
 
@@ -46,9 +47,9 @@ For each new or upgraded dependency, answer three questions:
 |---|---|---|---|---|
 ```
 
-**PRs without this table are not reviewed** — far cheaper than post-hoc scanning.
+**PRs without this table are not reviewed**, which is far cheaper than post-hoc scanning.
 
-## Stage 2 — CI gate
+## Stage 2: CI gate
 
 | Check | Tool | On failure |
 |---|---|---|
@@ -65,7 +66,7 @@ review: [LGPL-2.1, EPL-2.0, GPL-2.0-or-later]
 deny: [GPL-2.0-only, CDDL-1.0, SSPL-1.0, Elastic-2.0, BUSL-1.1, CC-BY-NC-4.0, NOASSERTION, '']
 ```
 
-`NOASSERTION` and empty values **must** be denied — no license means all rights reserved.
+`NOASSERTION` and empty values **must** be denied: no license means all rights reserved.
 
 ### Gate script
 
@@ -87,14 +88,14 @@ n=$(jq '[.components[]? | select((.licenses // []) | length == 0)] | length' sbo
 [ "$n" -eq 0 ] || { echo "::error::$n components without a license"; exit 1; }
 ```
 
-## Stage 3 — Build
+## Stage 3: build
 
 Reproducibility is required: the Corresponding Source must be able to produce that
 binary. Minimum requirements:
 
-- [ ] Pin base images by digest (never `:latest`)
-- [ ] Lock dependency versions (lockfiles committed)
-- [ ] Record the build environment (compiler and system library versions)
+- [ ] Base images pinned by digest (never `:latest`)
+- [ ] Dependency versions locked (lockfiles committed)
+- [ ] Build environment recorded (compiler and system library versions)
 - [ ] Reproducible output (or at least functionally equivalent)
 
 ```dockerfile
@@ -116,7 +117,7 @@ FROM node:22.11.0-bookworm-slim@sha256:xxxxx   # ✅
 }
 ```
 
-## Stage 4 — Source package
+## Stage 4: source package
 
 ```
 source-1.2.3/
@@ -143,10 +144,10 @@ sha256sum "source-${VERSION}.tar.gz" > "source-${VERSION}.tar.gz.sha256"
 
 ### Verification
 
-Unpack the package and follow `BUILD.md` once before release. **An unverified
-source package is not a source package.**
+The package is to be unpacked and `BUILD.md` followed once before release. **An
+unverified source package is not a source package.**
 
-## Stage 5 — Release
+## Stage 5: release
 
 | Artifact | Location | Requirement |
 |---|---|---|
@@ -178,7 +179,7 @@ source package is not a source package.**
 - [ ] Link tested and reachable
 - [ ] Copyright and no-warranty notices present
 
-## Stage 6 — Post-release
+## Stage 6: post-release
 
 | Action | Frequency |
 |---|---|
@@ -187,8 +188,8 @@ source package is not a source package.**
 | Source package archiving | Every release, ≥ 3 years |
 | Compliance record review | Every 6 months |
 
-**The most common failure**: the source page shipped at launch and 404s six months
-later after a site refactor. **Monitor it.**
+**The most common failure**: the source page is shipped at launch and returns 404 six
+months later after a site refactor. **Continuous monitoring is required.**
 
 ## Three-tier gating
 
@@ -198,17 +199,18 @@ later after a site refactor. **Monitor it.**
 | **L2 build** | PR / merge | License scan, SBOM | Block merge |
 | **L3 release** | Tag / release | Source package integrity, reproducible build, link availability | **Block release** |
 
-L1/L2 may be lenient. **L3 must be strict** — once released, the obligation exists.
+L1 and L2 may be lenient. **L3 must be strict**: once released, the obligation exists.
 
 ## Hotfixes
 
-Hotfixes must go through the full L3 gate. **Urgency is not a reason to skip
-compliance** — emergency releases are exactly when source packages get forgotten.
+Hotfixes must pass the full L3 gate. **Urgency is not a ground for omitting compliance
+checks**: emergency releases are precisely the occasion on which source packages are
+forgotten.
 
-## When a problem is found
+## Procedure when a problem is found
 
-1. Stop further distribution immediately;
-2. Scope the impact (which versions, which customers);
+1. Further distribution is stopped immediately;
+2. The impact is scoped (which versions, which customers);
 3. If cured within **30 days**, Section 8 provides permanent reinstatement;
-4. If open-sourcing is impossible, contact commercial licensing;
-5. Record the handling (audit trail).
+4. If open-sourcing is impossible, commercial licensing is to be contacted;
+5. The handling is recorded (audit trail).

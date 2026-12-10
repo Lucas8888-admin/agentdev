@@ -65,16 +65,16 @@ Licensor: ______________  Licensee: ______________
 Date: ________________    Date: ________________
 ```
 
-## When it is needed
+## When the license is required
 
-| Scenario | Needed? |
+| Scenario | Required? |
 |---|---|
 | Factual reference ("based on agentdev") | ❌ |
 | Fork, renamed and published | ❌ (and the original name must not be used) |
 | Verbatim redistribution | ❌ |
 | Project name embedded in a product name | ✅ |
-| Claiming "official partner" | ✅ |
-| Using the logo | ✅ |
+| Claim of "official partner" status | ✅ |
+| Use of the logo | ✅ |
 
 ## Relationship to the code license
 
@@ -83,5 +83,6 @@ Code license (AGPL-3.0)  → covers code
 Trademark license        → covers names and marks
 ```
 
-They are independent. **Buying a commercial code license does not grant trademark
-rights**, and a trademark license does not change the code licensing status.
+The two are independent. **Acquisition of a commercial code license does not grant
+trademark rights**, and a trademark license does not change the licensing status of
+the code.

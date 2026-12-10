@@ -19,8 +19,8 @@
 
 ## AGPL vs GPL
 
-The only difference is **Section 13**: if users interact with your modified version
-over a network, you must provide them the source.
+The only difference is **Section 13**: where users interact with a modified version over
+a network, the source must be provided to them.
 
 ```
 Scenario: a company turns your code into a SaaS product
@@ -29,42 +29,43 @@ Under GPL:  no binary published → no distribution → no obligation → fully 
 Under AGPL: offering the service triggers Section 13 → must open-source
 ```
 
-**GPL has a structural hole in the cloud era.** AGPL exists to close it — the name
-comes from Affero, a company that provided network services.
+**GPL has a structural gap in the cloud era.** AGPL exists to close it; the name derives
+from Affero, a company that provided network services.
 
 **Cost**: many enterprise compliance policies exclude AGPL outright; parts of the
 dependency ecosystem refuse AGPL dependencies.
 
-**When to choose GPL instead**: desktop software or embedded libraries where SaaS is
-irrelevant, or when you have commercial licensing as a fallback.
+**Circumstances favouring GPL**: desktop software or embedded libraries where SaaS is
+irrelevant, or where commercial licensing is available as a fallback.
 
 ## AGPL vs MIT / Apache
 
-MIT requires only: keep the copyright and permission notices. **Nothing else.** No
-copyleft, no source obligation, closed-source commercial use allowed, rebranding allowed.
+MIT requires only that the copyright and permission notices be retained. **Nothing else**:
+no copyleft, no source obligation, closed-source commercial use permitted, rebranding
+permitted.
 
-Apache-2.0 adds: an express patent grant, patent retaliation, NOTICE preservation, and
-a trademark carve-out. Still permissive — no derivative open-sourcing.
+Apache-2.0 adds: an express patent grant, patent retaliation, NOTICE preservation, and a
+trademark carve-out. Still permissive, with no derivative open-sourcing requirement.
 
-**When to choose them**: frameworks, libraries, SDKs where adoption is the goal and
-your revenue comes from services or value-add.
+**Circumstances favouring them**: frameworks, libraries and SDKs where adoption is the
+goal and revenue derives from services or value-added offerings.
 
-**Cost**: anyone can take it, rename it, and sell it with nothing coming back.
+**Cost**: anyone may take the software, rename it and sell it, with nothing returned.
 
 ## AGPL vs LGPL / MPL
 
-**LGPL**: dynamic linking does not impose the license on your main program; modifying
+**LGPL**: dynamic linking does not impose the license on the main program; modification of
 the library itself does. Suited to libraries, not applications.
 
-**MPL**: file-level copyleft — only modified files must stay MPL. Suited to a core
-that stays open with closed extensions.
+**MPL**: file-level copyleft; only modified files must remain MPL. Suited to a core that
+remains open with closed extensions.
 
-**Why not here**: this project wants whole-work copyleft **plus** the network clause.
-Neither LGPL nor MPL provides both.
+**Reasons against these options**: this project requires whole-work copyleft **plus** the
+network clause. Neither LGPL nor MPL provides both.
 
 ## AGPL vs BSL 1.1
 
-BSL (from MariaDB) is not open source at release: non-production use is allowed,
+BSL (from MariaDB) is not open source at release: non-production use is permitted,
 production use is restricted (typically no competing service), and it **automatically
 converts** to an open source license after a set date (usually Apache-2.0, default 4 years).
 
@@ -77,28 +78,29 @@ converts** to an open source license after a set date (usually Apache-2.0, defau
 | Enterprise acceptance | Low | Medium |
 | GitHub detection | ✅ | ✅ |
 
-**When to choose BSL**: you want a commercial window and can accept the
-"not open source" label temporarily.
+**Circumstances favouring BSL**: a commercial window is required and the "not open
+source" label is acceptable temporarily.
 
-**Why not here**: BSL's production-use restrictions are complex and vary per project,
-raising customer comprehension cost. AGPL's boundary is clearer: open-source or buy.
+**Reasons against BSL**: the production-use restrictions are complex and vary per project,
+which raises the cost of customer comprehension. The AGPL boundary is clearer:
+open-source or purchase a license.
 
 ## AGPL vs SSPL
 
-SSPL (MongoDB) triggers extremely broadly: at a certain scale, you must open-source
-the entire service stack — including your own operational tooling and monitoring.
+SSPL (MongoDB) triggers very broadly: at a certain scale, the entire service stack must be
+open-sourced, including the provider's own operational tooling and monitoring.
 
 OSI **rejected** SSPL because it restricts fields of use, violating the Open Source
 Definition.
 
-**Verdict**: stronger deterrence, but you lose the "open source" label. If your goal
-is an open source project, you cannot use SSPL.
+**Verdict**: stronger deterrence, at the cost of the "open source" label. Where the goal is
+an open source project, SSPL cannot be used.
 
 ## AGPL vs Elastic License
 
-Elastic License 2.0 imposes three limits: you may not provide the software's main
-functionality as a managed service; you may not circumvent license-key features; you
-may not remove license-protected functionality.
+Elastic License 2.0 imposes three limits: the software's main functionality may not be
+provided as a managed service; license-key features may not be circumvented;
+license-protected functionality may not be removed.
 
 | Dimension | AGPL-3.0 | Elastic-2.0 |
 |---|---|---|
@@ -107,8 +109,8 @@ may not remove license-protected functionality.
 | Prohibits managed service | ❌ (only requires source) | ✅ |
 | Derivatives must open-source | ✅ | ❌ |
 
-**When to choose it**: you sell software and want to prevent hosting by cloud vendors.
-The cost: not open source, community erosion, no inclusion in distributions.
+**Circumstances favouring it**: software is sold and hosting by cloud vendors is to be
+prevented. The cost: not open source, community erosion, exclusion from distributions.
 
 ## AGPL vs PolyForm
 
@@ -120,8 +122,8 @@ The cost: not open source, community erosion, no inclusion in distributions.
 | PolyForm Perimeter | Everything except competing products | Competing products |
 | PolyForm Internal Use | Internal use | External distribution |
 
-**Key judgment**: if your goal is "others may not make money from it", AGPL **cannot**
-achieve that. Only PolyForm Noncommercial can — at the cost of no longer being open
+**Key judgment**: where the goal is that others may not make money from the software, AGPL
+**cannot** achieve it. Only PolyForm Noncommercial can, at the cost of no longer being open
 source.
 
 ## AGPL vs model licenses
@@ -136,7 +138,7 @@ See [model-licenses.en.md](model-licenses.en.md). Summary:
 | Boundary clarity | High (case law exists) | Low (no case law) |
 | Stability | High (FSF-maintained) | Low (vendor can change) |
 
-**Do not use a model license as a code repository license.**
+**A model license is not to be used as a code repository license.**
 
 ## AGPL vs closed source
 
@@ -147,11 +149,12 @@ See [model-licenses.en.md](model-licenses.en.md). Summary:
 | Direct monetization | No contributions |
 | No trademark issues | No ecosystem |
 
-**Choose closed source when** your business model depends entirely on code exclusivity,
-you need no external contributions, and your customers don't care about openness.
+**Closed source is appropriate where** the business model depends entirely on code
+exclusivity, no external contributions are required, and customers place no value on
+openness.
 
-**AGPL + dual licensing is the middle path**: ecosystem benefits of open source, plus
-the ability to monetize.
+**AGPL plus dual licensing is the middle path**: the ecosystem benefits of open source,
+together with the ability to monetize.
 
 ## Summary table
 

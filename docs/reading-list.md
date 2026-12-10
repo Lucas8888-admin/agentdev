@@ -1,17 +1,17 @@
 # 延伸阅读
 
-> 按主题整理。标注「★」的是优先推荐。
+> 按主题整理。标注「★」者为优先推荐。
 
 ## 官方文本
 
 | 资源 | 说明 |
 |---|---|
 | ★ [GNU AGPL-3.0 原文](https://www.gnu.org/licenses/agpl-3.0.html) | 唯一权威文本 |
-| ★ [GNU AGPL-3.0 FAQ](https://www.gnu.org/licenses/gpl-faq.html) | FSF 官方答疑，很多具体问题在这里有答案 |
+| ★ [GNU AGPL-3.0 FAQ](https://www.gnu.org/licenses/gpl-faq.html) | FSF 官方答疑，多数具体问题可在此查得 |
 | [GNU 许可证列表](https://www.gnu.org/licenses/license-list.html) | 各许可证兼容性说明 |
 | [GNU 许可证如何选择](https://www.gnu.org/licenses/agpl-3.0.html#howto) | 官方建议的文件头写法 |
 | [SPDX License List](https://spdx.org/licenses/) | 标准许可证标识符 |
-| [OSI 认证许可证列表](https://opensource.org/licenses) | 什么算开源 |
+| [OSI 认证许可证列表](https://opensource.org/licenses) | 开源资格判定 |
 | [OSI 开源定义](https://opensource.org/osd) | 开源的定义（10 条） |
 | [OSI 开源 AI 定义](https://opensource.org/ai/open-source-ai-definition) | OSAID，模型领域的开源标准 |
 
@@ -34,10 +34,10 @@
 |---|---|
 | ★ [SPDX 规范](https://spdx.github.io/spdx-spec/) | SBOM 的国际标准 |
 | ★ [CycloneDX 规范](https://cyclonedx.org/specification/overview/) | 更轻量的 SBOM 格式 |
-| [OpenChain 标准](https://www.openchainproject.org/) | 开源合规管理体系标准，适合大企业 |
-| [SPDX 最佳实践](https://spdx.dev/use/) | 如何落地 SBOM |
+| [OpenChain 标准](https://www.openchainproject.org/) | 开源合规管理体系标准，适用于大型企业 |
+| [SPDX 最佳实践](https://spdx.dev/use/) | SBOM 的落地方法 |
 | [CISA SBOM 指南](https://www.cisa.gov/sbom) | 美国政府的 SBOM 要求 |
-| [NTIA SBOM 最小要素](https://www.ntia.gov/page/software-bill-materials) | SBOM 至少要包含什么 |
+| [NTIA SBOM 最小要素](https://www.ntia.gov/page/software-bill-materials) | SBOM 的最低构成要素 |
 
 ## 中国法相关
 
@@ -60,7 +60,7 @@
 | `(2021)最高法知民终2063号` | 最高院确认 GPL3.0 效力 |
 | `(2021)最高法知民终51号` | 否定「不洁之手」抗辩 |
 
-**检索建议**：在中国裁判文书网、知产宝、北大法宝检索「计算机软件著作权 + 开源」「GPL」「通用公共许可」。
+**检索建议**：在中国裁判文书网、知产宝、北大法宝以「计算机软件著作权 + 开源」「GPL」「通用公共许可」为关键词检索。
 
 ## 工具
 
@@ -80,32 +80,32 @@
 
 ## 项目案例
 
-研究别人的做法，比读抽象规则更有用：
+研究既有实践较研读抽象规则更为有效：
 
 | 项目 | 许可证策略 | 可学什么 |
 |---|---|---|
 | **MySQL** | GPL + 商业授权 | 双许可模式的经典案例 |
 | **Qt** | LGPL + 商业授权 | 库的双许可 |
-| **MongoDB** | SSPL | 为什么被社区抵制 |
+| **MongoDB** | SSPL | 被社区抵制的原因 |
 | **Elasticsearch** | Apache → Elastic → AGPL | 协议反复变更的代价 |
-| **Redis** | BSD → RSAL/SSPL → AGPL | 云厂商白嫖的应对 |
+| **Redis** | BSD → RSAL/SSPL → AGPL | 云厂商无偿使用的应对 |
 | **HashiCorp（Terraform 等）** | MPL → BUSL | 商业化的激进路线 |
 | **GitLab** | MIT（CE）+ 专有（EE） | 开源核心 + 闭源企业版 |
 | **Sentry** | BSL → FSL | 从 BSL 迁移的经验 |
 | **Kubernetes** | Apache-2.0 | 最大化采用的典范 |
-| **Linux 内核** | GPL-2.0-only | 不用 CLA，用 DCO |
+| **Linux 内核** | GPL-2.0-only | 不采用 CLA，采用 DCO |
 | **Kimi K3** | 自拟 badgeware | 模型领域的探索 |
 
 ## 阅读顺序建议
 
-### 如果你是工程师（2 小时）
+### 工程师路径（2 小时）
 
 1. 本仓库 [decision-tree.md](decision-tree.md)（10 分钟）
 2. 本仓库 [architecture-patterns.md](architecture-patterns.md)（30 分钟）
 3. GNU AGPL FAQ 中关于 Section 13 的部分（30 分钟）
 4. 本仓库 [faq.md](faq.md) 的 E 类（30 分钟）
 
-### 如果你是法务（4 小时）
+### 法务路径（4 小时）
 
 1. [LICENSE](agpl-text.md) 英文原文通读（60 分钟）
 2. 本仓库 [agpl-guide.md](agpl-guide.md)（60 分钟）
@@ -113,22 +113,22 @@
 4. 四个中国判例的判决书（60 分钟）
 5. GNU 许可证列表中的兼容性说明（20 分钟）
 
-### 如果你是管理者（1 小时）
+### 管理者路径（1 小时）
 
 1. 本仓库 [onboarding.md](onboarding.md) 的 5 分钟版（5 分钟）
 2. 本仓库 [compliance-playbook.md](compliance-playbook.md)（30 分钟）
 3. 本仓库 [audit-checklist.md](audit-checklist.md) 的发布前检查（10 分钟）
 4. OpenChain 标准概览（15 分钟）
 
-### 如果你要写自己的协议（谨慎）
+### 自拟协议（谨慎）
 
 先读：
 
-1. [OSI 开源定义](https://opensource.org/osd) —— 你的协议算不算开源
-2. 本仓库 [model-licenses.md](model-licenses.md) —— 自拟协议的坑
+1. [OSI 开源定义](https://opensource.org/osd) —— 协议是否符合开源定义
+2. 本仓库 [model-licenses.md](model-licenses.md) —— 自拟协议的风险点
 3. 本仓库 [agpl-vs-others.md](agpl-vs-others.md) —— 已有方案的取舍
 
-**强烈建议：不要自拟。** 用现成文本。自拟协议的解释风险远高于它带来的灵活性。
+**强烈建议不自行拟定。** 应采用现成文本。自拟协议的解释风险远高于其带来的灵活性。
 
 ## 相关文件
 

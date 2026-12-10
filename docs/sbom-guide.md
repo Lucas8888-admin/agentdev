@@ -1,7 +1,7 @@
 # SBOM 实操指南
 
 > SBOM（Software Bill of Materials，软件物料清单）是开源合规的基础设施。
-> 没有 SBOM，你无法回答「我们用了什么」，也就无法回答「我们是否合规」。
+> 缺少 SBOM 时，「使用了哪些组件」与「是否合规」两个问题均无法回答。
 
 ## 目录
 
@@ -22,20 +22,20 @@
 
 | 问题 | 没有 SBOM 时的答案 |
 |---|---|
-| 我们用了哪些开源组件？ | 「大概有几百个吧」 |
-| 这些组件是什么许可证？ | 「主要是 MIT 吧」 |
-| 有没有禁止使用的许可证？ | 「应该没有」 |
+| 我们用了哪些开源组件？ | 「大致有数百个」 |
+| 这些组件是什么许可证？ | 「以 MIT 为主」 |
+| 有没有禁止使用的许可证？ | 「应当没有」 |
 
-**这三个答案在尽调、审计、诉讼中都是零分。**
+**上述三个答案在尽调、审计与诉讼中均不足以采信。**
 
 ### SBOM 的实际用途
 
-1. **合规审计** —— 快速筛出 AGPL/GPL 组件
-2. **漏洞响应** —— Log4Shell 这类事件爆发时，5 分钟内定位影响范围
-3. **并购尽调** —— 买方必查项
-4. **客户问询** —— 金融、医疗、政企客户常要求提供
-5. **投标文件** —— 越来越多标书要求附 SBOM
-6. **供应链安全** —— 监管要求（如美国 EO 14028，中国等保）
+1. **合规审计**：快速筛出 AGPL/GPL 组件
+2. **漏洞响应**：Log4Shell 一类事件发生时，可在 5 分钟内定位影响范围
+3. **并购尽调**：买方必查项
+4. **客户问询**：金融、医疗与政企客户常要求提供
+5. **投标文件**：越来越多标书要求附 SBOM
+6. **供应链安全**：监管要求（如美国 EO 14028、中国等保）
 
 ---
 
@@ -43,11 +43,11 @@
 
 | 格式 | 标准 | 特点 | 推荐场景 |
 |---|---|---|---|
-| **CycloneDX** | OWASP | 轻量、JSON/XML、生态好 | **推荐**，最通用 |
+| **CycloneDX** | OWASP | 轻量、JSON/XML、生态成熟 | **推荐**，通用性最强 |
 | **SPDX** | Linux Foundation | ISO/IEC 5962 国际标准 | 需要 ISO 认证时 |
 | **SWID** | ISO/IEC 19770-2 | 标签式 | 商业软件分发 |
 
-**建议**：默认用 **CycloneDX JSON**，需要 ISO 标准时用 **SPDX**。
+**建议**：默认采用 **CycloneDX JSON**；需要 ISO 标准时采用 **SPDX**。
 
 ### CycloneDX 最小示例
 
@@ -85,9 +85,9 @@
 
 **关键字段**：
 
-- `licenses[].license.id` —— 必须是 SPDX 标识符
-- `purl` —— 包的唯一标识（Package URL）
-- `version` —— 精确版本，不能用范围
+- `licenses[].license.id`：须为 SPDX 标识符
+- `purl`：包的唯一标识（Package URL）
+- `version`：精确版本，不得使用版本范围
 
 ---
 
@@ -100,7 +100,7 @@
 | **syft** | 多语言 + 容器镜像 + 文件系统 | **首选**，单二进制，无需运行时 |
 | **cdxgen** | 多语言 + 容器 | CycloneDX 官方工具 |
 | **trivy** | 镜像 + 文件系统 + SBOM | 兼做漏洞扫描 |
-| **fossa** | 多语言 | 商业，合规能力强 |
+| **fossa** | 多语言 | 商业产品，合规能力较强 |
 
 ### 安装 syft
 
@@ -137,7 +137,7 @@ npx @cyclonedx/cyclonedx-npm --output-file sbom.json
 syft dir:. -o cyclonedx-json=sbom.json
 ```
 
-**注意**：`package-lock.json` 必须入库，否则无法解析传递依赖。
+**注意**：`package-lock.json` 须纳入版本库，否则无法解析传递依赖。
 
 ### Python
 
@@ -159,7 +159,7 @@ go version -m ./binary      # 从二进制读取
 syft dir:. -o cyclonedx-json=sbom.json
 ```
 
-Go 的优势是依赖信息**编译进二进制**，可直接从产物提取。
+Go 的特点在于依赖信息**编译进二进制**，可直接从产物中提取。
 
 ### Java / Maven / Gradle
 
@@ -188,7 +188,7 @@ dpkg-query -W -f='${Package} ${Version}\n' > deps.txt
 syft dir:. -o cyclonedx-json=sbom.json
 ```
 
-C/C++ 是最难的 —— 没有标准依赖管理，需要额外记录静态链接的库。
+C/C++ 的难度最高：缺少标准依赖管理机制，须额外记录静态链接的库。
 
 ### 容器镜像
 
@@ -196,7 +196,7 @@ C/C++ 是最难的 —— 没有标准依赖管理，需要额外记录静态链
 syft registry:ghcr.io/org/app:1.2.3 -o cyclonedx-json=sbom.json
 ```
 
-**推荐做法**：从**最终镜像**生成 SBOM，而不是从源码目录 —— 镜像里才是实际分发的内容。
+**推荐做法**：从**最终镜像**生成 SBOM，而非从源码目录生成；实际分发的内容以镜像为准。
 
 ---
 
@@ -222,7 +222,7 @@ syft registry:ghcr.io/org/app:1.2.3 -o cyclonedx-json=sbom.json
 | 缺失 | 后果 |
 |---|---|
 | 无许可证字段 | 无法判断合规性 |
-| 版本写成范围（`^1.2.0`） | 无法确定实际版本 |
+| 版本写作范围（`^1.2.0`） | 无法确定实际版本 |
 | 只含直接依赖 | 漏掉 90% 的传递依赖 |
 | 从源码目录生成而非镜像 | 与实际分发内容不符 |
 | 未记录系统库 | 遗漏 C/C++ 依赖 |
@@ -317,41 +317,41 @@ artifacts/
     └── compliance-record.md
 ```
 
-**不要只存在 CI 的临时存储里** —— CI 的 artifact 通常 90 天过期。
+**不应仅存放于 CI 的临时存储**：CI artifact 通常 90 天过期。
 
 ---
 
 ## 常见问题
 
 **Q：SBOM 要多细？**
-A：能回答「这个组件是什么版本、什么许可证」即可。不需要列出每个源文件。
+A：能够回答「该组件为何版本、持何许可证」即可，无需列出每个源文件。
 
 **Q：要不要包含开发依赖？**
-A：**分发产物用生产依赖，源码包用全部依赖**。两者分开生成。
+A：**分发产物采用生产依赖，源码包采用全部依赖**，两者分开生成。
 
 **Q：系统库怎么处理？**
-A：容器镜像扫描会自动包含。裸机部署需手工记录 `dpkg -l` 或 `rpm -qa`。
+A：容器镜像扫描会自动包含；裸机部署须手工记录 `dpkg -l` 或 `rpm -qa`。
 
 **Q：SBOM 会不会泄露商业机密？**
-A：SBOM 只列组件名与版本，不含你的代码。但可能暴露技术栈，敏感项目可只对客户提供。
+A：SBOM 仅列组件名称与版本，不包含自有代码；但可能暴露技术栈，敏感项目可仅向客户提供。
 
 **Q：许可证字段写 `NOASSERTION` 怎么办？**
-A：必须逐个查明。查不到就视为「保留全部权利」，不可使用。
+A：须逐个查明；无法查明者视为「保留全部权利」，不得使用。
 
 **Q：一个组件有多个许可证怎么写？**
-A：全部列出。多个许可证通常表示「任选其一」（OR）或「必须同时满足」（AND），需在 `expression` 字段中表达。
+A：全部列出。多个许可证通常表示「任选其一」（OR）或「须同时满足」（AND），须在 `expression` 字段中表达。
 
 **Q：要不要把 SBOM 提交到 git？**
-A：不必要，且会让仓库膨胀。放 CI artifact 或 release 附件即可。
+A：不必要，且会导致仓库膨胀；可存放于 CI artifact 或 release 附件。
 
 **Q：多久更新一次？**
-A：每次发布更新。日常开发可每周生成一次做趋势监控。
+A：每次发布时更新；日常开发可每周生成一次，用于趋势监控。
 
 ---
 
 ## 相关文件
 
-- [release-process.md](release-process.md) —— 发布流程中的合规步骤
-- [audit-checklist.md](audit-checklist.md) —— 审计清单
-- [dependency-policy.md](dependency-policy.md) —— 依赖引入政策
-- [licensing-matrix.md](licensing-matrix.md) —— 许可证兼容性
+- [release-process.md](release-process.md)：发布流程中的合规步骤
+- [audit-checklist.md](audit-checklist.md)：审计清单
+- [dependency-policy.md](dependency-policy.md)：依赖引入政策
+- [licensing-matrix.md](licensing-matrix.md)：许可证兼容性

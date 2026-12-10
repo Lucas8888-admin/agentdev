@@ -7,10 +7,10 @@
 | Resource | Notes |
 |---|---|
 | ★ [GNU AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) | The authoritative text |
-| ★ [GNU GPL FAQ](https://www.gnu.org/licenses/gpl-faq.html) | FSF's answers; many specific questions are covered here |
+| ★ [GNU GPL FAQ](https://www.gnu.org/licenses/gpl-faq.html) | FSF answers; many specific questions are addressed there |
 | [GNU license list](https://www.gnu.org/licenses/license-list.html) | Compatibility guidance |
 | [SPDX License List](https://spdx.org/licenses/) | Standard identifiers |
-| [OSI approved licenses](https://opensource.org/licenses) | What counts as open source |
+| [OSI approved licenses](https://opensource.org/licenses) | The criteria for open source |
 | [Open Source Definition](https://opensource.org/osd) | The ten criteria |
 | [Open Source AI Definition](https://opensource.org/ai/open-source-ai-definition) | OSAID for models |
 
@@ -35,7 +35,7 @@
 | ★ [CycloneDX specification](https://cyclonedx.org/specification/overview/) | Lighter SBOM format |
 | [OpenChain](https://www.openchainproject.org/) | Compliance management standard for large organizations |
 | [CISA SBOM](https://www.cisa.gov/sbom) | US government SBOM guidance |
-| [NTIA SBOM minimum elements](https://www.ntia.gov/page/software-bill-materials) | What an SBOM must contain |
+| [NTIA SBOM minimum elements](https://www.ntia.gov/page/software-bill-materials) | The mandatory content of an SBOM |
 
 ## Chinese law
 
@@ -78,7 +78,7 @@
 |---|---|---|
 | **MySQL** | GPL + commercial | The classic dual-licensing model |
 | **Qt** | LGPL + commercial | Dual licensing for a library |
-| **MongoDB** | SSPL | Why the community pushed back |
+| **MongoDB** | SSPL | The reasons for community opposition |
 | **Elasticsearch** | Apache → Elastic → AGPL | The cost of repeated relicensing |
 | **Redis** | BSD → RSAL/SSPL → AGPL | Responding to cloud free-riding |
 | **HashiCorp** | MPL → BUSL | An aggressive commercialization path |
@@ -97,7 +97,7 @@
 4. [faq.en.md](faq.en.md) (30 min)
 
 ### Lawyer (4 hours)
-1. Read [../../LICENSE](../agpl-text.md) end to end (60 min)
+1. Read [../../LICENSE](../agpl-text.md) in full (60 min)
 2. [agpl-guide.en.md](agpl-guide.en.md) (60 min)
 3. [china-law.en.md](china-law.en.md) (40 min)
 4. The four Chinese judgments (60 min)
@@ -109,10 +109,11 @@
 3. [audit-checklist.en.md](audit-checklist.en.md) pre-launch section (10 min)
 4. OpenChain overview (15 min)
 
-### Writing your own license (be careful)
-1. [Open Source Definition](https://opensource.org/osd) — is it still open source?
+### Drafting a custom license (caution advised)
+1. [Open Source Definition](https://opensource.org/osd) — whether the result still qualifies as open source
 2. [model-licenses.en.md](model-licenses.en.md) — the pitfalls of custom licenses
 3. [agpl-vs-others.en.md](agpl-vs-others.en.md) — trade-offs of existing options
 
-**Strong recommendation: don't write your own.** Use an existing text. The
-interpretation risk of a custom license far exceeds the flexibility it buys.
+**Strong recommendation: no custom license should be drafted.** An existing text is used
+instead. The interpretation risk of a custom license far exceeds the flexibility that it
+provides.

@@ -11,7 +11,7 @@ L3 Capability — can we execute it
 L4 Risk     — what latent problems exist
 ```
 
-## L1 — Outcome metrics
+## L1: outcome metrics
 
 | ID | Metric | Definition | Target |
 |---|---|---|---|
@@ -24,18 +24,18 @@ L4 Risk     — what latent problems exist
 
 **M1 is the only veto metric.**
 
-## L2 — Process metrics
+## L2: process metrics
 
 | ID | Metric | Definition | Target |
 |---|---|---|---|
 | M7 | SBOM freshness | Days since the latest SBOM | **≤ 30 days** (active), ≤ 90 (maintained) |
 | M8 | Pre-release check rate | Releases with a check record / total releases | **100%** |
 | M9 | PR dependency disclosure rate | PRs with a completed dependency table / PRs changing dependencies | **≥ 95%** |
-| M10 | CI blocks | Number of PRs blocked by the license check | Not lower is better — **zero may mean the gate isn't working** |
+| M10 | CI blocks | Number of PRs blocked by the license check | A lower count is not better: **zero may indicate a failing gate** |
 | M11 | Mean remediation time | Days from discovery to completion | **≤ 14 days** (P1), ≤ 3 (P0) |
 | M12 | Vendor SBOM rate | Vendors providing an SBOM / software vendors | **≥ 90%** |
 
-## L3 — Capability metrics
+## L3: capability metrics
 
 | ID | Metric | Definition | Target |
 |---|---|---|---|
@@ -45,7 +45,7 @@ L4 Risk     — what latent problems exist
 | M16 | Assessment completeness | Records with all fields (basis, architecture, conclusion, signature, review date) / total | **≥ 95%** |
 | M17 | Archive completeness | Releases with a full archive (SBOM + source + build notes + record) / total | **100%** |
 
-## L4 — Risk metrics
+## L4: risk metrics
 
 | ID | Metric | Definition | Target |
 |---|---|---|---|
@@ -115,9 +115,9 @@ echo "total components:             $(jq '.components | length' "$sbom")"
 └──────────────────────────────────────────────────────┘
 ```
 
-**Principle**: red lines on top, trends in the middle, actions at the bottom.
+**Layout principle**: red lines at the top, trends in the middle, actions at the bottom.
 
-## Targets by year
+## Annual targets
 
 ### Year 1
 
@@ -132,19 +132,21 @@ echo "total components:             $(jq '.components | length' "$sbom")"
 | M15 training | 60% | 90% |
 
 ### Year 2
-Shift from "reaching target" to "sustaining": red lines stay at zero, health metrics
-stable, trends flat.
+The emphasis shifts from attaining the targets to sustaining them: red lines remain at
+zero, health metrics remain stable, trends remain flat.
 
 ## FAQ
 
-**Too many metrics?** Start with M1, M2, M4, M7 — they cover 80% of the risk.
+**Is the metric count excessive?** Begin with M1, M2, M4 and M7, which cover 80% of the
+risk.
 
-**Is M10 = 0 good?** Not necessarily; the gate may not be working. Look at the ratio
-of blocks that got fixed.
+**Is M10 = 0 a favourable result?** Not necessarily; the gate may not be working. The
+proportion of blocked PRs that were subsequently remediated is to be examined.
 
-**Do small teams need all of these?** No. Track M1, M4, M7 only.
+**Do small teams require all of these metrics?** No. Only M1, M4 and M7 need be tracked.
 
-**Won't metrics encourage gaming?** If used to evaluate individuals, yes. **Use them to
-spot trends.** State the purpose explicitly.
+**Do metrics encourage gaming?** Where they are used to evaluate individuals, yes.
+**They are to be used to identify trends.** The purpose is to be stated explicitly.
 
-**How often?** Red lines in real time (alerting); the rest monthly.
+**At what frequency are metrics collected?** Red lines in real time (alerting); the
+remainder monthly.

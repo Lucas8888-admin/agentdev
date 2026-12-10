@@ -1,6 +1,6 @@
 # Template: Third-Party Notices
 
-> Ship with the distributed artifact. Suggested filename: `THIRD_PARTY_NOTICES.md`
+> Distributed with the artifact. Suggested filename: `THIRD_PARTY_NOTICES.md`
 > or `NOTICE`.
 
 ````markdown
@@ -78,10 +78,12 @@ jq -r '.components[] | "\(.name)\t\(.version)\t\(.licenses[0].license.id // "UNK
   sbom.json | sort -u
 ```
 
-For key components (AGPL/GPL/LGPL), add manually: copyright line, project URL, whether
-modified, and the **full license text**.
+For key components (AGPL/GPL/LGPL), the following should be added manually: the
+copyright line, the project URL, whether the component was modified, and the **full
+license text**.
 
-**Attaching the full text is required** — writing "MIT" alone is not enough.
+**Attachment of the full text is required**; the license identifier alone is
+insufficient.
 
 ## Requirements by license
 
@@ -90,7 +92,7 @@ modified, and the **full license text**.
 | MIT / BSD / ISC | Copyright notice + full license text |
 | Apache-2.0 | Copyright + license + **NOTICE file** (if present) |
 | MPL-2.0 | Notices + MPL notice on modified files |
-| LGPL | Notices + a way to replace the library |
+| LGPL | Notices + a means of replacing the library |
 | GPL / AGPL | Notices + Corresponding Source |
 
 ## Checklist

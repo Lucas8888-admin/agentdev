@@ -1,7 +1,7 @@
 # 模板：合规通知函
 
 > 用途：发现他人违反 AGPL-3.0 时发出。
-> **语气要专业，不要威胁。** 大多数违规是无知，不是恶意。
+> 语气应专业，不得含威胁性表述。多数违规系因不知情，而非恶意。
 
 ---
 
@@ -10,9 +10,9 @@
 ```
 主题：[合规通知] 关于 <产品名> 使用 <项目名> 的 AGPL-3.0 合规问题
 
-您好，
+敬启者：
 
-我们是 <项目名>（<仓库地址>）的维护者。我们注意到 <产品名>
+我方为 <项目名>（<仓库地址>）的维护者。经核查，<产品名>
 （<URL>）使用了本项目的代码，但未按 GNU Affero General Public
 License v3.0 的要求履行相应义务。
 
@@ -27,28 +27,29 @@ License v3.0 的要求履行相应义务。
 
 ## 相关条款
 
-- AGPL-3.0 第 13 条：若修改版通过网络支持远程用户交互，须向该用户
+- AGPL-3.0 第 13 条：若修改版通过网络支持远程用户交互，须向该等用户
   显著提供获取对应源码的机会。
 - AGPL-3.0 第 6 条：分发目标代码时须提供机器可读的对应源码。
 
-## 我们希望的处理
+## 请求采取的措施
 
-我们愿意以合作方式解决。请在收到本通知后 30 日内采取以下任一措施：
+我方愿以合作方式解决上述问题。接收方应于收到本通知后 30 日内采取
+下列任一措施：
 
 1. **按 AGPL-3.0 要求提供完整对应源代码**（推荐）；
-2. **与我们联系购买商业授权**（如无法开源）；
+2. **联系我方取得商业授权**（如无法开源）；
 3. **停止使用本项目**。
 
-若您已采取上述任一行动，请回复告知，我们会及时确认。
+采取上述任一措施后，应回复告知，我方将及时确认。
 
-如果您认为我们的观察有误，欢迎说明具体情况，我们乐意核实。
+如认为上述观察有误，请说明具体情况，我方愿予核实。
 
 ## 说明
 
-依据 AGPL-3.0 第 8 条，若这是您首次收到我们的违规通知，且在 30 日内
-改正，您的许可将永久恢复。
+依据 AGPL-3.0 第 8 条，若系首次收到我方的违规通知，且在 30 日内
+改正，许可将永久恢复。
 
-我们更希望看到合规使用，而不是终止授权。
+我方更希望看到合规使用，而非终止授权。
 
 此致
 
@@ -65,7 +66,7 @@ License v3.0 的要求履行相应义务。
 ```
 Subject: [Compliance Notice] AGPL-3.0 compliance of <product> regarding <project>
 
-Hello,
+To whom it may concern,
 
 We are the maintainers of <project> (<repo URL>). We have noticed that
 <product> (<URL>) uses code from our project without fulfilling the
@@ -84,15 +85,15 @@ obligations of the GNU Affero General Public License v3.0.
 ## Relevant provisions
 
 - AGPL-3.0 Section 13: if a modified version supports remote interaction
-  over a network, you must offer users the opportunity to receive the
-  Corresponding Source prominently.
-- AGPL-3.0 Section 6: when conveying object code, you must convey the
-  machine-readable Corresponding Source.
+  over a network, the Corresponding Source must be offered to those users
+  prominently.
+- AGPL-3.0 Section 6: when conveying object code, the machine-readable
+  Corresponding Source must be conveyed.
 
 ## Requested action
 
-We would prefer to resolve this cooperatively. Please take one of the
-following actions within 30 days:
+We would prefer to resolve this matter cooperatively. The recipient should
+take one of the following actions within 30 days:
 
 1. Provide the complete Corresponding Source as required by AGPL-3.0
    (preferred);
@@ -100,15 +101,16 @@ following actions within 30 days:
    feasible);
 3. Cease use of our project.
 
-Please reply to confirm once you have taken action. We will verify promptly.
+A reply confirming the action taken would be appreciated; we will verify
+promptly.
 
-If you believe our observations are incorrect, please let us know the
-details — we are happy to review.
+If the observations above are believed to be incorrect, please provide the
+details; we are glad to review them.
 
 ## Note
 
-Under AGPL-3.0 Section 8, if this is your first notice of violation from
-us and you cure the violation within 30 days, your license is permanently
+Under AGPL-3.0 Section 8, if this is the first notice of violation from us
+and the violation is cured within 30 days, the license is permanently
 reinstated.
 
 We would much rather see compliant use than termination.
@@ -125,19 +127,19 @@ Maintainer of <project>
 
 ## 发送前检查
 
-- [ ] 事实准确（有证据，不是推测）
+- [ ] 事实准确（有证据支持，非推测）
 - [ ] 引用了正确条款
-- [ ] 给出了明确的整改期限
+- [ ] 载有明确的整改期限
 - [ ] 保留了发送记录与时间戳
-- [ ] 没有威胁性语言
-- [ ] 提供了沟通渠道
+- [ ] 不含威胁性语言
+- [ ] 载有沟通渠道
 
 ## 发送后
 
 | 时间 | 动作 |
 |---|---|
-| 7 天 | 若无回复，发一次提醒 |
-| 30 天 | 若未整改，升级（平台投诉 / 律师函） |
+| 7 天 | 若无回复，发送一次提醒 |
+| 30 天 | 若未整改，升级处置（平台投诉 / 律师函） |
 | 任何时候 | 若对方回复，进入协商 |
 
-**保留所有沟通记录** —— 将来诉讼时是重要证据。
+**须保留全部沟通记录**，其于将来诉讼中构成重要证据。

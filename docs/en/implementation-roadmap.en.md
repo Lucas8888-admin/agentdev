@@ -1,11 +1,11 @@
 # Implementation Roadmap (English)
 
-> 90 days from "no process at all" to a working compliance system.
+> A 90-day path from the absence of any process to a functioning compliance system.
 > Chinese original: [../implementation-roadmap.md](../implementation-roadmap.md).
 
 ## Phase 0 — Baseline (week 1)
 
-**Goal**: understand where you are. **Don't change anything yet.**
+**Goal**: establishment of the current position. No change is made at this stage.
 
 | # | Action | Output |
 |---|---|---|
@@ -16,12 +16,13 @@
 | 5 | Check source-provision status | Status note |
 | 6 | Check whether an owner exists | Org status |
 
-**Acceptance**: you can answer three questions — which copyleft components do we use;
-are there denied licenses; when we distribute or offer a service, do we provide source?
+**Acceptance criterion**: the organization is able to answer three questions: which
+copyleft components are in use; whether denied licenses are present; and whether source is
+provided when the software is distributed or offered as a service.
 
-**Effort**: about 3 person-days.
+**Effort**: approximately 3 person-days.
 
-## Phase 1 — Stop the bleeding (weeks 2–4)
+## Phase 1 — Containment of immediate risk (weeks 2–4)
 
 Priorities:
 
@@ -41,12 +42,13 @@ P3: dead links → fix now + add monitoring
 | 5 | Appoint a compliance owner | Management |
 | 6 | Build the component inventory | Compliance |
 
-**Acceptance**: scan shows zero D-class licenses; spot-check three services and every
-source endpoint opens; monitoring alerts fire.
+**Acceptance criteria**: the scan reports zero D-class licenses; a spot-check of three
+services confirms that every source endpoint opens; and monitoring alerts are raised.
 
-## Phase 2 — Build process (weeks 5–8)
+## Phase 2 — Process construction (weeks 5–8)
 
-**Goal**: make compliance part of the process, not something people must remember.
+**Goal**: compliance is embedded in the process rather than dependent on individual
+recollection.
 
 | # | Action | Output |
 |---|---|---|
@@ -57,10 +59,10 @@ source endpoint opens; monitoring alerts fire.
 | 5 | Add open source clauses to procurement contracts | Contract template |
 | 6 | Run one company-wide briefing | Training record |
 
-**Keep the policy to five pages**: scope; license classes (A/B/C/D); approval flow;
+**The policy is limited to five pages**: scope; license classes (A/B/C/D); approval flow;
 owner; violations. Template: [templates/corporate-policy.md](../templates/corporate-policy.md).
 
-## Phase 3 — Automate (weeks 9–12)
+## Phase 3 — Automation (weeks 9–12)
 
 | # | Action | Tool |
 |---|---|---|
@@ -71,66 +73,67 @@ owner; violations. Template: [templates/corporate-policy.md](../templates/corpor
 | 5 | Source link monitoring | monitoring system |
 | 6 | Vulnerability scanning tied to the SBOM | trivy / grype |
 
-**Acceptance** — all four must pass:
-- Deliberately commit a GPL-2.0-only dependency → CI blocks it
-- Deliberately commit a fake secret → CI blocks it
+**Acceptance criteria**. All four conditions must be satisfied:
+- A GPL-2.0-only dependency is deliberately committed → CI blocks it
+- A fake secret is deliberately committed → CI blocks it
 - The release process produces a source package automatically
-- Breaking a source link triggers an alert
+- A broken source link triggers an alert
 
-**If these four fail, automation isn't done.**
+**Where any of these four conditions fails, the automation work is not complete.**
 
 Reference: [`.github/workflows/license-check.yml`](https://github.com/Lucas8888-admin/agentdev/blob/main/.github/workflows/license-check.yml).
 
-## Phase 4 — Systematize (months 3–6)
+## Phase 4 — Systematization (months 3–6)
 
-- Cover all product lines, not just the pilot
-- Build and close out a historical issue log
+- Coverage of all product lines, not only the pilot
+- Construction and closure of a historical issue log
 - Vendor management (onboarding, acceptance, audit)
 - M&A diligence process
 - Annual audit cadence
 - Ongoing training
 
-**Acceptance**: within one business day you can produce, for any product: its SBOM, the
-assessment record for any copyleft component, the source package for any version, and
-the policy plus owner list.
+**Acceptance criterion**: within one business day, the following can be produced for any
+product: its SBOM, the assessment record for any copyleft component, the source package for
+any version, and the policy together with the owner list.
 
-**That is exactly what diligence will ask for.**
+**These are precisely the items requested in due diligence.**
 
 ## Paths by starting point
 
-### A. Nothing in place (most common)
-Phase 0 (1 product) → Phase 1 → Phase 2 → Phase 3 → roll out over 3–6 months.
+### A. No process in place (most common)
+Phase 0 (one product) → Phase 1 → Phase 2 → Phase 3 → rollout over 3–6 months.
 
 ### B. SBOM exists, no process
-Skip to Phase 2. Focus on policy, checklists, and a named owner.
+Proceed directly to Phase 2. The focus is the policy, the checklists, and a named owner.
 
-### C. Already received a complaint
-Immediately: stop the violation, preserve evidence, involve legal. Remediate within 30
-days, then run Phase 0 onward with higher priority. See
+### C. Complaint already received
+Immediate steps: stop the violation, preserve evidence, and involve legal. Remediation is
+completed within 30 days; Phase 0 onwards is then executed at higher priority. Refer to
 [templates/incident-response.md](../templates/incident-response.md).
 
 ### D. Fundraising or M&A
-Weeks 1–2: full baseline. Weeks 3–4: stop the bleeding. Weeks 5–8: complete the file.
-Weeks 9–12: mock diligence. See [merger-due-diligence.en.md](merger-due-diligence.en.md).
+Weeks 1–2: full baseline. Weeks 3–4: containment. Weeks 5–8: completion of the
+documentation set. Weeks 9–12: mock due diligence. Refer to
+[merger-due-diligence.en.md](merger-due-diligence.en.md).
 
 ## Seven common blockers
 
 | Blocker | Fix |
 |---|---|
-| No dedicated staff | Assign a 0.2 FTE owner; embed checks into existing process |
-| Engineering resistance | Automate it — machines block, people don't argue |
-| Legal doesn't understand the tech | Give them [architecture-patterns.en.md](architecture-patterns.en.md) |
-| Legacy debt is huge | Only process what is still distributed or served |
-| The SBOM is inaccurate | Generate from the final artifact, not the source tree |
-| Source links keep dying | Ship the source in the release process, not on a separate page |
-| Leadership doesn't care | Give them the number: worst case is a product line shut down |
+| No dedicated staff | Assign a 0.2 FTE owner; embed checks into the existing process |
+| Engineering resistance | Automation performs the block; no argument arises |
+| Limited legal understanding of the technology | Provide [architecture-patterns.en.md](architecture-patterns.en.md) |
+| Extensive legacy debt | Process only what is still distributed or served |
+| Inaccurate SBOM | Generate from the final artifact, not the source tree |
+| Recurring source link failures | Ship the source in the release process, not on a separate page |
+| Limited leadership engagement | Present the figure: the worst case is a discontinued product line |
 
 ## One-page plan
 
 | Phase | Weeks | Key actions | Deliverables | Owner |
 |---|---|---|---|---|
 | 0 | 1 | Baseline one product | SBOM + risk list | |
-| 1 | 2–4 | Stop the bleeding | Denied licenses at zero + monitoring | |
-| 2 | 5–8 | Build process | Policy + checklists + training | |
-| 3 | 9–12 | Automate | CI + scripts | |
-| 4 | 3–6 mo | Roll out | Full SBOM + inventory | |
+| 1 | 2–4 | Containment of immediate risk | Denied licenses at zero + monitoring | |
+| 2 | 5–8 | Process construction | Policy + checklists + training | |
+| 3 | 9–12 | Automation | CI + scripts | |
+| 4 | 3–6 mo | Rollout | Full SBOM + inventory | |

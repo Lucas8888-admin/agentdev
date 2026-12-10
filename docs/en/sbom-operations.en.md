@@ -2,28 +2,28 @@
 
 > Chinese original: [../sbom-operations.md](../sbom-operations.md).
 
-An SBOM is the shared substrate for license compliance and vulnerability response, but the two uses want different fields: license decisions need `license` (ideally an SPDX identifier), vulnerability matching needs `purl` plus an exact version. One file serves both if the generator knows what downstream will do.
+An SBOM is the shared substrate for license compliance and vulnerability response, but the two uses require different fields: license decisions require `license` (ideally an SPDX identifier), while vulnerability matching requires `purl` together with an exact version. A single file serves both purposes if the generator anticipates what downstream consumers will do.
 
-This page covers producing a consumable SBOM and what consumers need. Tool basics, fields and retention are in the [SBOM guide](sbom-guide.en.md) and [SBOM policy](sbom-policy.en.md); the attack surface is in [Supply chain security](supply-chain-security.en.md).
+This page addresses the production of a consumable SBOM and the requirements of its consumers. Tool basics, fields and retention are covered in the [SBOM guide](sbom-guide.en.md) and [SBOM policy](sbom-policy.en.md); the attack surface is addressed in [Supply chain security](supply-chain-security.en.md).
 
-Readers: release-pipeline engineers, compliance staff answering questionnaires and filings, and anyone asked for "the SBOM" without knowing which version to hand over.
+The intended readers are release-pipeline engineers, compliance staff responding to questionnaires and filings, and personnel asked for "the SBOM" without knowing which version to provide.
 
-## Two formats, different jobs
+## Two Formats, Different Functions
 
 | Dimension | SPDX | CycloneDX |
 |---|---|---|
 | Stewardship | Linux Foundation, ISO/IEC 5962; **legal and compliance** | OWASP; **security and supply chain** |
 | Serializations | JSON, YAML, tag-value, RDF | JSON, XML, protobuf |
-| License expressiveness | Strong: `licenseConcluded` versus `licenseDeclared`, SPDX expressions (`AND`/`OR`/`WITH`), `hasExtractedLicensingInfos` for non-standard terms | Adequate: `licenses` takes id or expression, simpler semantics |
-| Security ecosystem | Usable, but scanners and vulnerability platforms default to CycloneDX | Strong: scanners, trackers and VEX treat it as first class |
-| Toolchain | Good generation, weak consumption (matching) | Good at both, smoothest in containers and CI |
-| Choose when | A contract or regulator demands the ISO standard, or you need strict conclusions | Default; also when compliance and vulnerability response share a file |
+| License expressiveness | Strong: `licenseConcluded` versus `licenseDeclared`, SPDX expressions (`AND`/`OR`/`WITH`), `hasExtractedLicensingInfos` for non-standard terms | Adequate: `licenses` accepts an id or an expression; simpler semantics |
+| Security ecosystem | Usable, but scanners and vulnerability platforms default to CycloneDX | Strong: scanners, trackers and VEX treat it as a first-class format |
+| Toolchain | Good generation, weak consumption (matching) | Good at both; most straightforward in containers and CI |
+| Choose when | A contract or regulator requires the ISO standard, or strict conclusions are required | The default; also where compliance and vulnerability response share one file |
 
-**Generate CycloneDX, add SPDX when asked.** Both derive from the same facts, so conversion is cheap; the real cost is incomplete facts, which no format fixes.
+**Generate CycloneDX and add SPDX on request.** Both derive from the same facts, so conversion is inexpensive; the real cost lies in incomplete facts, which no format can remedy.
 
-One trap: `licenseConcluded` and `licenseDeclared` can differ; audits read the first, due diligence reads both.
+One pitfall: `licenseConcluded` and `licenseDeclared` may differ; audits read the former, due diligence reads both.
 
-## Generation: tools, flags, runtime boundary
+## Generation: Tools, Flags, Runtime Boundary
 
 ```bash
 # syft: one binary, many languages, images, filesystems
@@ -36,26 +36,26 @@ cdxgen -o sbom.cdx.json --spec-version 1.6
 cdxgen -t python -o sbom-py.cdx.json
 ```
 
-Prefer **syft for container images** (it scans layers, so you get what ships) and **cdxgen for per-language detail**. Run both and diff to find an SBOM that does not match reality.
+**syft is preferred for container images** (it scans layers, so the result reflects what ships), and **cdxgen for per-language detail**. Running both and comparing the outputs reveals an SBOM that does not match reality.
 
 | Artifact | Include | Exclude |
 |---|---|---|
 | Distributed binary or image | Runtime dependencies, system libraries | Test frameworks, build tools, linters |
-| Source package (AGPL duty) | Everything needed to build it | Can be omitted, but say so |
+| Source package (AGPL duty) | Everything needed to build it | May be omitted, but say so |
 | SaaS deployment | Dependencies of the deployed image | Tooling on developer machines |
 
-Never filter after generation: rules drift, and you cannot prove an excluded component is absent. Install runtime dependencies only, then scan:
+Filtering after generation is prohibited: rules drift, and the absence of an excluded component cannot be proved. Install runtime dependencies only, then scan:
 
 ```bash
 npm ci --omit=dev
 syft dir:. -o cyclonedx-json=sbom-runtime.cdx.json
 ```
 
-Java sets `cyclonedx-maven-plugin`'s `includeScope` to `runtime`; Go embeds dependency data in the binary, so scan the artifact; Python scans the virtualenv. Dev dependencies go in a separate file for internal audit, **never** into what you deliver.
+For Java, `cyclonedx-maven-plugin`'s `includeScope` is set to `runtime`; Go embeds dependency data in the binary, so the artifact is scanned; Python requires a scan of the virtualenv. Development dependencies belong in a separate file for internal audit and **never** in the delivered SBOM.
 
-## Signing and distribution
+## Signing and Distribution
 
-An unsigned JSON in a release attachment is indistinguishable from one you generated, one someone forged, and one you forgot to update; in due diligence those differ entirely. Signing binds content to publisher identity, so downstream can say "this inventory came from that pipeline".
+An unsigned JSON in a release attachment is indistinguishable from one generated by the publisher, one forged by a third party, and one never updated; in due diligence these differ entirely. Signing binds the content to the publisher identity, so downstream can state that "this inventory came from that pipeline".
 
 ```bash
 # Sign SBOM and artifact
@@ -73,14 +73,14 @@ cosign verify-attestation --type cyclonedx \
 ```
 
 - **Bind the digest, not the tag.** `app:1.2.3` can be re-pushed to another image; a digest cannot.
-- **Verify with an identity constraint.** A valid signature alone accepts anything signed by anyone.
-- **Archive the signature with the SBOM.** Keep only the JSON and nobody can prove its origin later.
+- **Verify with an identity constraint.** A valid signature alone accepts anything signed by any party.
+- **Archive the signature with the SBOM.** If only the JSON is retained, its origin cannot be proved later.
 
-Distribute by recipient: release attachments for customers and regulators, image attestations for deployments, artifact metadata internally.
+Distribution depends on the recipient: release attachments for customers and regulators, image attestations for deployments, artifact metadata internally.
 
-## Consumption decides the field subset
+## Consumption Determines the Field Subset
 
-Five consumers read different slices. A missing field silently degrades to fuzzy name matching and false positives.
+Five consumers read different slices. A missing field degrades silently to fuzzy name matching and false positives.
 
 | Scenario | Fields needed | If missing |
 |---|---|---|
@@ -90,36 +90,36 @@ Five consumers read different slices. A missing field silently degrades to fuzzy
 | Customer questionnaire | Components, versions, licences, known-vulnerability dispositions | Hand-filled spreadsheets that drift |
 | Regulatory filing | Specified format and version, unique ids, signature | Rejected, resubmitted |
 
-- **Generate questionnaires from the SBOM.** A hand-filled form is wrong within three months, and nobody can prove it was right.
-- **Confirm the format version before filing.** SPDX and CycloneDX both version their schemas and filers pin one; set it with `--spec-version` rather than the tool default.
+- **Generate questionnaires from the SBOM.** A hand-filled form is inaccurate within three months, and its earlier accuracy cannot be demonstrated.
+- **Confirm the format version before filing.** SPDX and CycloneDX both version their schemas and filers pin one; the version is set with `--spec-version` rather than left to the tool default.
 
-## Shelf life
+## Shelf Life
 
-An SBOM describes inputs at build time. Three months later it drifts for four independent reasons:
+An SBOM describes inputs at build time. Three months later it has drifted for four independent reasons:
 
 | Cause | Symptom | Response |
 |---|---|---|
-| New vulnerabilities published | File unchanged, components now vulnerable | Keep the SBOM, **re-run matching**, do not regenerate |
-| Base image tag drift | `node:22` now points at a new digest | Reference images by digest, never tag |
-| Version drift without a lockfile | Same source builds different dependencies | Locked installs plus a lockfile assertion |
-| Upstream withdrawal or re-publication | The tarball behind a version changed | Record `integrity` hashes, alert on mismatch |
+| New vulnerabilities published | File unchanged; components now vulnerable | Keep the SBOM, **re-run matching**, do not regenerate |
+| Base image tag drift | `node:22` now points at a new digest | Reference images by digest, never by tag |
+| Version drift without a lockfile | The same source builds different dependencies | Locked installs plus a lockfile assertion |
+| Upstream withdrawal or re-publication | The tarball behind a version has changed | Record `integrity` hashes; alert on mismatch |
 
-**The SBOM is a historical fact; matching results are a present-tense judgement.** The first must not change, the second must be refreshed. Teams that conflate them regenerate on every CVE: slow, and it destroys evidence of what was installed.
+**The SBOM is a historical fact; matching results are a present-tense judgement.** The former must not change; the latter must be refreshed. Teams that conflate the two regenerate on every CVE, which is slow and destroys the evidence of what was installed.
 
-Two artifacts per release:
+Two artifacts are produced per release:
 
-- **One per release**, archived with the artifact, immutable, signed, for traceability and due diligence.
-- **One per image**, from the digest, attached as an attestation, for continuous matching.
+- **One per release**, archived with the artifact, immutable and signed, for traceability and due diligence.
+- **One per image**, derived from the digest and attached as an attestation, for continuous matching.
 
-Record each run's inputs — vulnerability database and timestamp — or you cannot explain a three-month-old "not affected".
+The inputs of each run (vulnerability database and timestamp) are recorded; otherwise a three-month-old "not affected" result cannot be explained.
 
-## VEX: separating "present" from "reachable"
+## VEX: Separating "Present" from "Reachable"
 
-VEX (Vulnerability Exploitability eXchange) answers not "does this component have a vulnerability" but "**is it exploitable in this product**".
+VEX (Vulnerability Exploitability eXchange) does not answer whether a component has a vulnerability; it answers whether that vulnerability **is exploitable in this product**.
 
 - **Not a claim of no vulnerabilities.** It edits no CVE and changes no version, only this product's judgement.
-- **Not a permanent exemption.** Change the version or the configuration and the judgement is void.
-- **Not self-certifying.** Auditors ask for the basis; a `not_affected` without one equals nothing written.
+- **Not a permanent exemption.** A change to the version or the configuration voids the judgement.
+- **Not self-certifying.** Auditors ask for the basis; a `not_affected` without one is equivalent to no record.
 
 | Basis | Meaning | Evidence |
 |---|---|---|
@@ -127,11 +127,11 @@ VEX (Vulnerability Exploitability eXchange) answers not "does this component hav
 | Vulnerable path unreachable | No call path reaches the function; feature flag off | Call-graph analysis, dynamic verification, review records |
 | Attacker cannot control input | Trusted internal source; no network; not compiled in | Deployment config, network policy, compiler flags |
 
-VEX status: `not_affected` needs a justification (component absent, vulnerable code absent, code off the execution path, attacker cannot control, mitigating controls); `under_investigation` is honest but temporary; `fixed` means upgraded or patched.
+VEX status: `not_affected` requires a justification (component absent, vulnerable code absent, code off the execution path, attacker cannot control, mitigating controls); `under_investigation` is accurate but temporary; `fixed` means upgraded or patched.
 
-Write VEX **only for vulnerabilities you are actually asked about**. Bulk `not_affected` for hundreds of CVEs is neither cheap nor credible, and auditors interrogate every line; the point is to record an assessment, not to zero out an alert count.
+VEX records are written **only for vulnerabilities that are actually asked about**. Bulk `not_affected` statements for hundreds of CVEs are neither inexpensive nor credible, and auditors interrogate every line; the purpose is to record an assessment, not to reduce an alert count to zero.
 
-## CI integration
+## CI Integration
 
 ```yaml
 on:
@@ -158,32 +158,32 @@ jobs:
       - run: gh release upload "${{ inputs.tag }}" sbom.cdx.json sbom.cdx.json.bundle
 ```
 
-- **Gate on fields, not component count.** "Components > 0" only catches total failure; a purl plus exact version keeps downstream working.
-- **Sign in the same job**, right after generation; passing files between jobs raises whether you signed what you generated.
-- **Fail closed.** Releasing when generation fails concedes that the inventory is optional.
+- **Gate on fields, not component count.** "Components > 0" detects only total failure; a purl plus an exact version keeps downstream processing functional.
+- **Sign in the same job**, immediately after generation; passing files between jobs raises the question whether the signed file is the generated file.
+- **Fail closed.** A release that proceeds after failed generation concedes that the inventory is optional.
 
-## Failure modes and checklist
+## Failure Modes and Checklist
 
 | Failure | Symptom | Root cause | Fix |
 |---|---|---|---|
-| Generated, never consumed | JSON nobody opens | Generation as compliance theatre | Wire matching into the pipeline |
+| Generated, never consumed | JSON that no one opens | Generation as compliance theatre | Wire matching into the pipeline |
 | Too coarse | Top-level dependencies only | Source-tree scan, wrong tool config | Generate from the artifact; validate counts |
 | Version drift | `^1.2.0`, or images by tag | Unlocked installs, tags not digests | `npm ci`, digests, CI lockfile assertion |
 | No purl | Names and versions only | Old tool, stripped fields | Validate after generation; fail on missing purl |
-| Unsigned | Bare JSON on a release page | "Internal only" assumption | Keyless signing costs almost nothing |
-| Mismatches the artifact | Test deps listed, none present | Wrong generation point | Generate from the artifact; split dev deps |
-| Stale | Frozen six months ago | Runs only at release | Generate per build, archive per digest |
+| Unsigned | Bare JSON on a release page | The "internal only" assumption | Keyless signing costs almost nothing |
+| Mismatches the artifact | Test dependencies listed, none present | Incorrect generation point | Generate from the artifact; split dev deps |
+| Stale | Frozen six months ago | Runs only at release | Generate per build; archive per digest |
 
 - [ ] SBOM generated from the **artifact** (image digest, binary, firmware), not the source tree
-- [ ] Every component has a `purl` and an exact `version`, no ranges
+- [ ] Every component has a `purl` and an exact `version`, with no ranges
 - [ ] Transitive dependencies complete, system libraries included
 - [ ] No `NOASSERTION` in license fields, or a per-component resolution record
 - [ ] One SBOM per release, archived with the artifact, retention covering the product lifetime
 - [ ] One SBOM per image, by digest, attached as an attestation
-- [ ] SBOM and artifact signed, signature bundles archived
+- [ ] SBOM and artifact signed; signature bundles archived
 - [ ] Release notes give the verification command with an identity constraint
 - [ ] CI gates on fields; a missing purl or version fails the build
 - [ ] A mechanism re-runs matching periodically and records the database and timestamp used
 - [ ] Unreachable vulnerabilities carry a VEX or equivalent record, re-evaluated per release
 
-Related: [SBOM guide](sbom-guide.en.md), [SBOM policy](sbom-policy.en.md), [supply chain security](supply-chain-security.en.md), [CVE response playbook](cve-response-playbook.en.md).
+Related documents: [SBOM guide](sbom-guide.en.md), [SBOM policy](sbom-policy.en.md), [supply chain security](supply-chain-security.en.md), [CVE response playbook](cve-response-playbook.en.md).

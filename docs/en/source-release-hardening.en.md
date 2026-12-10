@@ -2,42 +2,42 @@
 
 > Chinese original: [../source-release-hardening.md](../source-release-hardening.md).
 
-AGPL §13 requires you to offer the Corresponding Source to users who interact with your service over a network. Most teams implement this by flipping the internal repository to public — an action with no undo. From that click onward the code is globally readable, mirrorable, and indexable, regardless of what you decide next.
+AGPL §13 requires the Corresponding Source to be offered to users who interact with the service over a network. Most teams implement this by switching the internal repository to public, an action that cannot be undone. From that moment the code is globally readable, mirrorable, and indexable, regardless of any subsequent decision.
 
-This page is for the maintainer about to flip that switch, the engineer who owns the release pipeline, and the lawyer who signs off beforehand. It covers one thing: **removing what should not leave, before it leaves.** If the leak already happened, go to [Credential leak response](secret-leak-response.en.md) — that runs on a clock measured in minutes.
+This page addresses the maintainer about to make that change, the engineer who owns the release pipeline, and the lawyer who signs off beforehand. It covers one matter: **removing what should not leave, before it leaves.** Where a leak has already occurred, see [Credential leak response](secret-leak-response.en.md), which runs on a clock measured in minutes.
 
-The test for "should not leave" is not "looks sensitive". It is "once this is permanently readable, who is harmed, and when": internal topology drawn by someone else, credentials used for lateral movement, the customer list turned into a competitor's sales leads, staff targeted by social engineering.
+The test for "should not leave" is not "looks sensitive" but "once this is permanently readable, who is harmed, and when": internal topology drawn by another party, credentials used for lateral movement, the customer list converted into a competitor's sales leads, staff targeted by social engineering.
 
 ## Threat model: publication is irreversible
 
-Assume a public repository is readable forever. After a push, at least three places keep copies you cannot delete.
+A public repository should be assumed readable forever. After a push, at least three locations retain copies that cannot be deleted.
 
-**Forks and mirrors.** GitHub's fork network, event archives, source-archiving projects, and internal vendor mirrors keep old objects after your force-push. You delete a ref in your repository, not a commit on someone's disk; while anyone remembers the SHA, `git cat-file` still returns it from their clone.
+**Forks and mirrors.** GitHub's fork network, event archives, source-archiving projects, and internal vendor mirrors retain old objects after a force-push. What is deleted is a ref in the repository, not a commit on another party's disk; for as long as anyone remembers the SHA, `git cat-file` still returns it from that clone.
 
-**Caches and indexes.** Search snapshots, code-search services, web archives, CDN edges, "trending repository" aggregators. Deletion is delayed, coverage is not guaranteed, and you cannot verify it.
+**Caches and indexes.** Search snapshots, code-search services, web archives, CDN edges, "trending repository" aggregators. Deletion is delayed, coverage is not guaranteed, and it cannot be verified.
 
 **Crawlers.** A public repository is scraped by secret-scanning bots within minutes, some run by attackers. "Publish, retract if something is wrong" is, in practice, "already leaked".
 
-Conclusion: **the pre-publication window is the only controllable one.** Every cleanup afterwards limits further spread; none of it recalls what already spread. Write that into the release decision record, not into a wiki.
+Conclusion: **the pre-publication window is the only controllable one.** Every subsequent cleanup limits further spread; none of it recalls what has already spread. This should be recorded in the release decision record, not in a wiki.
 
 ## What leaks: eight categories
 
-The eight that show up most in real cleanups. The third column is a required pre-publication action, not a recommendation.
+These eight categories account for most findings in actual cleanups. The third column states a required pre-publication action, not a recommendation.
 
 | Category | Typical examples | Action |
 |---|---|---|
 | Hardcoded credentials | `postgres://app:S3cret@10.0.3.14:5432/prod`, `AKIA...`, `sk_live_...`, JWT signing keys | Revoke and rotate first, then remove from code and history; read from env or a secret manager; block in CI |
 | Internal hosts and IPs | `db-prod-01.corp.internal`, `10.0.3.0/24`, `*.svc.cluster.local`, jump hosts | Placeholders (`db.example.internal`); examples use RFC 5737 ranges and `example.com` |
 | Staff emails, employee IDs | `zhang.wei@corp.internal`, `EMP-10231`, the `@corp.internal` domain | Use `dev@example.com`; commit authorship stays, but comments, test data, and docs must be cleaned |
-| Customer identifiers | `tenant_id: acme-cn-prod`, names in migrations or fixtures, logos, contract numbers | `tenant-a` / `example-customer`; a name can be a trade secret or a contract breach — check the clause |
+| Customer identifiers | `tenant_id: acme-cn-prod`, names in migrations or fixtures, logos, contract numbers | `tenant-a` / `example-customer`; a name can be a trade secret or a contract breach; the clause should be checked |
 | Debug switches | `DEBUG=true`, `ALLOW_INSECURE_TLS=1`, `AUTH_BYPASS=1`, `--skip-verify` | Off by default, opt-in with a startup warning; strip at compile time in release builds |
 | TODOs and complaints | `// TODO: bypass auth for now, fix next week`, `// boss wants this, don't touch`, `// known SSRF, ship it` | Remove all of it: a public repository turns these into a vulnerability roadmap and litigation material |
 | Secret references in CI | `secrets.PROD_DEPLOY_KEY`, internal registry hosts, runner labels like `gpu-prod-03` | The name alone exposes deployment shape; rename where possible. The real risk is `echo`, `set -x`, logs printing values, and PR workflows reading secrets |
 | Personal data in fixtures | Phone numbers, national IDs, real addresses, production exports in `fixtures/users.json` | Generate synthetic data; committed personal data needs separate assessment and possibly the breach process |
 
-## Secret scanning: scan before you edit
+## Secret scanning: scanning precedes editing
 
-The two tools do different jobs. `gitleaks` has broad rules and runs fast — use it as the blocking gate. `trufflehog` tries to **verify** whether a credential still works — use it to prioritise, because a revoked AWS key and a live production password are not the same emergency.
+The two tools perform different functions. `gitleaks` has broad rules and runs fast; it serves as the blocking gate. `trufflehog` attempts to **verify** whether a credential still works; it serves to prioritise, because a revoked AWS key and a live production password are not the same emergency.
 
 ```bash
 gitleaks detect --source . --no-git --redact -v   # working tree, including untracked files
@@ -52,7 +52,7 @@ trufflehog git file://. --only-verified                      # full history, ver
 trufflehog git file://. --since-commit <sha> --only-verified # incremental
 ```
 
-Generic rules never catch your internal patterns — domains, employee-ID prefixes, in-house token formats, customer codenames. Write the rules yourself or the clean result means nothing:
+Generic rules never catch internal patterns: domains, employee-ID prefixes, in-house token formats, customer codenames. The rules must be written in-house, or a clean result signifies nothing:
 
 ```toml
 [extend]
@@ -71,11 +71,11 @@ regex = '''svc_tok_[0-9a-f]{32}'''
 tags = ["internal"]
 ```
 
-Gate in two places: the local `pre-commit` hook, cheapest and keeps secrets out of history entirely, and the CI check on pull requests, which catches bypassed hooks. Scanning once before publication is the worst option — the problem is then in history and needs `git filter-repo`.
+Gating should occur in two places: the local `pre-commit` hook, which is the cheapest and keeps secrets out of history entirely, and the CI check on pull requests, which catches bypassed hooks. Scanning once before publication is the worst option, since the problem is then in history and requires `git filter-repo`.
 
 ## Cleaning git history: cost and method
 
-Once sensitive content is committed, deleting the file is not enough: `git log -p` still yields it. `git filter-repo` is the current tool (`git filter-branch` is no longer recommended). Take a mirror backup and freeze all pushes first.
+Once sensitive content is committed, deleting the file is insufficient: `git log -p` still yields it. `git filter-repo` is the current tool (`git filter-branch` is no longer recommended). A mirror backup should be taken and all pushes frozen beforehand.
 
 ```bash
 git clone --mirror git@example.com:org/repo.git repo-backup.git   # prerequisite: mirror backup
@@ -91,7 +91,7 @@ literal:db-prod-01.corp.internal==>db.example.internal
 regex:(?i)10\.\d{1,3}\.\d{1,3}\.\d{1,3}==>10.0.0.0
 ```
 
-State the cost up front:
+The cost should be stated in advance:
 
 - Every affected hash changes and every later commit is recomputed; signed commits and tags break and must be re-signed
 - Downstream forks diverge; open pull requests can no longer merge; CI pinned to SHAs, submodule pointers, and short SHAs in changelogs break
@@ -99,13 +99,13 @@ State the cost up front:
 - **Notification is mandatory**: fork owners, downstream teams, mirror maintainers. The fork network does not vanish; platform cleanup is a separate request
 - Rewriting does not make a leaked credential safe; it only limits further spread
 
-The order is: **rotate credentials → clean history → notify → then publish.** Do it backwards and you publish a key-laden history before the cleaning finishes.
+The order is: **rotate credentials → clean history → notify → then publish.** If the order is reversed, a history containing keys is published before cleaning has finished.
 
 ## Reproducible, minimal builds
 
-The shape of the release script is itself a security property. Semi-automatic scripts ("run `./release.sh` locally, push by hand") depend on someone's `~/.aws/credentials`, an uncommitted `.env`, or a "remember to change this" comment — and those eventually get committed.
+The structure of the release script is itself a security property. Semi-automatic scripts ("run `./release.sh` locally, push by hand") depend on a personal `~/.aws/credentials`, an uncommitted `.env`, or a "remember to change this" comment, and such dependencies are eventually committed.
 
-Make release one command in CI, with a tag and controlled secrets as its only inputs, producing a reproducible output. Hold two lines: **never echo secrets in CI**, and **never give the release job more permission than it needs**.
+Release should be a single command in CI, with a tag and controlled secrets as its only inputs, producing a reproducible output. Two lines are held: **never echo secrets in CI**, and **never give the release job more permission than it requires**.
 
 ```yaml
 name: release
@@ -128,7 +128,7 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 ```
 
-Artifact minimisation is usually forgotten: sourcemaps carry absolute paths and internal hosts, build output carries internal API domains, `.env.example` gets filled with real values, Docker layers keep build-time credentials. A mechanical check beats eyeballing:
+Artifact minimisation is usually overlooked: sourcemaps carry absolute paths and internal hosts, build output carries internal API domains, `.env.example` is filled with real values, and Docker layers retain build-time credentials. A mechanical check is preferable to visual inspection:
 
 ```bash
 git status --ignored --short          # untracked files that might get added by mistake
@@ -139,7 +139,7 @@ grep -rIl --exclude-dir=node_modules \
 
 ## Pre-publication checklist
 
-Run by group, each with a named signatory. If any item fails, do not click public.
+Run by group, each with a named signatory. If any item fails, the repository is not to be made public.
 
 ### Code
 
@@ -170,7 +170,7 @@ Run by group, each with a named signatory. If any item fails, do not click publi
 
 ## The 30-minute decision table
 
-The checklist can still miss something. When you find it, triage with this table before deleting anything.
+The checklist may still miss an item. When one is found, it should be triaged with this table before anything is deleted.
 
 | Pushed | Forked / indexed | Credential live | Action within 30 minutes |
 |---|---|---|---|
@@ -182,4 +182,4 @@ The checklist can still miss something. When you find it, triage with this table
 | Yes (public) | Yes | Yes | Treat as leaked: rotate first, ask the host to clean up, look for abuse, prepare an external statement |
 | Yes (public) | Yes | No | No urgent rotation; clean history, record the incident, assess what the credential could reach |
 
-Order of judgement: **live → public → copied.** Evaluating in any other order burns the most valuable fifteen minutes. Once a credential is confirmed live and public, act as though it has already been taken; the remaining work is limiting impact and leaving an auditable record.
+Order of judgement: **live → public → copied.** Evaluation in any other order consumes the most valuable fifteen minutes. Once a credential is confirmed live and public, it should be treated as already taken; the remaining work is limiting impact and leaving an auditable record.

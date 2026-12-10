@@ -21,7 +21,7 @@
 - **Remediation items**: <count>
 - **Recommendation**: [ ] Proceed [ ] Proceed after remediation [ ] Pause
 
-### Key findings (max 5)
+### Key findings (maximum 5)
 1.
 2.
 
@@ -110,10 +110,10 @@
 | Section | Requirement |
 |---|---|
 | Executive summary | One page, for management |
-| Key findings | Max 5, ordered by severity |
+| Key findings | Maximum 5, ordered by severity |
 | Blocking findings | Must have an owner and a deadline |
-| Passed items | Do not omit — they prove work was done |
-| Recommendations | Split into short/medium/long term, all actionable |
+| Passed items | Must not be omitted; they evidence work done |
+| Recommendations | Split into short, medium, and long term, all actionable |
 | Attachments | Must be actual files, not descriptions |
 
 **A report without attachments and signatures has no value in diligence.**

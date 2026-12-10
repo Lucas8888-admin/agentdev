@@ -4,23 +4,23 @@
 > deliverables, and audit trail. Not legal advice.
 > Chinese original: [../compliance-playbook.md](../compliance-playbook.md).
 
-## Who owns what
+## Allocation of responsibilities
 
 | Role | Responsibility | Deliverable |
 |---|---|---|
-| **Architect** | Determine coupling; is it a derivative work? | Architecture assessment with diagram |
+| **Architect** | Determine coupling; whether a derivative work arises | Architecture assessment with diagram |
 | **Engineering** | Reproducible builds; maintain source archives | Build scripts, source archive |
 | **Legal / Compliance** | Scope of obligations; review public statements; licensing | Written opinion, license certificate |
 | **Ops / SRE** | Keep the source endpoint reachable | Source download page, monitoring |
 | **Product** | Source link in UI; name compliance | Screenshot, naming confirmation |
 
-**Ops is the most commonly forgotten role.** Many companies get compliance right
-at launch, then the source link 404s six months later — which is the same as never
-having complied.
+**Ops is the most commonly forgotten role.** Many companies achieve compliance at
+launch, after which the source link returns 404 six months later, which is equivalent to
+never having complied.
 
 ---
 
-## Step 1 — Determine whether obligations apply
+## Step 1: Applicability of obligations
 
 ```
 1. Did we give the binary/image/installer to anyone outside our legal entity?
@@ -54,15 +54,15 @@ having complied.
 | Merely co-located on one machine | **No** |
 | Merely sharing a database | Usually **no** |
 
-**If the answer is "yes" or "can't tell", you have two options: open-source the
-whole work, or buy a license.** Do not gamble on "probably not" — the downside
-is an entire product line.
+**Where the answer is "yes" or "cannot be determined", two options exist: open-source
+the whole work, or obtain a commercial license.** Reliance on "probably not" is not
+advisable, the downside being an entire product line.
 
 ---
 
-## Step 2 — Is "internal" really internal?
+## Step 2: Whether "internal" is internal
 
-| Scenario | Internal? | Note |
+| Scenario | Internal | Note |
 |---|---|---|
 | Employees at their desks | ✅ | — |
 | Intranet, employees only | ✅ | — |
@@ -74,17 +74,17 @@ is an entire product line.
 | Free public beta / demo | ❌ | Open to unspecified persons |
 | Internal system with public signup | ❌ | Effectively external |
 
-**Rule: judge by legal-entity boundary, not by network boundary.** An intranet is
-not the same as "internal".
+**Rule: judgment follows the legal-entity boundary, not the network boundary.** An
+intranet is not the same as "internal".
 
 ---
 
-## Step 3 — Prepare deliverables
+## Step 3: Preparation of deliverables
 
-### What the source package must contain
+### Required contents of the source package
 
-- [ ] The complete source of **the version you distribute** (not upstream)
-- [ ] All your modifications
+- [ ] The complete source of **the version distributed** (not upstream)
+- [ ] All modifications made
 - [ ] Build scripts (Makefile, package.json, CMakeLists, …)
 - [ ] Inputs to code generators
 - [ ] Installation instructions
@@ -92,7 +92,7 @@ not the same as "internal".
 - [ ] Change notes (what and when)
 - [ ] Third-party dependency list with licenses
 
-### Not required
+### Items not required
 
 - System libraries, compilers, general toolchains
 - Code unrelated to producing that binary
@@ -106,8 +106,8 @@ not the same as "internal".
 | Written offer | Physical media | ≥ 3 years, keep a contact |
 | Network access | Network distribution / SaaS | **Same place, free, permanently live** |
 
-Network access is the most common and the most fragile: dead links, login walls,
-private repos, partial source — all count as non-compliance.
+Network access is the most common method and the most fragile: dead links, login
+walls, private repositories, and partial source all count as non-compliance.
 
 ---
 
@@ -115,7 +115,8 @@ private repos, partial source — all count as non-compliance.
 
 ### A. Source link on a SaaS UI
 
-Place in "About", "Legal", or the footer — **must be prominent**:
+Placement is in "About", "Legal", or the footer, and the link **must be
+prominent**:
 
 ```markdown
 ## Open Source License
@@ -187,32 +188,33 @@ THIS PROGRAM IS DISTRIBUTED WITHOUT ANY WARRANTY.
 | License certificates | Commercial agreements | Permanent |
 | Build environment | Reproducible build image digests | Same |
 
-**Generate the SBOM automatically.** A hand-maintained inventory is stale within
+**Generation of the SBOM is automated.** A hand-maintained inventory is stale within
 three months.
 
 ---
 
 ## Six common violations
 
-### 1. Public image, no source
-> Pushed a Docker image to a public registry, README mentions agentdev, no source.
+### 1. Public image without source
+> A Docker image was pushed to a public registry, the README mentions agentdev, and no
+> source is provided.
 
-Violates Section 6. Remedy: attach a source download link per image tag.
+Violates Section 6. Remedy: a source download link attached per image tag.
 
 ### 2. SaaS with only a passing mention in docs
 > Product docs mention "uses open source agentdev" but provide no source.
 
-Violates Section 13. "Prominent" is required; a buried doc line is not.
+Violates Section 13. "Prominent" is required; a buried doc line is not sufficient.
 
 ### 3. Link points upstream
-> Provided the upstream GitHub URL, but modified 200 lines.
+> The upstream GitHub URL was provided, but 200 lines were modified.
 
-Violates Section 13. Must provide *your* modified version's source.
+Violates Section 13. The source of the *modified* version must be provided.
 
 ### 4. Contractor access
 > Intranet only, but VPN accounts for the outsourced team.
 
-Violates Section 13 — a contractor is a third party.
+Violates Section 13, a contractor being a third party.
 
 ### 5. Tivoization
 > Shipped in custom hardware, source provided, bootloader locked.
@@ -220,20 +222,20 @@ Violates Section 13 — a contractor is a third party.
 Violates Section 6's Installation Information requirement.
 
 ### 6. Dead link
-> Source page shipped at launch; site refactored six months later; link 404s.
+> Source page shipped at launch; site refactored six months later; link returns 404.
 
-Violates Section 13 (a continuing obligation). Monitor it.
+Violates Section 13 (a continuing obligation). Monitoring is required.
 
 ---
 
 ## Pre-launch review (5 minutes)
 
-1. Did this release add or upgrade AGPL/GPL components? → check SBOM diff
-2. If yes: is the assessment record updated?
-3. If source must be provided: is the package generated and archived?
-4. Is the source endpoint reachable? → click it now
-5. Are the license notices in the UI still accurate?
-6. Is the product name still free of trademark conflict?
+1. Whether this release added or upgraded AGPL/GPL components, checked against the SBOM diff
+2. If so, whether the assessment record has been updated
+3. Where source must be provided, whether the package has been generated and archived
+4. Whether the source endpoint is reachable, verified at the time of review
+5. Whether the license notices in the UI remain accurate
+6. Whether the product name remains free of trademark conflict
 
-**Put these six into your release checklist. It is an order of magnitude cheaper
-than remediation.**
+**These six items should be incorporated into the release checklist; doing so is an
+order of magnitude cheaper than remediation.**

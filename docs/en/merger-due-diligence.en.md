@@ -2,7 +2,7 @@
 
 > Chinese original: [../merger-due-diligence.md](../merger-due-diligence.md).
 
-## Why it is a standard diligence item
+## Status as a standard diligence item
 
 | Characteristic | Consequence |
 |---|---|
@@ -12,29 +12,30 @@
 | **May force open-sourcing** | Core assets exposed |
 | **May force service shutdown** | Business interruption |
 
-For the buyer: an invisible liability. For the seller: a price reduction before
-closing, or an indemnity claim after.
+For the buyer, an invisible liability. For the seller, a price reduction before closing,
+or an indemnity claim afterwards.
 
 ## Typical liability forms
 
 ### 1. GPL code inside a closed product
-A product statically links a GPL-2.0-only library → the product cannot be lawfully
-distributed. **Quantify**: replacement + testing + release risk.
+A product statically links a GPL-2.0-only library, with the consequence that the product
+cannot lawfully be distributed. **Quantification**: replacement, testing and release risk.
 
 ### 2. SaaS not fulfilling Section 13
-The core SaaS is based on an AGPL component without providing source. **Quantify**:
-competitive loss from disclosure, or commercial license cost.
+The core SaaS is based on an AGPL component without provision of source.
+**Quantification**: competitive loss from disclosure, or commercial license cost.
 
 ### 3. Code of unknown provenance
-An early outsourced module with no development record. **Quantify**: rewrite cost, or
-litigation exposure.
+An early outsourced module with no development record. **Quantification**: rewrite cost,
+or litigation exposure.
 
 ### 4. Contributors without a CLA
-Copyright is dispersed; you cannot relicense or offer commercial licenses.
-**Quantify**: the commercial path is permanently lost.
+Copyright is dispersed, and the holder can neither relicense the work nor offer commercial
+licenses. **Quantification**: the commercial path is permanently lost.
 
 ### 5. Trademark conflict
-The product name matches an open source project. **Quantify**: rename + brand rebuild.
+The product name matches an open source project. **Quantification**: renaming and brand
+rebuilding.
 
 ## Buyer's checklist
 
@@ -54,7 +55,7 @@ The product name matches an open source project. **Quantify**: rename + brand re
 - [ ] Artifacts ship with `LICENSE`
 - [ ] Corresponding Source provided (distribution scenarios)
 - [ ] SaaS provides a source endpoint
-- [ ] The endpoint is live (**click it during diligence**)
+- [ ] The endpoint is live (**to be opened during diligence**)
 - [ ] Source packages archived
 
 ### Ownership clarity
@@ -95,51 +96,52 @@ The product name matches an open source project. **Quantify**: rename + brand re
 ## Seller's preparation
 
 ### 6 months out
-1. Generate a complete SBOM across all product lines.
-2. Extract copyleft components and assess each architecturally.
-3. Check obligation fulfilment: links live, source packages archived.
-4. Complete CLA sign-off records.
-5. Fix obvious issues: dead links, missing LICENSE, naming conflicts.
+1. A complete SBOM is generated across all product lines.
+2. Copyleft components are extracted and each is assessed architecturally.
+3. Obligation fulfilment is checked: links live, source packages archived.
+4. CLA sign-off records are completed.
+5. Obvious issues are fixed: dead links, missing LICENSE, naming conflicts.
 
 ### 3 months out
-6. Prepare the compliance file: SBOM, assessments, delivery records, source archives.
-7. Compile the dispute history.
-8. Assess exposure; discuss unfixable issues with the buyer early.
+6. The compliance file is prepared: SBOM, assessments, delivery records, source archives.
+7. The dispute history is compiled.
+8. Exposure is assessed; unfixable issues are raised with the buyer at an early stage.
 
 ### 1 month out
-9. Prepare Q&A material for the 20 questions below.
-10. Review representations and warranties — don't warrant what you can't prove.
+9. Q&A material is prepared for the 20 questions below.
+10. Representations and warranties are reviewed: nothing that cannot be proved is to be
+    warranted.
 
 ### The 20 questions buyers will ask
 
-1. Do you have an SBOM? What does it cover?
-2. Which AGPL components do you use?
-3. In which products, and how?
-4. Do you have architecture assessment records?
-5. Have you fulfilled Section 13? Where is the source?
-6. Can the source link be opened right now?
-7. Any GPL-2.0-only components?
-8. Any non-commercial-licensed components?
-9. Any code of unknown provenance?
+1. Does the seller have an SBOM? What does it cover?
+2. Which AGPL components are in use?
+3. In which products, and in what manner?
+4. Are there architecture assessment records?
+5. Has Section 13 been fulfilled? Where is the source?
+6. Can the source link be opened at present?
+7. Are there any GPL-2.0-only components?
+8. Are there any non-commercial-licensed components?
+9. Is there any code of unknown provenance?
 10. Who owns the copyright in outsourced deliverables?
-11. Have you accepted external contributions? Are CLAs signed?
-12. Have you received compliance notices? How were they handled?
-13. Any pending IP litigation?
+11. Have external contributions been accepted? Are CLAs signed?
+12. Have compliance notices been received? How were they handled?
+13. Is any IP litigation pending?
 14. Do customer contracts promise "no open source"?
-15. Any "source may not be disclosed" clauses?
-16. Do you have an open source policy? Who owns it?
-17. Do you check licenses in CI?
-18. Have you trained employees?
+15. Are there any "source may not be disclosed" clauses?
+16. Is there an open source policy? Who owns it?
+17. Are licenses checked in CI?
+18. Have employees been trained?
 19. Do product names conflict with open source project names?
-20. If issues are found, how will you handle them?
+20. If issues are found, how will they be handled?
 
 ## Valuation impact
 
 | Mechanism | Applies to | Effect |
 |---|---|---|
-| **Book as a liability** | Quantifiable issues (replacement cost, license fees) | Deduct from valuation |
+| **Book as a liability** | Quantifiable issues (replacement cost, license fees) | Deducted from valuation |
 | **Special indemnity** | Unquantifiable issues (litigation risk) | Seller caps liability, released over time |
-| **Closing condition** | Must-fix issues | Close only after remediation |
+| **Closing condition** | Must-fix issues | Closing only after remediation |
 
 | Issue | Quantification |
 |---|---|
@@ -152,24 +154,24 @@ The product name matches an open source project. **Quantify**: rename + brand re
 ## Post-closing
 
 ### 30 days
-- [ ] Take over the SBOM and compliance file
-- [ ] Verify source links still work
-- [ ] Confirm the responsible owner has been handed over
-- [ ] Review the accuracy of assessment records
+- [ ] Takeover of the SBOM and compliance file
+- [ ] Verification that source links still work
+- [ ] Confirmation that the responsible owner has been handed over
+- [ ] Review of the accuracy of assessment records
 
 ### 90 days
-- [ ] Re-assess high-risk components
-- [ ] Merge the acquired entity's process into the parent's
-- [ ] Standardize SBOM tooling and format
-- [ ] Resolve pre-closing legacy issues
+- [ ] Re-assessment of high-risk components
+- [ ] Merger of the acquired entity's process into the parent's
+- [ ] Standardization of SBOM tooling and format
+- [ ] Resolution of pre-closing legacy issues
 
-### Common traps
+### Common pitfalls
 
-| Trap | Note |
+| Pitfall | Note |
 |---|---|
-| Only reviewing the main product | Sub-products, internal tools, historical versions missed |
-| Only reading the SBOM | It may be inaccurate — spot-check actual artifacts |
-| Trusting verbal assurances | Get everything in writing |
-| Ignoring SaaS | Reviewing only distributed software |
-| Ignoring trademarks | Checking code licenses but not product names |
-| Nobody takes over | The file is handed over, but nobody maintains it |
+| Review limited to the main product | Sub-products, internal tools and historical versions missed |
+| Reliance on the SBOM alone | It may be inaccurate; actual artifacts are to be spot-checked |
+| Reliance on verbal assurances | Obtain everything in writing |
+| Omission of SaaS | Only distributed software reviewed |
+| Omission of trademarks | Code licenses checked, product names not |
+| No assigned owner | The file is handed over, but not maintained |

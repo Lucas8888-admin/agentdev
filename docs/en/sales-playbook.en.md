@@ -7,74 +7,78 @@
 
 ### One sentence
 
-> This project is open source. You can use it commercially for free. The only
-> condition is: if you offer it as a service or distribute it, you must open-source
-> your modifications. If you can't open-source, you can buy a commercial license.
+> This project is open source. Commercial use is permitted at no charge. The only
+> condition is that where the software is offered as a service or distributed, the
+> modifications must be open-sourced. Where open-sourcing is not possible, a commercial
+> license can be purchased.
 
 ### Three sentences
 
 1. **Free**: anyone can download, modify, and use it commercially, at no cost.
-2. **Condition**: once it goes external (distribution or service), your modifications
-   must be open-sourced.
-3. **Choice**: if open-sourcing isn't acceptable, buy a commercial license.
+2. **Condition**: once the software is provided externally (distribution or service),
+   modifications must be open-sourced.
+3. **Choice**: where open-sourcing is not acceptable, a commercial license can be
+   purchased.
 
 ### Key point
 
-**Never say "you can't use it commercially."** That is factually wrong and destroys
-credibility.
+**The statement "commercial use is not permitted" is never to be made.** It is factually
+wrong and destroys credibility.
 
-Correct: **"You can use it commercially, but you must open-source."**
+Correct formulation: **"Commercial use is permitted, but open-sourcing is required."**
 
 ## Customer FAQ
 
-**"Isn't AGPL non-commercial?"**
-No. AGPL explicitly permits commercial use. You can make money with it without
-paying the author. The only extra requirement is source disclosure when you go external.
+**"Is AGPL non-commercial?"**
+No. AGPL explicitly permits commercial use; revenue can be earned without payment to the
+author. The only additional requirement is source disclosure where the software is
+provided externally.
 
-**"We only use it internally — must we open-source?"**
-No. Internal use is neither distribution nor a network service. But be careful about
-the boundary: contractor, customer, and partner accounts count as external.
+**"We use it internally only. Must we open-source?"**
+No. Internal use is neither distribution nor a network service. The boundary requires
+attention, however: contractor, customer and partner accounts count as external.
 
-**"We're buying your service — why do we care about the license?"**
-If our deliverable contains AGPL components and we deliver it to you, that is
-distribution. We provide the source along with the delivery — that is both a license
-requirement and a protection for you.
+**"We are buying the service; why does the license matter to us?"**
+Where the deliverable contains AGPL components and is delivered to the customer, that
+constitutes distribution. The source is provided together with the delivery, which is both
+a license requirement and a protection for the customer.
 
-**"Can the contract say 'contains no open source'?"**
-No. If the deliverable does contain AGPL components, that statement is false and will
-inevitably be breached. The correct approach: declare the components and licenses
-accurately, attach an SBOM, and document that obligations are fulfilled.
+**"Can the contract state 'contains no open source'?"**
+No. Where the deliverable does contain AGPL components, that statement is false and will
+inevitably be breached. The correct approach is to declare the components and licenses
+accurately, attach an SBOM, and document that the obligations are fulfilled.
 
-**"Our policy bans AGPL. What now?"**
-Two paths: buy a commercial license, which provides a non-AGPL authorization document
-that passes compliance review; or use an alternative.
+**"Our policy prohibits AGPL. What are the options?"**
+Two paths are available: purchase a commercial license, which provides a non-AGPL
+authorization document that passes compliance review; or use an alternative.
 
-**"If the source is released, won't our trade secrets leak?"**
+**"If the source is released, will our trade secrets be disclosed?"**
 Only the part derived from the open source project must be published. Unrelated code,
-data, and algorithms need not be. If the two are inseparable, a commercial license is
-usually the answer.
+data and algorithms need not be. Where the two are inseparable, a commercial license is
+usually the appropriate solution.
 
 **"Is the license perpetual?"**
-Depends on the agreement. Common structures: perpetual license + annual maintenance,
-or subscription.
+This depends on the agreement. Common structures: perpetual license plus annual
+maintenance, or subscription.
 
-**"We already received a complaint — can we still buy?"**
-Yes, that can be negotiated. But the infringement period that already occurred does
-not disappear. The earlier you reach out, the more room there is.
+**"We have already received a complaint; can a license still be purchased?"**
+Yes; this can be negotiated. The infringement period that has already occurred does not,
+however, disappear. The earlier the approach is made, the greater the room for
+negotiation.
 
 ## Internal communication
 
 ### To the technical lead
 
-> This library saves us roughly X person-months. The cost: if our product is offered
+> This library saves the team roughly X person-months. The cost: if the product is offered
 > as a service, the part derived from it must be open-sourced.
 >
 > Three options:
-> A. Refactor to a separate process — about X person-weeks
-> B. Accept open-sourcing — no extra cost, but legal must sign off
-> C. Buy a commercial license — about X per year
+> A. Refactor to a separate process: about X person-weeks
+> B. Accept open-sourcing: no extra cost, but legal must sign off
+> C. Purchase a commercial license: about X per year
 >
-> My recommendation is A: lowest cost, no product impact.
+> Recommendation: A, on grounds of lowest cost and no product impact.
 
 ### To legal
 
@@ -93,31 +97,32 @@ not disappear. The earlier you reach out, the more room there is.
 
 ### To management
 
-> **Problem**: we use an open source component that imposes source-disclosure
+> **Problem**: an open source component is in use that imposes source-disclosure
 > obligations when offered as a service.
 >
-> **Impact**: worst case, we could be required to stop the service and pay damages.
+> **Impact**: in the worst case, the organization could be required to stop the service
+> and pay damages.
 >
 > **Three options**:
 > | Option | Cost | Risk |
 > |---|---|---|
 > | Refactor architecture | 2 person-weeks | Low |
 > | Open-source the relevant code | 0 | Low (needs legal sign-off) |
-> | Buy a license | X per year | None |
+> | Purchase a license | X per year | None |
 >
-> **Recommendation**: refactor. One-time cost, no ongoing obligations.
+> **Recommendation**: refactor; one-time cost, no ongoing obligations.
 
-## Never say
+## Statements to avoid
 
 | ❌ | Why |
 |---|---|
 | "AGPL prohibits commercial use" | Factually wrong |
 | "Open source means free" | Conflates concepts |
-| "Nobody will notice" | That's a risk, not a plan |
+| "Nobody will notice" | A risk, not a plan |
 | "Everyone does it" | Not a defense |
-| "Our lawyer said it's fine" (when you didn't ask) | Fabrication |
-| "We guarantee no open source" (when unsure) | False statement |
-| "Once you buy, you can do anything" | Licenses have scope limits |
+| "Our lawyer said it is fine" (when no advice was sought) | Fabrication |
+| "We guarantee no open source" (when uncertain) | False statement |
+| "Once purchased, anything is permitted" | Licenses have scope limits |
 
 ## Pricing
 
@@ -137,10 +142,10 @@ requirements; industry.
 
 ### Principles
 
-1. **Never publish prices** — everyone negotiates at the lowest tier.
-2. **Ask about the scenario before quoting.**
-3. **Give a range, not a point.**
-4. **Separate license fees from service fees.**
+1. **Prices are never published**: every counterparty negotiates at the lowest tier.
+2. **The scenario is to be established before a quotation is given.**
+3. **A range is to be given, not a single figure.**
+4. **License fees are to be separated from service fees.**
 
 ### Negotiation boundaries
 
@@ -154,37 +159,39 @@ requirements; industry.
 ## Objection handling
 
 **"Too expensive."**
-> Understandable. Let's also price the alternative: how much effort to clean up and
-> open-source the code, or to refactor? In many cases the license is the cheapest option.
+> The objection is understandable. The alternative is also to be costed: what effort would
+> be required to clean up and open-source the code, or to refactor? In many cases the
+> license is the least expensive option.
 
 **"We can refactor it ourselves."**
-> You should evaluate that — if the architecture can avoid it, you genuinely don't
-> need to pay. I'm happy to share the assessment documentation.
+> That evaluation is appropriate: where the architecture can avoid the component, payment
+> is genuinely unnecessary. The assessment documentation can be shared.
 
-**Never obstruct someone from avoiding the license.** The license permits it;
-obstructing looks dishonest.
+**A counterparty is never to be obstructed from avoiding the license.** The license
+permits it; obstruction appears dishonest.
 
 **"Other projects are free."**
-> Each project's strategy differs. This one uses AGPL plus commercial licensing to
-> sustain development while staying open. If free use is all you need, the AGPL
-> version is fully sufficient — as long as you fulfil the obligations.
+> Each project's strategy differs. This project uses AGPL plus commercial licensing to
+> sustain development while remaining open. Where free use is the only requirement, the
+> AGPL version is fully sufficient, provided the obligations are fulfilled.
 
-**"Our legal department won't accept AGPL."**
-> That is precisely the scenario commercial licensing exists for. Our authorization
-> document passes compliance review and includes terms you can hand to legal.
+**"Our legal department will not accept AGPL."**
+> That is precisely the scenario for which commercial licensing exists. The authorization
+> document passes compliance review and includes terms that can be handed to legal.
 
-**"Let's trial it first."**
-> Sure. Evaluation licenses are free for 30 days, internal evaluation only, not for
-> production. If you decide to go commercial, we'll discuss the formal license.
+**"Let us trial it first."**
+> Evaluation licenses are available free of charge for 30 days, for internal evaluation
+> only and not for production. Where commercial use is subsequently decided, the formal
+> license can be discussed.
 
 ## Compliance reminders
 
-Do **not** commit to:
+No commitment is to be made to any of the following:
 
-- ❌ That they may use it closed-source (unless a license is signed)
-- ❌ That they won't be pursued
-- ❌ Judging whether their architecture is compliant (share the reference docs; the
-  conclusion is theirs)
+- ❌ Use in closed-source form (unless a license is signed)
+- ❌ Non-pursuit
+- ❌ A judgment on whether the counterparty's architecture is compliant (the reference
+  documentation is to be shared; the conclusion is the counterparty's)
 - ❌ Exclusivity (unless explicitly authorized)
 
-**Your role is to explain the rules, not to absorb their risk.**
+**The role is to explain the rules, not to absorb the counterparty's risk.**
