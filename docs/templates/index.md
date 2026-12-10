@@ -1,6 +1,6 @@
 # 模板索引
 
-> 13 份可直接套用的模板。按场景选，不需要从头写。
+> 19 份可直接套用的模板。按场景选，不需要从头写。
 
 ## 按场景选
 
@@ -19,6 +19,12 @@
 | 向平台投诉 / 应对投诉 | [dmca-response.md](dmca-response.md) |
 | 出一份审计报告 | [audit-report.md](audit-report.md) |
 | 处理合规事故 | [incident-response.md](incident-response.md) |
+| 立一份安全基线 | [security-policy.md](security-policy.md) |
+| 开一个漏洞接收渠道 | [vulnerability-disclosure-policy.md](vulnerability-disclosure-policy.md) |
+| 和客户签数据处理协议 | [dpa.md](dpa.md) |
+| 对外公示隐私声明 | [privacy-notice.md](privacy-notice.md) |
+| 密钥泄露了，按分钟处置 | [secret-leak-runbook.md](secret-leak-runbook.md) |
+| 出安全事件，谁做什么 | [security-incident-response-plan.md](security-incident-response-plan.md) |
 
 ## 全部模板
 
@@ -37,6 +43,12 @@
 | [dmca-response.md](dmca-response.md) | 平台投诉提交与应对 | 法务 |
 | [audit-report.md](audit-report.md) | 合规审计报告 | 审计 + 合规 |
 | [incident-response.md](incident-response.md) | 合规事件响应预案与记录表 | 合规 + 法务 |
+| [security-policy.md](security-policy.md) | 安全策略基线（范围、联系人、支持版本、时限） | 安全 + 研发 |
+| [vulnerability-disclosure-policy.md](vulnerability-disclosure-policy.md) | 漏洞披露政策（渠道、SLA、安全港） | 安全 + 法务 |
+| [dpa.md](dpa.md) | 数据处理协议（12 个核心条款） | 法务 + 安全 |
+| [privacy-notice.md](privacy-notice.md) | 隐私声明（SaaS 版 + 自托管版） | 法务 + 产品 |
+| [secret-leak-runbook.md](secret-leak-runbook.md) | 凭据泄漏的分钟级处置剧本 | 运维 + 安全 |
+| [security-incident-response-plan.md](security-incident-response-plan.md) | 安全事件响应计划与通知判定树 | 安全 + 法务 |
 
 ## 使用注意
 
@@ -51,3 +63,5 @@
 - [compliance-playbook.md](../compliance-playbook.md) —— 模板在流程中的位置
 - [audit-checklist.md](../audit-checklist.md) —— 配套的检查清单
 - [quick-reference.md](../quick-reference.md) —— 速查卡
+- [security-privacy-checklist.md](../security-privacy-checklist.md) —— 安全与隐私上线清单
+- [security-privacy-overview.md](../security-privacy-overview.md) —— 安全与隐私专题入口

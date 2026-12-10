@@ -281,9 +281,31 @@ AGPL-3.0 是在 GPL-3.0 之上增加了**网络使用条款**（第 13 条）的
 | [docs/sbom-guide.md](docs/sbom-guide.md) · [docs/sbom-policy.md](docs/sbom-policy.md) | SBOM 生成实操 + 内部政策 | 研发、安全 |
 | [docs/audit-checklist.md](docs/audit-checklist.md) | 审计清单（尽调 / 年审 / 上线） | 审计、法务 |
 | [docs/metrics.md](docs/metrics.md) | 22 项合规度量指标与看板设计 | 合规负责人 |
-| [docs/security-compliance.md](docs/security-compliance.md) | 安全与合规的五个交叉点 | 安全、法务 |
 | [docs/training-outline.md](docs/training-outline.md) | 6 类角色的培训大纲 + 考核题库 | HR、合规 |
-| [docs/templates/](docs/templates/) | **13 份可直接套用的模板** | 所有人 |
+| [docs/templates/](docs/templates/) | **19 份可直接套用的模板** | 所有人 |
+
+### 安全与隐私
+
+| 文件 | 内容 | 适合谁 |
+|---|---|---|
+| [docs/security-privacy-overview.md](docs/security-privacy-overview.md) | 专题入口：三条主线、角色责任分工、文档地图 | 所有人 |
+| [docs/agpl-source-and-secrecy.md](docs/agpl-source-and-secrecy.md) | 源码义务的边界：必须给什么、绝不能给什么 | 架构、法务 |
+| [docs/audit-vs-privacy.md](docs/audit-vs-privacy.md) | 审计权与数据保护的冲突与三种解法 | 法务、采购 |
+| [docs/source-release-hardening.md](docs/source-release-hardening.md) | 公开源码前的脱敏、历史清洗、发布门禁 | 研发、安全 |
+| [docs/secret-leak-response.md](docs/secret-leak-response.md) | 凭据泄漏的分钟级处置：先吊销后排查 | 运维、安全 |
+| [docs/vulnerability-disclosure.md](docs/vulnerability-disclosure.md) | 漏洞接收渠道、时效承诺、安全港措辞 | 维护者、安全 |
+| [docs/cve-response-playbook.md](docs/cve-response-playbook.md) | 从确认 CVE 到通知下游的完整剧本 | 维护者、安全 |
+| [docs/supply-chain-security.md](docs/supply-chain-security.md) | 依赖混淆、账号接管、构建投毒与 SLSA | 研发、安全 |
+| [docs/sbom-operations.md](docs/sbom-operations.md) | SBOM 的生产、签名、消费与 VEX | 安全、合规 |
+| [docs/security-research-boundaries.md](docs/security-research-boundaries.md) | 逆向、漏洞公开、规避技术措施的法律边界 | 安全、法务 |
+| [docs/privacy-by-design-agpl.md](docs/privacy-by-design-agpl.md) | 七项隐私原则落到自托管与 SaaS | 架构、产品 |
+| [docs/gdpr-agpl-intersection.md](docs/gdpr-agpl-intersection.md) | GDPR 与 AGPL 的角色划分与五个误解 | 法务、出海 |
+| [docs/pipl-china-privacy.md](docs/pipl-china-privacy.md) | 三法框架、出境三条路径、双重义务排序 | 法务、合规 |
+| [docs/dpa-clause-guide.md](docs/dpa-clause-guide.md) | DPA 12 个核心条款逐条解读 | 法务、商务 |
+| [docs/saas-threat-model.md](docs/saas-threat-model.md) | 托管 AGPL 服务的信任边界与 STRIDE | 安全、架构 |
+| [docs/incident-notification.md](docs/incident-notification.md) | 通知判定树、辖区时限、内容最小集 | 安全、法务 |
+| [docs/security-compliance.md](docs/security-compliance.md) | 安全与合规的五个交叉点 | 安全、法务 |
+| [docs/security-privacy-checklist.md](docs/security-privacy-checklist.md) | 按阶段的上线清单，59 条必须/建议项 | 所有人 |
 
 ### 组织与外部
 
@@ -381,6 +403,16 @@ AGPL-3.0 的开源义务不适合所有场景（例如必须闭源交付、或�
 ## 安全
 
 漏洞请勿公开披露，按 [SECURITY.md](SECURITY.md) 私下报告。
+
+**报告渠道**：GitHub Security Advisory（首选）或 SECURITY.md 里的邮箱。我们承诺 3 个工作日内人工确认。
+
+**研究者的安全港**：只测试自己的实例与数据、不做拒绝服务与社会工程、在公开前给我们协调窗口 —— 符合这些条件的行为，我们不会追究。完整边界见 [docs/security-research-boundaries.md](docs/security-research-boundaries.md)。
+
+**凭据泄漏**：如果你在本仓库任何位置发现了密钥、令牌、口令，请立即按 [docs/secret-leak-response.md](docs/secret-leak-response.md) 的流程通知我们，不要开公开 issue。
+
+**供应链**：每个发布附 SBOM；依赖策略见 [docs/supply-chain-security.md](docs/supply-chain-security.md)。
+
+**隐私**：本项目文档站不采集访问者个人信息、不使用第三方分析、不加载外部字体。自托管部署的数据处理责任在部署方，见 [docs/privacy-by-design-agpl.md](docs/privacy-by-design-agpl.md)。
 
 ---
 

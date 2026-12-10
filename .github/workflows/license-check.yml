@@ -37,7 +37,20 @@ jobs:
                    docs/metrics.md docs/migration-guide.md docs/model-licenses.md docs/onboarding.md \
                    docs/quick-reference.md docs/reading-list.md docs/release-process.md docs/sales-playbook.md \
                    docs/sbom-guide.md docs/sbom-policy.md docs/scenarios.md docs/security-compliance.md \
-                   docs/training-outline.md docs/vendor-management.md; do
+                   docs/training-outline.md docs/vendor-management.md \
+                   docs/security-privacy-overview.md docs/agpl-source-and-secrecy.md \
+                   docs/audit-vs-privacy.md docs/source-release-hardening.md \
+                   docs/secret-leak-response.md docs/vulnerability-disclosure.md \
+                   docs/cve-response-playbook.md docs/supply-chain-security.md \
+                   docs/sbom-operations.md docs/security-research-boundaries.md \
+                   docs/privacy-by-design-agpl.md docs/gdpr-agpl-intersection.md \
+                   docs/pipl-china-privacy.md docs/dpa-clause-guide.md \
+                   docs/saas-threat-model.md docs/incident-notification.md \
+                   docs/security-privacy-checklist.md \
+                   docs/templates/security-policy.md docs/templates/vulnerability-disclosure-policy.md \
+                   docs/templates/dpa.md docs/templates/privacy-notice.md \
+                   docs/templates/secret-leak-runbook.md \
+                   docs/templates/security-incident-response-plan.md; do
             if [ ! -f "$f" ]; then echo "::error::缺少 $f"; missing=1; fi
           done
           [ "$missing" -eq 0 ] || exit 1

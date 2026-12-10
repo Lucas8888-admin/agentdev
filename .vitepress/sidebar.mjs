@@ -32,7 +32,19 @@ const GROUPS = [
   ['落地执行', [
     'docs/implementation-roadmap.md', 'docs/compliance-playbook.md', 'docs/release-process.md',
     'docs/sbom-guide.md', 'docs/sbom-policy.md', 'docs/audit-checklist.md', 'docs/metrics.md',
-    'docs/security-compliance.md', 'docs/training-outline.md'
+    'docs/training-outline.md'
+  ]],
+  ['安全与隐私', [
+    'docs/security-privacy-overview.md',
+    'docs/agpl-source-and-secrecy.md', 'docs/audit-vs-privacy.md',
+    'docs/source-release-hardening.md', 'docs/secret-leak-response.md',
+    'docs/vulnerability-disclosure.md', 'docs/cve-response-playbook.md',
+    'docs/supply-chain-security.md', 'docs/sbom-operations.md',
+    'docs/security-research-boundaries.md',
+    'docs/privacy-by-design-agpl.md', 'docs/gdpr-agpl-intersection.md',
+    'docs/pipl-china-privacy.md', 'docs/dpa-clause-guide.md',
+    'docs/saas-threat-model.md', 'docs/incident-notification.md',
+    'docs/security-compliance.md', 'docs/security-privacy-checklist.md'
   ]],
   ['组织与外部', ['docs/vendor-management.md', 'docs/merger-due-diligence.md']],
   ['商业与品牌', ['COMMERCIAL.md', 'docs/sales-playbook.md', 'TRADEMARK.md']],
@@ -51,6 +63,12 @@ const EN_ORDER = [
   'industry-cases.en', 'dependency-policy.en', 'implementation-roadmap.en',
   'compliance-playbook.en', 'release-process.en', 'sbom-guide.en', 'sbom-policy.en',
   'audit-checklist.en', 'metrics.en', 'security-compliance.en', 'training-outline.en',
+  'security-privacy-overview.en', 'agpl-source-and-secrecy.en', 'audit-vs-privacy.en',
+  'source-release-hardening.en', 'secret-leak-response.en', 'vulnerability-disclosure.en',
+  'cve-response-playbook.en', 'supply-chain-security.en', 'sbom-operations.en',
+  'security-research-boundaries.en', 'privacy-by-design-agpl.en', 'gdpr-agpl-intersection.en',
+  'pipl-china-privacy.en', 'dpa-clause-guide.en', 'saas-threat-model.en',
+  'incident-notification.en', 'security-privacy-checklist.en',
   'vendor-management.en', 'merger-due-diligence.en', 'sales-playbook.en',
   'contributor-handbook.en', 'maintainer-guide.en', 'migration-guide.en',
   'reading-list.en', 'glossary.en', 'glossary-extended.en'
