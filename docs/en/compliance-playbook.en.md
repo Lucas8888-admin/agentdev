@@ -35,7 +35,7 @@ never having complied.
 
 4. Is the project compiled into the same executable/process as our code?
    → Yes → derivative work; the whole work must be AGPL-3.0
-        → can't → buy a commercial license
+        → cannot → obtain a commercial license
 
 5. Do we use the project name in a product name/domain/image name?
    → Yes → trademark license needed; see ../../TRADEMARK.md

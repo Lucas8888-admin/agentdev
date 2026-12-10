@@ -185,7 +185,7 @@ subscription.
 Either a commercial license is obtained (which provides a non-AGPL authorization
 document suitable for compliance review), or the project is not used.
 
-**We already received a complaint — can we still buy a license?**
+**We already received a complaint — can we still obtain a commercial license?**
 Yes; this can be negotiated. The infringement period that has already occurred
 does not, however, disappear. The earlier contact is made, the greater the room
 available.

@@ -43,7 +43,7 @@ How will you use this project?
 │
 ├─【7】Embedding in a closed-source product
 │   ├─ 7a. Static link / same process / same compilation unit?
-│   │   └→ ❌ Derivative work; open-source the whole thing or buy a license
+│   │   └→ ❌ Derivative work; open-source the whole thing or obtain a commercial license
 │   ├─ 7b. Separate process + standard IPC/HTTP?
 │   │   └→ ✅ Usually not a derivative work; keep deployments independent
 │   └─ 7c. In-process plugin?

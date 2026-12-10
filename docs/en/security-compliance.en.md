@@ -48,7 +48,7 @@ has changed license (MIT → SSPL).
 2. Find the fixed version
 3. 【Critical】Check whether the license changed
    ├─ Unchanged → upgrade
-   └─ Changed → license review: find an alternative, backport the patch, or buy a license
+   └─ Changed → license review: find an alternative, backport the patch, or obtain a commercial license
 4. Regenerate the SBOM
 ```
 
