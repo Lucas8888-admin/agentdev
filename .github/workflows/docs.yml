@@ -6,6 +6,7 @@ on:
     paths:
       - '**/*.md'
       - 'LICENSE'
+      - 'public/**'
       - '.vitepress/**'
       - 'package.json'
       - 'package-lock.json'

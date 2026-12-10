@@ -52,6 +52,9 @@ export default defineConfig({
   },
 
   head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${BASE}favicon.svg` }],
+    ['link', { rel: 'alternate icon', type: 'image/x-icon', href: `${BASE}favicon.ico` }],
+    ['link', { rel: 'apple-touch-icon', href: `${BASE}favicon.ico` }],
     ['meta', { name: 'theme-color', content: '#3f6f5f' }],
     ['meta', { name: 'author', content: 'Lucas8888-admin' }],
     ['meta', { property: 'og:type', content: 'website' }],
